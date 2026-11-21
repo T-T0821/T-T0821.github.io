@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-22",
+  "model": "claude-sonnet-5-5",
+  "overview": "今週はLambdaの拡張（Event Functionsの30分タイムアウト、GPU対応、SQS FIFOバッチ10,000件、Python 3.15/Node.js 26、MicroVMsのリージョン拡大）が目立ちました。S3のGET/HEADが11,000 req/s以上に、CloudFormationのスタック上限が300,000になるなど、基盤の上限緩和も続いています。Route 53のAdvanced Hosted ZonesやNetwork Firewallの自動Internet firewallなどネットワーク/運用面の強化、CloudWatchのEKS・Azure対応といったオブザーバビリティ拡充もありました。AIエージェント関連ではAWS Quick、DevOps Agent、Agent Registryの更新が相次ぎました。",
+  "news": [
+    {
+      "title": "Lambda Event Functionsが30分タイムアウトに対応",
+      "original": "AWS Lambda now supports a 30-minute timeout for on-demand Event Functions",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/",
+      "source": "AWS What's New",
+      "date": "2026-11-19",
+      "authors": [],
+      "summary": "オンデマンドのEvent Functionsで、同期・非同期・ESM呼び出しのタイムアウトが15分から30分に延長されました。Lambda Managed Instancesでは同期呼び出しも30分まで対応し、非同期とESMは従来の90分を維持します。",
+      "impact": "AI推論やメディア変換など長時間処理を、スパイク的な負荷でもLambdaで扱いやすくなります。"
+    },
+    {
+      "title": "S3汎用バケットの読み取りレートが最大2倍に",
+      "original": "Amazon S3 increases the read request rate for general purpose buckets by up to 2x",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/",
+      "source": "AWS What's New",
+      "date": "2026-11-20",
+      "authors": [],
+      "summary": "汎用バケットでGET/HEADが毎秒5,500件から少なくとも11,000件に引き上げられました。既存の読み取りに全リージョンで自動適用され、変更は不要です。",
+      "impact": "ML学習や分析の読み取り負荷が高いワークロードで、プレフィックス設計の見直し余地が広がります。"
+    },
+    {
+      "title": "CloudFormationのアカウント当たりスタック数の既定上限が300,000に",
+      "original": "AWS CloudFormation increases the default stacks per account quota to 300,000",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-stacks-per-account-quota/",
+      "source": "AWS What's New",
+      "date": "2026-11-20",
+      "authors": [],
+      "summary": "アカウント・リージョンごとの既定スタック上限が2,000から300,000へ引き上げられ、クォータ緩和申請が不要になりました。",
+      "impact": "顧客別・環境別・開発者別にスタックを分けるパターンを単一アカウントで拡張しやすくなります。"
+    },
+    {
+      "title": "Lambda Managed InstancesのEvent FunctionsでGPUインスタンスに対応",
+      "original": "AWS Lambda now supports GPU instances for Event Functions on Lambda Managed Instances",
+      "url": "https://aws.amazon.com/blogs/aws/aws-lambda-now-supports-gpu-instances-for-event-functions-on-lambda-managed-instances/",
+      "source": "AWS News Blog",
+      "date": "2026-11-18",
+      "authors": [],
+      "summary": "Lambda Managed InstancesのEvent FunctionsでG系GPUインスタンスが使えるようになりました。インスタンス管理、ドライバ、オートスケールはLambdaが担い、料金は標準のEC2料金に管理料を加えた形です。",
+      "impact": "機械学習推論やメディア処理をサーバーレス運用でGPU上に載せる選択肢が増えます。"
+    },
+    {
+      "title": "Network Firewallの自動Internet firewallがパブリックプレビュー",
+      "original": "AWS Network Firewall introduces automated Internet firewall in public preview",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/network-firewall-automated-internet/",
+      "source": "AWS What's New",
+      "date": "2026-11-20",
+      "authors": [],
+      "summary": "全VPCのインターネットゲートウェイに、NAT機能付きのNetwork Firewallを一元的に設定・適用できる機能がプレビューになりました。インバウンド/アウトバウンドの通信にルールを集中適用できます。",
+      "impact": "多数のVPCを持つ環境で、境界防御の展開と運用を統一できる可能性があります。"
+    },
+    {
+      "title": "Route 53にAdvanced Hosted Zonesが登場",
+      "original": "Amazon Route 53 now offers Advanced Hosted Zones",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-offers-advanced-hosted-zones/",
+      "source": "AWS What's New",
+      "date": "2026-11-20",
+      "authors": [],
+      "summary": "誤ったレコード削除を防ぐChange Guardrails、レコード単位の変更履歴、プライベートホストゾーンのパブリックDNSフォールバックを備えた新しいホストゾーン階層です。プライベートゾーンで一致しない名前もNXDOMAINではなくパブリックDNSの回答を返せます。",
+      "impact": "DNS変更ミスによる障害を抑えたい本番ドメインや、スプリットホライズン構成の運用に役立ちます。"
+    },
+    {
+      "title": "Lambda×SQS FIFOのバッチサイズが最大10,000件に",
+      "original": "AWS Lambda now supports a batch size of up to 10,000 messages for Amazon SQS FIFO queues",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-10K-batch-size-SQSFIFO/",
+      "source": "AWS What's New",
+      "date": "2026-11-20",
+      "authors": [],
+      "summary": "プロビジョンドモードのSQS FIFOイベントソースマッピングで、バッチサイズが10件から最大10,000件になりました。メッセージグループ内の順序は維持されます。",
+      "impact": "順序保証が必要な高スループット処理を、少ない呼び出し回数で実行できます。"
+    },
+    {
+      "title": "MSKがStandardからExpressブローカーへのインプレースアップグレードに対応",
+      "original": "Amazon MSK now supports in-place upgrade from Standard brokers to Express brokers",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-msk-standard-brokers-to-express-brokers-in-place-upgrade",
+      "source": "AWS What's New",
+      "date": "2026-11-20",
+      "authors": [],
+      "summary": "既存のMSKプロビジョンドクラスターを、アプリ変更なしでExpressブローカーへ移行できます。データ移行はフルマネージドで行われます。",
+      "impact": "クラスターを作り直さずにスループットやスケール速度の改善を得られます。"
+    },
+    {
+      "title": "AWS BackupがDynamoDBの増分バックアップに対応",
+      "original": "AWS Backup now supports incremental backups for Amazon DynamoDB",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-incremental-backups-dynamodb/",
+      "source": "AWS What's New",
+      "date": "2026-11-20",
+      "authors": [],
+      "summary": "初回のフルバックアップ後は変更分のみを取得し、15日ごとにフルバックアップを取ります。最短1時間間隔のスケジュールを維持しつつ保存容量を減らせます。",
+      "impact": "バックアップ頻度を上げながらストレージコストを抑えたいDynamoDB運用に有効です。"
+    },
+    {
+      "title": "CloudWatch OmniがAzureのログ・メトリクス・トレースに対応",
+      "original": "Amazon CloudWatch Omni now supports Microsoft Azure platform logs, metrics and traces",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure",
+      "source": "AWS What's New",
+      "date": "2026-11-21",
+      "authors": [],
+      "summary": "Azureのリソースログ、Azure Monitorメトリクス、VNetフローログ、Application Insightsのトレースを収集できます。AWSとAzureのテレメトリを一か所で確認できます。",
+      "impact": "マルチクラウド環境で監視ツールや独自パイプラインを統合する検討材料になります。"
+    },
+    {
+      "title": "CloudWatch Observability EKSアドオンがテレメトリのフィルタリングに対応",
+      "original": "Amazon CloudWatch Observability EKS add-on now supports telemetry filtering",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-otel-addon-filtering/",
+      "source": "AWS What's New",
+      "date": "2026-11-20",
+      "authors": [],
+      "summary": "名前空間、メトリクス名、Pod/ノードラベルについて、クラスター全体のinclude/excludeリストを設定できます。取り込み量はGB単位で課金されるため、不要なデータを減らせます。",
+      "impact": "高カーディナリティなメトリクスや非本番の名前空間を除外して、監視コストを下げられます。"
+    },
+    {
+      "title": "Bedrock AgentCore上のエージェントのレジリエンステスト",
+      "original": "Resilience testing your agents on Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/architecture/resilience-testing-your-agents-on-amazon-bedrock-agentcore/",
+      "source": "AWS Architecture Blog",
+      "date": "2026-11-18",
+      "authors": [],
+      "summary": "AWS Fault Injection Serviceで、Strandsエージェントのツール呼び出しにキャンセル、応答の破損、フィールド欠落などの障害を注入する方法を紹介しています。安全な失敗と、気づきにくい誤動作を見分けるための可観測性の構築も扱います。",
+      "impact": "AIエージェントを本番運用する際の障害耐性の検証手順として参考になります。"
+    },
+    {
+      "title": "AWS Well-Architected Frameworkの更新",
+      "original": "Announcing updates to the AWS Well-Architected Framework",
+      "url": "https://aws.amazon.com/blogs/architecture/announcing-updates-to-the-aws-well-architected-framework-3/",
+      "source": "AWS Architecture Blog",
+      "date": "2026-11-16",
+      "authors": [],
+      "summary": "フレームワークがCloud FoundationsとCloud Workloadsに再編され、新しいベストプラクティスが追加されました。ワークロード分析と是正を支援するWell-Architected Agentも一般提供になりました。",
+      "impact": "設計レビューの基準と進め方が変わるため、既存のレビュー手順を見直す契機になります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "ScaleBench: Kubernetesオートスケーリング研究のための拡張可能で再現可能な実験基盤",
+      "original": "ScaleBench: An Extensible and Reproducible Experimental Platform for Kubernetes Autoscaling Research",
+      "url": "https://arxiv.org/abs/2611.24398",
+      "source": "arXiv",
+      "date": "2026-11-18",
+      "authors": [
+        "Ze Wang",
+        "Sajid Alam",
+        "Amjad Ullah"
+      ],
+      "summary": "ルールベース、最適化ベース、機械学習ベースなど多様なオートスケール手法の研究成果と、実運用での採用との間にあるギャップを課題としています。この課題に向け、拡張可能で再現可能な実験プラットフォームを提案しています。",
+      "why": "Kubernetesのオートスケール手法を同条件で比較・検証する基盤として、EKS運用の検討にも参考になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "Kubernetes 向けオートスケーリング研究のための、拡張可能で再現性のある実験プラットフォーム ScaleBench を提案した研究。アプリケーションとオートスケーラーの両方を Kubernetes ネイティブなリソースとしてデプロイし、スケーリング性能に加えて、導入の複雑さや制御器のリソースオーバーヘッドといった実運用上の特性も評価できるようにした。",
+        "novelty": "従来の研究はアルゴリズム設計やスケーリング性能の評価が中心で、研究用オートスケーラーの Kubernetes 上での実デプロイ、統合の手間、運用オーバーヘッドはほとんど評価されてこなかった。ScaleBench は、オートスケーラーをクラスタ内のネイティブコンポーネントとして扱う点で、クラスタ外の非同期スレッドとして動作する ScalerEval などと異なる。レジストリとマニフェストのテンプレートを追加するだけで、ワークフローを変更せずに新しいアプリケーションやオートスケーラーを組み込める。",
+        "method": "クライアント・サーバー構成で、サーバーは Kubernetes クラスタ内で動作する。サーバーは API 層（FastAPI）、オーケストレーション層、Kubernetes 連携層の 3 層からなる。アプリケーションとオートスケーラーはそれぞれレジストリとマニフェストディレクトリで管理される。オーケストレーション層は、各マイクロサービスを 1 レプリカに初期化した後、実験パラメータでマニフェストテンプレートを展開してデプロイし、監視を開始する。メトリクスは Metrics API と Prometheus から収集して CSV に保存する。クライアントは Locust を headless モードで使い、CSV で定義したユーザー数の時系列に従って負荷を生成する。アプリ・負荷・オートスケーラーの全組み合わせを独立した実験として自動実行する。",
+        "validation": "2 ノードの K3S クラスタ（各 4 vCPU・8GB）上で Online Boutique（10 マイクロサービス）を動かした。Wiki トレース由来の負荷（1 実験 36 分）で HPA（CPU 目標 50% と 80%）、DAS、PBScaler を比較し、P90 レイテンシ、SLO（500ms）違反率、平均レプリカ数、CPU・メモリのオーバーヘッドを評価した。SLO 違反率は HPA-50 が 1.00% で最良、HPA-80 が 4.71%、DAS が 4.50%、PBScaler が 29.50% で最悪だった。オーバーヘッドは DAS が CPU は無視できる程度だがメモリが比較的大きく、PBScaler は CPU が約 3 倍でメモリは 3 分の 1 未満と対照的だった。",
+        "discussion": "紙面の都合で評価対象は 1 つのベンチマークアプリケーションと 1 つの負荷シナリオ、小規模クラスタに限られ、結果の一般性は示されていない。今後は Kubernetes Operator など、オートスケーラーをデプロイ・管理する別のネイティブな仕組みの検討を計画している。DAS と PBScaler は再実装やコンテナ化、モデルの再学習を行っているため、元の実装との差異が結果に影響しうる点も留意が必要である。",
+        "next": [
+          {
+            "title": "PBScaler: A Bottleneck-aware Autoscaling Framework for Microservice-based Applications",
+            "reason": "ケーススタディで比較された SLO 違反ベースのボトルネック検出型オートスケーラーで、ScaleBench への統合対象の仕組みを理解できる。"
+          },
+          {
+            "title": "Trust your local scaler: a continuous, decentralized approach to autoscaling",
+            "reason": "ケーススタディで使われた分散型オートスケーラー DAS の原論文で、アルゴリズムの詳細を確認できる。"
+          },
+          {
+            "title": "Autoscaler evaluation and configuration: a practitioner's guideline",
+            "reason": "オートスケーラー評価の標準的な方法論を示しており、ScaleBench の実験設計の背景を理解できる。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "サーバーレス環境におけるストリーム処理のための局所性考慮スケジューリング",
+      "original": "Locality-Aware Scheduling for Stream Processing Applications in Serverless Environments",
+      "url": "https://arxiv.org/abs/2611.23879",
+      "source": "arXiv",
+      "date": "2026-11-18",
+      "authors": [
+        "Tianyu Qi",
+        "Maria A. Rodriguez",
+        "Rajkumar Buyya"
+      ],
+      "summary": "ステートフルなサーバーレス環境で、ワーカーノード上のステートサーバーが状態を計算と同じ場所に置いてアクセス遅延を減らす点に着目しています。パイプライン構造のストリーム処理向けに、局所性を考慮したスケジューリングを扱っています。",
+      "why": "サーバーレス上でのストリーム処理の性能設計に関わる研究です。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "ステートフルServerless（FaaS）環境でのストリーム処理アプリ向けに、分散スケジューリング手法LcSchedを提案した研究である。状態へのローカルアクセス（state locality）を保ちつつ、連鎖呼び出しをできるだけ同一ワーカーで実行する（request locality）。さらに実行時にワーカー間の負荷バランスも維持する。",
+        "novelty": "従来のオペレータ単位の静的分割（FaaSFlow等）は状態と実行を同一ワーカーに置くため、次オペレータへの呼び出しの大半がワーカー間転送になる。ストリーム単位の分割（Pheromone等）はrequest localityを高めるが、状態が遠隔になり負荷も偏る。LcSchedは両者を組み合わせたハイブリッド分割で、下流が参照する状態の位置から上流の実行先を決める点が新しい。",
+        "method": "アプリをDFSでオペレータグループに分割する。同一グループには状態なし演算子と、同じ分割属性を持つpartitioned statefulオペレータだけを入れ、キーが変わる箇所やstatefulオペレータでグループを区切る。グループ内の連鎖呼び出しは常にローカル実行とし、グループ先頭の演算子は、下流の状態を持つワーカー（state-aligned worker）へ振り分ける。グループは負荷と連鎖リクエスト数に基づく必要容量でビンパッキングし、キーは仮想ノード付きconsistent hashingで状態インスタンスに対応付ける。実行時は期待シェアと観測シェアの差を学習率で補正し、負荷が不足しているワーカーへ不足量に比例して確率的に振り分け直す。",
+        "validation": "Faasm上に実装し、最大10ワーカーのKubernetesクラスタで、Word Count、Spike Detection、Advertisement Analytics、Page Load、Network Monitor、ETLの6アプリを評価した。FaaSFlow（分散・集中）とPheromoneをベースラインとした。FaaSFlowと比較して、スループットは最大3.6倍、エンドツーエンドレイテンシは最大79%改善した。なお、Word Countのように構成上FaaSFlowと同程度になるアプリもあった。",
+        "discussion": "状態の動的マイグレーションは範囲外であり、キー分布の偏りはスケジューリング側の確率調整でしか緩和できない。二つのpartitioned statefulオペレータに挟まれた演算子では、二重のワーカー間転送を避けるため実行時再構成を適用しない。また、パラメータ（α=0.1、η=0.3、周期10秒）は固定の既定値で評価されており、より多様な環境での検証は今後の課題と考えられる。",
+        "next": [
+          {
+            "title": "FaaSFlow: enable efficient workflow execution for function-as-a-service",
+            "reason": "本研究が主な比較対象とするオペレータ単位分割の分散スケジューリング手法であり、ベースラインの仕組みを理解できる。"
+          },
+          {
+            "title": "Following the data, not the function: rethinking function orchestration in serverless computing",
+            "reason": "ストリーム単位（データ起点）の分散オーケストレーションであるPheromoneの設計を把握できる。"
+          },
+          {
+            "title": "Faasm: lightweight isolation for efficient stateful serverless computing",
+            "reason": "LcSchedの実装基盤であり、ステートフルServerlessの状態ローカリティの仕組みを理解できる。"
+          }
+        ]
+      }
+    }
+  ]
+}
