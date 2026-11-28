@@ -1,0 +1,273 @@
+{
+  "date": "2026-11-29",
+  "model": "claude-sonnet-5-5",
+  "overview": "今週は、AIエージェントとフィジカルAIを製造現場や造船など実際の工程へ組み込む動きが目立ちました。PLC関連では、横河電機のPLCにマクセルの全固体電池が採用されました。FA機器向けでは、NSKワーナーが電力不要のメカクラッチを発表しました。論文では、LLMが生成するPLCコードの検証、VLAへの時相論理の導入、産業用AGVの経路計画が関心を集めました。",
+  "news": [
+    {
+      "title": "マクセルの全固体電池を横河電機がPLC新製品のRTCバックアップ電源に採用",
+      "original": "マクセルの全固体電池を横河電機が採用、PLC新製品のRTCバックアップ電源として",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2611/26/news061.html",
+      "source": "MONOist",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "マクセルのセラミックパッケージ型全固体電池「PSB401010H」が、横河電機のPLC「OpreX Universal Autonomous Control System」に採用されました。用途はRTC（リアルタイムクロック）のバックアップ電源です。",
+      "impact": "PLCのバックアップ電源部品を選ぶ際に、全固体電池が選択肢になることを示す事例です。"
+    },
+    {
+      "title": "アマダと日立、AIエージェントのPoCで効果を確認、フィジカルAIの現場実装へ",
+      "original": "アマダと日立、AIエージェントのPoCで効果確認 フィジカルAIの現場実装へ",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2611/27/news050.html",
+      "source": "MONOist",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "アマダと日立製作所は、AIエージェントとフィジカルAIを実装し、アマダのユーザー工場の自律化と保守サービスの高度化に向けた協創を加速します。PoCで効果を確認したとされています。",
+      "impact": "板金加工機など装置の保守や工場運用に、AIエージェントをどう組み込むかを考える際の参考になります。"
+    },
+    {
+      "title": "国内造船業再生の鍵はフィジカルAI、デジタルシップヤードの開発状況",
+      "original": "国内造船業再生の鍵はフィジカルAI、デジタルシップヤード開発の現状を知る",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2611/26/news018.html",
+      "source": "MONOist",
+      "date": "2026-11-25",
+      "authors": [],
+      "summary": "政府の「造船業再生ロードマップ」では、AIとロボット技術を組み合わせたフィジカルAIによる建造工程の自動化が求められています。シンポジウムでは、ジャパン マリンユナイテッド、川崎重工業、ソフトバンクロボティクス、日立の取り組みが紹介されました。",
+      "impact": "大型構造物の生産ラインで、ロボットとAIを自動化にどう適用するかを知る手がかりになります。"
+    },
+    {
+      "title": "NSKワーナー、電力不要の「トルクゲートクラッチ」を開発、FA機器を省電力化",
+      "original": "NSKワーナー、電力不要の「トルクゲートクラッチ」開発 FA機器を省電力化",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2611/27/news032.html",
+      "source": "MONOist",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "NSKワーナーは、電力不要の位置保持用メカクラッチ「トルクゲートクラッチ」を開発しました。独自のロック解除機構によりFA機器に適用でき、量産は2027年10月に開始予定です。",
+      "impact": "位置保持のために通電し続けているFA機器の設計では、省電力化の手段として検討できます。"
+    },
+    {
+      "title": "設計と現場の3Dデータをつなぐ、bestatとキヤノンITSが協業",
+      "original": "設計と現場の3Dデータをつなぐ、bestatとキヤノンITSが協業",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2611/26/news025.html",
+      "source": "MONOist",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "bestatはキヤノンITソリューションズと協業を開始しました。設計領域と現場の3Dデータを組み合わせ、設計から生産、保全まで、製品や設備のライフサイクル全体で3Dデータを使える環境を目指します。",
+      "impact": "装置設計で作った3Dデータを、現場での保全やデジタルツインにつなげる際の参考になります。"
+    },
+    {
+      "title": "政府が目視や検査のAI代替へ規制見直しの「5原則」を提示",
+      "original": "政府が目視や検査のAI代替へ規制見直し「5原則」を提示",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2611/27/news095.html",
+      "source": "MONOist",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "政府が、目視や検査をAIで代替できるようにするための規制見直しに向けて「5原則」を示しました。MONOistの今週の注目ニュースとして取り上げられています。",
+      "impact": "検査工程を自動化する装置やシステムを設計する際に、規制面の動向として押さえておく必要があります。"
+    },
+    {
+      "title": "図面を探す時間から技能を伝える時間へ、空研工業がAIナレッジ基盤を導入",
+      "original": "図面を探す時間から技能を伝える時間へ、AI活用で業務効率化を進める空研工業",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2611/26/news014.html",
+      "source": "MONOist",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "空研工業は、蓄積してきた図面や技術資料をAIで活用する「AIナレッジ基盤システム」をRecursiveと共同開発しました。試行利用に基づく試算では、図面検索工数を最大約90％削減できる見通しです。",
+      "impact": "設計資産の検索や技能伝承にAIを使う具体例として参考になります。"
+    },
+    {
+      "title": "DMG森精機が長岡2社を統合、約150億円を投資し年産350台を予定",
+      "original": "DMG森精機が長岡2社を統合、約150億円投資で年産350台予定 研削と中ぐりを結集",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2611/27/news031.html",
+      "source": "MONOist",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "DMG森精機は2027年1月1日付で、太陽工機とDMG MORI Precision Boringを統合し、DMG森精機長岡に事業を集約します。投資額は約150億円で、開所は2027年春です。",
+      "impact": "工作機械の生産体制と供給の動向を把握する材料になります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "実在するパッケージでもコントローラは不一致：LLM生成PLCコードにおけるベンダーとプロトコルの不整合の静的監査",
+      "original": "Real Package, Wrong Controller: Static Auditing of Vendor--Protocol Mismatches in LLM-Generated PLC Code",
+      "url": "https://arxiv.org/abs/2611.33227",
+      "source": "arXiv",
+      "date": "2026-11-24",
+      "authors": [
+        "S M Zia Ur Rashid",
+        "Sazidul Islam Hira",
+        "Suman Rath"
+      ],
+      "summary": "LLMが生成した産業プロトコル用Pythonコードについて、インポートしたパッケージが宣言された産業用の対象に適合するかを調べます。ラベル不要の静的検証器Proteus-OTを構築し、883件の生成スクリプトのうち180件にインポートレベルの不整合があったと報告しています。",
+      "why": "PLC周辺のコード生成にLLMを使う際に、存在確認だけでは見つからない不整合を検出する手法として実務上の意味があります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "LLM が生成した PLC 向け Python スクリプトについて、import したライブラリが宣言された対象ベンダー・プロトコルに適合するかを静的に検査する手法 Proteus-OT を提案した研究。たとえば snap7 は Siemens 向けなのに、Schneider 機器向けのコードで使われている場合を検出する。あわせて、機械生成コードと人間コードの分類が、著者の違いではなくコーパスの作り方の違いで分離されてしまうことも示した。",
+        "novelty": "既存の幻覚検査は、パッケージやシンボルが存在するかだけを確認する。本研究は、実在するライブラリが宣言された対象に適合するかという、ベンダー・プロトコル整合性に基準を変えた。ラベルも学習モデルも使わず、検査結果には確認できる根拠(witness)が付く。また、出所分類の高精度が末尾改行 1 バイトなどのアーティファクトに由来することを示し、先行の改善主張を自ら撤回した。",
+        "method": "ベンダー・プロトコル・ライブラリ・シンボルからなる、バージョン固定の型付きグラフ(文書化された binding)を構築する。スクリプトを AST に解析して実行はせず、import したライブラリのうち、宣言ベンダーに対応する、またはベンダー中立のプロトコルを持たないものを不一致の witness とする。各 witness は、エイリアスを追跡して使用の深さを L0〜L3 に分類する。L3 は通信用の呼び出しまで到達するものである。12 成分の可読なベクトルも出力する。出所分類の検証では、文字 n-gram などの複数の特徴空間を、5 種類の分割と正規化の段階的操作で評価した。",
+        "validation": "生成された 883 本のスクリプトのうち 180 本(20.4%)で不一致が見つかった。単一ベンダーに限ると 16.3%、通信呼び出しまで到達するものに限ると 14.2% だった。バランス済みサブセットでは、不一致スクリプトの 96.6% が存在確認ベースラインに捕捉されなかった。人間のコード 28 本(照合可能分)には不一致がなかったが、標本が小さく有病率は推定できない。出所分類では、文字 n-gram が各分割で macro-F1 1.000(リポジトリ分割は 0.994)に達し、コメント除去・AST 往復・識別子匿名化後も 1.000 を保った。末尾改行の有無だけでも AUC 0.024 で分離できた。",
+        "discussion": "対象ベンダーはファイル名から得ており、検証済みの意図ではない。コード本文から取り直すと検出率は 23.9% から 11.6% に下がるため、14.2% はコーパスのメタデータに依存する推定値である。バインディングが覆うのは主要な Python OT パッケージ 24 個中 7 個で、未対応のものは検出漏れになりうる。動的 import には 0% しか対処できず、人間による判定や、条件付きコンテキストの活用、対応する人間コードの対照コーパスの整備が今後の課題である。",
+        "next": [
+          {
+            "title": "With Power comes Responsibility: Attack Synthesis for Industrial Control Systems using Large Language Models",
+            "reason": "本研究が検査対象とする PLC 攻撃スクリプトのコーパスの出典で、前提となる脅威モデルを把握できる。"
+          },
+          {
+            "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code-Generating LLMs",
+            "reason": "本研究が基準とする、パッケージ存在確認型の幻覚検査の代表的先行研究である。"
+          },
+          {
+            "title": "Dos and Don'ts of Machine Learning in Computer Security",
+            "reason": "出所分類の否定的結果の背景にある、セキュリティ機械学習の評価上の落とし穴を体系的に学べる。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "自然言語を超えて：視覚と論理を融合したVLAモデルのタスク言語としての時相論理",
+      "original": "Beyond Natural-Language Instructions: Temporal Logic as a Task Language for VLA Models with Visual-Logical Fusion",
+      "url": "https://arxiv.org/abs/2611.34352",
+      "source": "arXiv",
+      "date": "2026-11-25",
+      "authors": [
+        "Zezhi Liu",
+        "Jingwen Sun",
+        "Hongjin Chen",
+        "Shaojie Ren"
+      ],
+      "summary": "自然言語のタスク指示を時相論理に置き換えるVLAフレームワークTL-VLAを提案しています。型付きグラフエンコーダと視覚・論理の融合により、タスク仕様と現在の観測に基づいて連続的な行動を生成します。",
+      "why": "ロボット計画や産業制御で使われる仕様記述を、学習ベースのロボット制御に結び付ける試みとして注目できます。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "VLAモデルのタスク入力を自然言語ではなく時相論理（TL）の型付きグラフに置き換えた枠組み TL-VLA を提案した研究。物体間の関係・論理的依存・時間的要件を明示的に与え、視覚観測と融合して連続行動を生成する。あわせて、この入力形式に合わせたTL対応のロボット事前学習も開発した。",
+        "novelty": "先行のLogic-VLAは自然言語指示にSTL要件を追加する形だった。本研究はTLをポリシー唯一のタスク入力とし、VLAバックボーンとTLエンコーダをロボットデータで共同事前学習する点が異なる。著者らの知る限り、このインターフェースを操作系・計画系の複数ベンチマークで言語条件付けと比較した先行研究はない。",
+        "method": "型付きグラフエンコーダが演算子構造・述語引数・区間・物体スロットを保持し、3ステップのメッセージ passing でノード表現を得る。これを Qwen3-VL の視覚トークンと双方向クロスアテンションで融合する（視覚・論理融合）。事前学習では、凍結した言語教師と整合させる意味リードアウトと、順序付きプーリングで構文を保持する構造リードアウトを分け、FAST トークンによる自己回帰的な行動予測と合わせて学習する。下流では Qwen とTLエンコーダだけを転移し、融合モジュールと GR00T 型の拡散Transformer行動ヘッド（フローマッチング）を新規に学習する。",
+        "validation": "CALVIN ABC→D では、TL対応初期化が平均連続成功数（ACL）3.800・5タスク成功率62.3%となった。同じデータで事前学習した FAST 初期化は 3.578・54.5%、Qwen+NL は ACL 3.485 だった。LIBERO-10 では 91.2%から95.8%に向上した。履歴なしの LIBERO-Mem では 65.0%（Qwen+NL は 45.0%）、未学習仕様のPanda計画では Success@256 が 59.6%（Qwen+TL は 48.4%、Qwen+NL は 37.0%）だった。",
+        "discussion": "評価はシミュレーションのみ、学習シードは1つ、TLグラフはベンチマーク用アダプタによる自動生成に限られる。式レベルの汎化を検証したのも Panda だけである。元のQwenでは CALVIN でTLがNLに劣り（ACL 2.685 対 3.485）、構造だけでは不十分で事前学習が必要とされる。実機評価、NLからTLへの翻訳、記号プランナーとの統合が今後の課題である。",
+        "next": [
+          {
+            "title": "TeLoGraF: Temporal Logic Planning via Graph-encoded Flow Matching",
+            "reason": "TLグラフ符号化とフローマッチングによる計画手法で、Pandaベンチマークの元になっており、本研究のグラフエンコーダの背景を理解できる。"
+          },
+          {
+            "title": "Logic-VLA: A Temporal Logic Conditioned Vision-Language-Action Model",
+            "reason": "自然言語指示にSTL要件を加える最も近い先行研究で、TLを唯一のタスク入力とする本研究との違いを比べられる。"
+          },
+          {
+            "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+            "reason": "本研究の事前学習で使う行動トークン化手法で、自己回帰的な行動予測の仕組みを理解できる。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "連続時間MAPFと産業用AGV群協調を遅延優先度探索でつなぐ",
+      "original": "Bridging Continuous-Time MAPF and Industrial AGV Fleet Coordination with Lazy Priority-Based Search",
+      "url": "https://arxiv.org/abs/2611.30874",
+      "source": "arXiv",
+      "date": "2026-11-23",
+      "authors": [
+        "Federico Signorile",
+        "Raffaele Carli",
+        "Alessandro Bertogli",
+        "Roberto Olmi"
+      ],
+      "summary": "ロードマップ上の連続時間マルチエージェント経路探索を、産業用AGV向けに定式化したAGV-MAPF_R-CTCを提案しています。接続が密で冗長なロードマップで増える安全区間の推論や相互作用の扱いを、遅延優先度ベースの探索で扱います。",
+      "why": "工場内の搬送ロボット群の協調制御に直結する課題を扱っています。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "産業用AGVの艦隊協調に連続時間MAPF(MAPF_R)を適用するため、事前計算した連続時間衝突(CTC)注釈付きの設定空間版問題AGV-MAPF_R-CTCを定式化した。その上で、連続時間優先度ベース探索(CPBS)を見直し、高レベルノードの計画を展開時まで遅延させるLazy-CPBSを提案した。",
+        "novelty": "既存の最適MAPF_Rソルバー(CCBSなど)は、産業用の高接続・冗長なロードマップではスケールしにくい。本研究は、優先度探索空間の構造を分析し、優先度を1つ精緻化したときに影響するエージェントと再計画を省ける条件を明らかにした。そのうえで、探索空間の意味を変えずに、展開されない兄弟ノードの低レベル探索を省く遅延実体化を導入した点が新しい。SIPPに必要な境界条件の整理と、早期の解検出(early goal test)も加えている。",
+        "method": "AGVを姿勢付き頂点と有向モーションプリミティブ辺の設定空間ロードマップで表し、頂点-辺・辺-辺のCTC注釈で幾何衝突判定をオフラインに回す。CPBSは優先度DAG(pDAG)上で深さ優先探索を行い、低レベルでは高優先エージェントの軌道を時間付き予約に変換してSIPPで計画する。SIPPは、最早の安全区間から開始することと、目標頂点の無限安全区間で終了することを境界条件とする。Lazy-CPBSは各ノードに再計画リスト(影響を受けるエージェントの集合)を持たせ、親ノードから再計画リストを求める。ノードの実体化は展開時まで遅らせ、再計画リストが小さい子を先に展開する。",
+        "validation": "標準MAPFベンチマークを連続時間ロードマップに変換したものと、独自のデジタルツインシミュレータから取り込んだ産業用AGVロードマップで評価した。CPBS系ソルバーは、最適MAPF_Rソルバーが扱える台数を大きく超えても有効に動作した。Lazy-CPBSはCPBSのオーバーヘッドを大きく減らし、産業レイアウト全体で頑健性と実行時間のバランスが最も安定していた。具体的な数値は、提示された本文には含まれていない。遅延実体化と子ノード順序の寄与は、アブレーション(Section 7)で分けて検証している。",
+        "discussion": "CPBSは不完全で準最適なソルバーであり、解の最適性や完全性は保証されない。並列化(フロンティア並列)は構造的性質から設計を示しただけで、実装は今後の課題である。評価は提案者側の産業ロードマップが中心で、一般性は限られる可能性がある。",
+        "next": [
+          {
+            "title": "Continuous-time priority-based search with offline collision detection and roadmap annotation for efficient multi-AGV coordination",
+            "reason": "本論文の前提となるCPBSの原論文であり、拡張元のアルゴリズムを確認できる。"
+          },
+          {
+            "title": "Searching with consistent prioritization for multi-agent path finding",
+            "reason": "離散時間のPBSを提案した論文で、優先度探索の基礎を理解できる。"
+          },
+          {
+            "title": "Multi-agent pathfinding with continuous time",
+            "reason": "MAPF_Rの標準的な最適ソルバーであるCCBSの論文で、比較対象の基礎を押さえられる。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Real2Worlds2Real：ロボット操作に向けた自己改善型エージェントによるReal2Sim2Realの拡張",
+      "original": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
+      "url": "https://arxiv.org/abs/2611.31098",
+      "source": "arXiv",
+      "date": "2026-11-23",
+      "authors": [
+        "Jinzhong Gu",
+        "Jiakai Chen",
+        "Xinyi Cao",
+        "Yan Shen"
+      ],
+      "summary": "実世界の観測に基づくシミュレーションでロボット操作を学習するReal2Sim2Realを、多様なタスクへ拡張するための枠組みです。シミュレーション世界の構築と方策開発を統合した自己改善型エージェントとして提案されています。",
+      "why": "実機でのデータ収集コストを下げる方法として、シミュレーションを使うロボット導入に関係します。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "Real2Worlds2Real は、限られた実世界の観測（RGB画像・動画）とタスク記述から、忠実なデジタルツインと、多様で物理的に実行可能なデジタルカズン（変種環境）を構築し、その上でロボット操作の方策開発まで行う自己改善型のエージェント型 Real2Sim2Real フレームワークです。汎用コーディングエージェントがツールを動的に選んで世界構築と方策開発の両段階を進め、検証済みの手順を再利用可能なスキルとして蓄積します。シミュレーションで開発した方策は実ロボットへ転移できます。",
+        "novelty": "既存の Real2Sim 手法は固定パイプラインや単一物体の再構築が中心で、物理パラメータも既定値や VLM の事前知識に頼っていました。本手法は、視覚・実行フィードバックで上流の誤りを見直すツール編成と、実観測の動きに合わせた物理パラメータ較正を備えています。さらに世界構築と方策開発の両方で、検証済み手順をスキルとして蓄積し別タスクに再利用します。世界の多様性とデータ量が方策性能に与える効果も調べています。",
+        "method": "世界構築では、エージェントが Blender スクリプトで編集可能な3Dアセット（関節物体・変形物体を含む）を作り、背景はメッシュや Gaussian splat で再構成します。これを物体・レイアウト・背景・照明の変種（デジタルカズン）に展開し、レンダリングとシミュレーションで見た目の妥当性・安定性・操作可能性を検証します。物理は PhysX と Newton で扱い、実動作の録画があれば、シミュレーション軌跡と観測を照合して質量・摩擦などを較正します。方策開発では、コード・アズ・ポリシー（把持最適化と cuRobo による動作計画）、MPC、状態ベース RL を使い分けます。これらで生成したデモから ACT や Diffusion Policy を学習し、DAgger や RL decorator で改善します。評価での失敗を次のデータ生成と改善に反映し、有効だった手順はスキルとして保存します。",
+        "validation": "実機（Dexmate ロボットと Sharpa 巧緻ハンド）で各タスク30試行の成功率を比較しました。Real2Sim 手法の比較では、Peg 100%、Cup 100%、Gear 93.3%、Wipe 70.0%、Cap 93.3% で、PolaRiS や SimFoundry を上回り、実世界での追加学習と同等かそれ以上でした。エージェント型方策開発の比較（Lift・PickPlace・Nut・Cup）でも ASPIRE と ENPIRE を上回っています。世界品質（PSNR 23.8、SSIM 0.85 など）と物理較正（パラメータ誤差 4.2%）でも最良でした。スケーリングでは、世界数を10から1,000に増やすと未見シーンでの汎化が一貫して向上し、DAgger でデータ量の頭打ちを超えて改善しました。スキル拡充でトークン消費は28.1Mから13.9Mに減り、LIBERO-Pro Long の成功率は52.9%から82.2%に上がりました。",
+        "discussion": "本文からは、評価が限られたタスク・実機構成に基づいており、較正は実動作の録画がある場合に限られることが読み取れます。また、GPT-6 Astra など特定の強力な基盤モデルへの依存や、トークンコスト、スキルライブラリの管理・汎化範囲は課題として残りますが、これらは本文で十分には議論されていません。より多様なタスクや他のエージェント基盤での検証が今後の課題と考えられます。",
+        "next": [
+          {
+            "title": "Automated Creation of Digital Cousins for Robust Policy Learning",
+            "reason": "デジタルカズンによる環境多様化の原点となる手法で、本研究の世界拡張部分の前提を理解できます。"
+          },
+          {
+            "title": "SimFoundry: Modular and Automated Scene Generation for Policy Learning and Evaluation",
+            "reason": "実機比較のベースラインで、固定パイプライン型のシーン自動生成との違いを把握できます。"
+          },
+          {
+            "title": "ASPIRE: Agentic/Skills Discovery for Robotics",
+            "reason": "エージェント型方策開発とスキル発見の主要な比較対象で、本手法の方策開発部分との差分を理解できます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "FineDex：細粒度の人と物体の相互作用生成を巧緻なヒューマノイド操作につなぐ",
+      "original": "FineDex: Bridging Fine-Grained Human-Object Interaction Generation to Dexterous Humanoid Manipulation",
+      "url": "https://arxiv.org/abs/2611.34884",
+      "source": "arXiv",
+      "date": "2026-11-25",
+      "authors": [
+        "Yujia Zeng",
+        "Yuxin Chen",
+        "Yuzhen Song",
+        "Runhan Huang"
+      ],
+      "summary": "指レベルの意図を指定でき、かつ実行できるようにするフレームワークです。人の身体、手、物体の協調した動きを細かな指示に従って学習します。",
+      "why": "多指ハンドによる巧緻な操作を指示から実現する研究として、ロボットハンドの応用を考える材料になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "FineDex は、利き手の選択・指ごとの動き・指ごとの接触といった指レベルの指示に従って、人体・手・関節物体の協調した動きを生成するフレームワークです。生成した動きをそのまま再生せず、物理シミュレーション上のデジタルツインで試行して実行可能な接触戦略を見つけます。これにより、指レベルの意図を表現でき、かつロボットで実行できるようにしています。実機の Unitree G1(Wuji Hand 搭載)でも動作を確認しています。",
+        "novelty": "既存の HOI 生成手法は、タスクレベルの記述にしか反応しません。既存の巧緻操作は、五指ハンドをグリッパ同然に扱うか、特定の人間デモの指使いを写し取るだけです。FineDex は「何をするか(生成)」と「どう実現するか(練習による物理的な裏付け)」を分離しました。生成結果を再生すべき軌道ではなく実行可能な事前知識(prior)として使うため、参照ごとの再学習なしで新しい指示や物体配置に適応できます。また、指示への追従度を測る FingerBench と、ARCTIC への細粒度アノテーションも新たに提案しています。",
+        "method": "生成側は、言語・関節物体の形状・指の解剖学的アンカートークンを条件とする拡散モデルです。凍結した基盤モデルに指専用アダプタを加え、基準ブランチと指制御ブランチの 2 本のノイズ除去軌道を同じ初期ノイズから走らせ、指定した指のチャネルだけをマスクで合成する dual-trajectory sampling を行います。利き手は体のポーズオフセットによる誘導で選び、指定した指の接触は、接触項・貫入項・排他項・平滑化項を含む目的関数を後処理で最適化して実現します。実行側は、接触プログラム π=(m, κ, b, η) を GPT-6 Astra などのマルチモーダルエージェントが提案します。ランダム化したダイナミクスの並列デジタルツインで試行と失敗診断を繰り返し、成功率の高いものを選びます。その後、最も信頼できるプログラムをオープンループで実行します。",
+        "validation": "ARCTIC 上で全ベースラインを同じ分割で再学習して比較しました。FineDex は両手 HOI の FID を 1.51 から 0.65 に、全身 HOI の FID を 2.32 から 1.61 に下げています。FingerBench では、利き手選択が Switch 83.9%・Still 100.0%、指の動き A1–A5 が 37.0〜92.5% でした。ベースラインは A1–A5 がすべて 0% で、Switch も最大 8.0% です。ロボット実行では、直接再生の成功率 6.2% に対し、practice を含む FineDex は 75.0%(浮遊ハンド)でした。G1 では 42.2% で、Claude Fable 5.2 を使うと 77.3% と 46.9% でした。指定指の接触を評価する FC-SR は 21.9%、Robo-SR は 19.2% です。実機 G1 では、左手中指のプログラムが 5 回連続で成功しました。",
+        "discussion": "指の制約を強制するとタスク成功率が下がります。また、腕のリーチ不足と手首追従の誤差が、ヒューマノイドでの主な失敗要因です。実機はオープンループ実行でオンラインのフィードバックがなく、閉ループ化は今後の課題です。物体配置への一般化による改善は一貫していますが、わずかです(シフトした 174 構成での成功率は 54.8% 対 50.0%)。",
+        "next": [
+          {
+            "title": "ARCTIC: A dataset for dexterous bimanual hand-object manipulation",
+            "reason": "FineDex の学習・評価の基盤となるデータセットで、関節物体を伴う両手操作の前提を理解できます。"
+          },
+          {
+            "title": "HOIDiNi: human-object interaction through diffusion noise optimization",
+            "reason": "接触の現実性を拡散ノイズ最適化で高める代表的な比較手法で、FineDex の指接触の最適化と対比できます。"
+          },
+          {
+            "title": "EmbodyHOI: embodiment-aware generation of hand-object interactions for humanoid dexterous manipulation",
+            "reason": "HOI 生成を人型ロボットの巧緻操作へ接続する近接研究で、参照追従型のアプローチとの違いを確認できます。"
+          }
+        ]
+      }
+    }
+  ]
+}

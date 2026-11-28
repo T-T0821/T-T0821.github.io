@@ -1,0 +1,359 @@
+{
+  "date": "2026-11-29",
+  "model": "claude-sonnet-5-5",
+  "overview": "今週は、AIによるコードレビューと自動承認が大きな話題でした。Anthropicの Claude Ship、PyTorch の GreenLight（Meta の RADAR のオープンソース版）、QCon SF での「コードレビューをなくす」講演が並び、人手によるレビューを前提としない流れが見えます。論文ではコーディングエージェントの過剰編集、AI生成コードの問題分類、レビュー工数の検証が目立ちました。ほかに MCP の Skills over MCP、Netflix の Quasar、AWS のアクセス管理、PostgreSQL 19 などの話題もありました。",
+  "news": [
+    {
+      "title": "Meta の自動承認方式を継承、PyTorch が AI レビュアー「GreenLight」を導入",
+      "original": "Meta Brings Code Review Auto-Approval More Mainstream with PyTorch GreenLight",
+      "url": "https://www.infoq.com/news/2026/11/uber-agent-spend-steady/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "PyTorch は、メンテナ自身が出した PR を AI レビュアーが承認できる GreenLight を導入しました。Meta が低リスクの diff を自動でランディングする RADAR のオープンソース版で、安全性チェック、リスクスコア、LLM レビューを組み合わせます。OpenAI、Anthropic、Sonar も同様の自動承認を提供しており、リスクの高い変更は人が見る運用です。",
+      "impact": "低リスク変更の自動承認を段階的に導入する際の設計例として参考になります。"
+    },
+    {
+      "title": "QCon SF 2026：コードレビューをなくすには",
+      "original": "QCon San Francisco 2026: How to Kill the Code Review",
+      "url": "https://www.infoq.com/news/2026/11/qcon-sf-26-kill-code-review/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "Aviator の Ankit Jain 氏は、レビューコメントの多くは欠陥ではなく知識共有に関するもので、PR の 75% 超が人のレビューなしでマージされていると述べました。そのうえで「argue, capture, codify, prove, debate, own」の 6 層を提案しています。同氏のチームでは、マージされる PR が 4 倍に増え、revert が約 40% 減ったとのことです。",
+      "impact": "レビューの目的を再定義し、自動検証やルール化に置き換えられる部分を見直す材料になります。"
+    },
+    {
+      "title": "Anthropic、ポリシーに基づき PR をレビュー・修正・承認する「Claude Ship」を発表",
+      "original": "Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy",
+      "url": "https://www.infoq.com/news/2026/11/anthropic-claude-ship/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-28",
+      "authors": [],
+      "summary": "Claude Ship は GitHub の PR をレビューし、修正をプッシュし、チームのポリシーが許す変更を承認するエージェント群です。Claude Team と Enterprise プランで利用できます。",
+      "impact": "PR の承認をどこまで自動化するかというポリシー設計が、チーム運用の課題になります。"
+    },
+    {
+      "title": "Netflix、ライブラリ API 変更の影響範囲を測る「Quasar」を開発",
+      "original": "Netflix Builds Quasar to Measure the Blast Radius of Library API Changes",
+      "url": "https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "Quasar はセマンティックなコード索引と API 比較を組み合わせ、ライブラリ変更の影響を受ける下流の利用者を特定する社内ツールです。SCIP、Amazon S3、Athena でリポジトリ横断の API 参照を追跡し、移行の影響評価やリリース判断に使います。利用者側の移行をエージェントで支援する取り組みも検討中です。",
+      "impact": "社内ライブラリの破壊的変更を管理する際の、影響範囲分析の実装例として参考になります。"
+    },
+    {
+      "title": "MCP に「Skills over MCP」登場（β版）",
+      "original": "MCPに新機能「Skills over MCP」登場。ツールとの接続だけでなく使い方のスキルもMCP経由で提供",
+      "url": "https://www.publickey1.jp/blog/26/mcpskills_over_mcpmcp.html",
+      "source": "Publickey",
+      "date": "2026-11-25",
+      "authors": [
+        "jniino"
+      ],
+      "summary": "MCP に新機能として Skills over MCP がβ版で追加されました。ツールへの接続だけでなく、その使い方に関するスキルも MCP 経由で提供できます。",
+      "impact": "エージェント向けの手順やノウハウを MCP サーバー経由で配布する設計を検討できます。"
+    },
+    {
+      "title": "AWS、アカウント横断で IAM ロールへの従業員アクセスを集中管理する Account Access Manager",
+      "original": "AWS Introduces Centralized Workforce Access to IAM Roles Across Accounts",
+      "url": "https://www.infoq.com/news/2026/11/aws-centralized-workforce-access/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-28",
+      "authors": [],
+      "summary": "Account Access Manager により、組織内の既存 IAM ロールへ従業員のユーザーやグループを一元的に割り当てられます。カスタム信頼ポリシーや ABAC 設定を維持したまま、個人の特定と監査性を高められます。",
+      "impact": "マルチアカウント環境でのアクセス管理と監査の運用を見直す際の選択肢になります。"
+    },
+    {
+      "title": "Azure AI Gateway が単体サービスとして一般提供開始",
+      "original": "Azure AI Gateway Reaches General Availability as a Standalone Service",
+      "url": "https://www.infoq.com/news/2026/11/azure-ai-gateway-ga/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-28",
+      "authors": [],
+      "summary": "Microsoft は、複数プロバイダーの AI モデルと MCP ツールへのアクセスを統制する Azure AI Gateway を、単体サービスとして GA にしました。無料枠はゲートウェイあたり月 1 万リクエストで、有料課金は 2027 年 1 月 1 日に始まります。プライベートネットワーク対応はプレビューです。",
+      "impact": "社内の AI モデルや MCP ツールへのアクセスを統制する基盤の候補として検討できます。"
+    },
+    {
+      "title": "プレゼン：分散システムでの 100ms 未満 API 設計（eBay）",
+      "original": "Presentation: From Fan-Out to Fast: Sub-100ms API Design in Distributed Systems",
+      "url": "https://www.infoq.com/presentations/sub-100ms-latency-distributed-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "Saranya Vedagiri 氏が、eBay の事例をもとに 100ms 未満の低遅延 API を設計する方法を解説しています。ホップごとのレイテンシ予算、非同期ファンアウトのトレードオフ、スレッドプールのサイズ設計、キャッシュ、サーキットブレーカーを扱います。",
+      "impact": "テールレイテンシ対策を設計段階で組み込む際のチェックポイントになります。"
+    },
+    {
+      "title": "SRE ベースのトレーニングで本番運用の文化とスキルを育てる",
+      "original": "Building a Production-Ready Culture and Skills through SRE-Based Training",
+      "url": "https://www.infoq.com/news/2026/11/SRE-based-training/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "トレーニングは、繰り返される行動を習慣や文化に変える「自信のエンジン」として働くと論じています。組織の成熟度や成長に合わせて、開発者と運用者が自分のサービスを運用できるようにする研修を設計し、研修自体にも SRE の原則を適用します。",
+      "impact": "オンコールや運用責任を開発者に広げる際の、研修設計の参考になります。"
+    },
+    {
+      "title": "Mock Service Worker 3.0：ESM 専用化、ソケットベースの傍受など",
+      "original": "Mock Service Worker Releases v3.0 with ESM-Only Build, Socket-Based Interception and GraphQL Subs",
+      "url": "https://www.infoq.com/news/2026/11/mock-service-worker-v3/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "MSW 3.0 は ESM 専用で Node.js 22 以上が必須となり、パッケージサイズは 416KB から 234KB に縮小しました。GraphQL サブスクリプションに対応し、Node.js での傍受は TCP/TLS レベルになりました。新たに傍受される OPTIONS のプリフライトでテストが失敗したという報告があります。",
+      "impact": "アップグレード時は Node.js のバージョンと、プリフライトによるテスト失敗の有無を確認すべきです。"
+    },
+    {
+      "title": "AWS、DynamoDB 互換のローカル DB「ExtendDB」が 1.0 に到達",
+      "original": "AWS、DynamoDB互換データベースをローカルマシンで構築可能にするオープンソース「ExtendDB」がバージョン1.0に到達",
+      "url": "https://www.publickey1.jp/blog/26/awsdynamodbextenddb10.html",
+      "source": "Publickey",
+      "date": "2026-11-24",
+      "authors": [
+        "jniino"
+      ],
+      "summary": "AWS は、DynamoDB 互換のデータベースを Windows、Linux、macOS のローカル環境で構築できるオープンソース「ExtendDB」の 1.0 をリリースしました。",
+      "impact": "DynamoDB を使うアプリのローカル開発やテスト環境を作りやすくなります。"
+    },
+    {
+      "title": "PostgreSQL 19 正式リリース",
+      "original": "PostgreSQL 19正式リリース。ノンブロッキングなREPACKやI/Oワーカーのオートスケールなど新機能",
+      "url": "https://www.publickey1.jp/blog/26/postgresql_19repackio.html",
+      "source": "Publickey",
+      "date": "2026-11-23",
+      "authors": [
+        "jniino"
+      ],
+      "summary": "PostgreSQL 19 がリリースされました。ノンブロッキングな REPACK や、I/O ワーカーのオートスケールなどが追加されています。",
+      "impact": "運用中の PostgreSQL のメンテナンス負荷や I/O 性能に関わる変更として、アップグレードの検討対象になります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "コーディングエージェントはどれだけ過剰編集するか：エージェントパッチの不要な編集の実証研究",
+      "original": "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches",
+      "url": "https://arxiv.org/abs/2611.34875",
+      "source": "arXiv",
+      "date": "2026-11-25",
+      "authors": [
+        "Aakash Goel",
+        "Benjamin Steenhoek",
+        "Yu Hu"
+      ],
+      "summary": "Delta Residue Attribution を提案しています。エージェントの軌跡を再生し、最終パッチの各ブロックを書いたステップまでたどって、そのブロックを戻したうえでテストを再実行し、必要かどうかを判定します。GitHub Copilot CLI の解決済み軌跡 7,660 件、18 の最先端モデルに適用しました。",
+      "why": "パッチが大きいことと不要な編集をしていることを切り分けて測る手法で、エージェントの成果物レビューに役立ちます。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "コーディングエージェントのパッチが開発者のパッチより大きい点が本当に「過剰編集」なのかを、ブロック単位で検証した実証研究である。Delta Residue Attribution(DRA)を提案し、GitHub Copilot CLI の解決済み軌跡7,660件(18モデル、SWE-bench Verified と DeepSWE)について、不要な編集の量・種類・書かれた段階を分析した。さらに不要コードの自動除去も検討している。",
+        "novelty": "従来はパッチサイズの比較や既知の最小修正との差で過剰編集を測っていた。本研究は、最終パッチの各ブロックを書いたステップへ遡り、そのブロックを戻してテストを再実行するという反事実的な除去で必要性を判定する。唯一の正解パッチを必要とせず、開発者パッチも同じ方法で採点して基準にしている点も新しい。",
+        "method": "DRAは4段階からなる。(1)軌跡の編集・作成呼び出しをベースファイルに再生し、行単位のblameを記録する。(2)最終パッチを単独で戻せる連続変更ブロック(ユニット)に分け、各ユニットを最後に書いたステップへ対応付ける。(3)そのステップを規則とLLM判定でdebug・fix・cleanupなどの役割に分類する。(4)ユニットを1つずつ戻してタスクテストを再実行し、失敗すれば必要と判定する。必要ユニットの割合が必要性精度NPで、コードのみの値がNP_codeである。テストで不要と判定されたコードは、LLMが書いた差分プローブで挙動変化の有無も確認している。",
+        "validation": "SWE-bench Verified(6,728パッチ)と DeepSWE(932パッチ)で評価した。SWE-bench Verified ではエージェントのパッチは開発者の2.33倍の行数を変更していたが、追加分の多くはテスト(61%)とドキュメント(13%)だった。NP_codeはエージェントが0.887、開発者が0.864で、18モデル中11モデルが開発者より不要コードが少なかった。不要コードの89%は挙動を変え、デバッグ段階が書いた不要コードは3,987ユニット中154ユニットにとどまった。DeepSWE ではNP_codeが0.797と0.785でほぼ同等で、解決率との相関は-0.59だった。除去実験では、エージェント自身のテストと既存回帰テストによるDRA枝刈りが再現率67.3%・適合率46.3%で、枝刈り後も89.1%のパッチが解決を維持した。自己監査は適合率65.7%・再現率35.5%だった。",
+        "discussion": "必要性は使うオラクルに依存し、テストが検出しない必要な挙動を不要と誤判定しうる。実際、開発者パッチでもO_testでは33%が不要と判定され、強化オラクルでは差の符号が逆転する。ユニットを1つずつ戻すため相互依存を扱えない点、役割ラベルに人手検証がない点、単一ハーネスと成功軌跡のみを対象とした点も限界である。今後は人手ラベルによる検証、他ハーネスでの再現、学習データから不要ユニットを除くデバロート学習が課題である。",
+        "next": [
+          {
+            "title": "Refine after generation: Toward correct and concise patches in LLM-based program repair",
+            "reason": "リポジトリレベルでエージェントのパッチが開発者の約2倍の変更を含むことを示した、本研究が直接比較している先行研究であるため。"
+          },
+          {
+            "title": "Are \"solved issues\" in SWE-bench really solved correctly? an empirical study",
+            "reason": "ベンチマークのテストが検出しない挙動差を調べており、本研究の挙動プローブ(PatchDiff型)の元になっているため。"
+          },
+          {
+            "title": "When models edit too much: On the fidelity of minimal code edits",
+            "reason": "関数レベルの過剰編集を測定した研究であり、本研究のリポジトリレベル分析と対比して読めるため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "AI コードレビュアーにはどれだけの推論工数が必要か：もっともらしいが誤ったパッチでの検証",
+      "original": "How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches",
+      "url": "https://arxiv.org/abs/2611.33639",
+      "source": "arXiv",
+      "date": "2026-11-25",
+      "authors": [
+        "Zax Shen",
+        "Hanling Zhang",
+        "Zixu Wang"
+      ],
+      "summary": "テストを通るが、より強いテストでは失敗するパッチを、AI レビュアーが推論工数の設定（低・中・高）ごとにどれだけ見抜けるかを調べています。SWE-bench Verified の Django パッチ 90 件を、Claude の 3 モデルがそれぞれレビューしました。",
+      "why": "AI レビューのコストと検出精度のバランスを決める根拠になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "AIコーディングエージェントが書いた「ベンチマークのテストは通るが、より強いテストでは失敗する(もっともらしいが誤った)パッチ」を、AIレビュアーがどの程度の推論effort(low/medium/high)で見抜けるかを調べた実証研究です。Claude Opus/Sonnet/Haiku 5.5の3モデルが、SWE-bench VerifiedのDjangoパッチ90件を各effortでレビューしました。レビューゲートのコストと精度のトレードオフを明らかにしています。",
+        "novelty": "コードのLLM-as-a-judge研究は多くあります。本研究は同一モデルファミリー内でeffort設定だけを変え、同じ90パッチを対にして比較する点が新しいです。レビュアーにテスト実行などのツールを与え、敵対的に作ったパッチではなく実際のエージェント出力を使っています。Opus部分は事前登録された確証的研究で、データ・コード・費用記録も公開されています。",
+        "method": "ラベルは、SWE-ABSで強化したテストの結果から作りました。Verifiedのテストを通りSWE-ABSで失敗するパッチを「誤り」、両方通るものを「正しい」とし、7つの規則で全ラベルを再確認して11件を修正しました(最終的に誤り55件、正しい35件)。レビュアーはClaude Codeを非対話モードで使い、インターネットなしのコンテナ内で、課題文とパッチを渡して実行しました。モデルとeffortだけを変え、各パッチを全設定で1回ずつレビューしています。評価指標は誤受理率(false success)、誤却下率(false alarm)、balanced agreement、レビュー単価です。検定には対応のあるMcNemar検定、Tango法による非劣性検定、コスト比のBCaブートストラップを使い、Holm補正で多重性を調整しています。探索的に、却下理由の符号化と、上流の修正をモデルが記憶しているかを測るrecall testも行いました。",
+        "validation": "どのモデルでもhighはlowより誤パッチの受理が少なく、誤受理率はOpusで.67→.45、Sonnetで.65→.49、Haikuで.78→.51でした。Opusのmediumはhighに対し15ポイント以内で非劣性でした(差.018、95%CI [-.065,.108])。ただしコスト削減は20%で、事前登録の30%には届きませんでした。SonnetとHaikuのmediumは39%・51%安い一方、非劣性は示せませんでした。バランス一致度はOpusのmediumとhighが最良で、Haikuのhighは単価がOpusのmediumの約8%でした。",
+        "discussion": "どの設定も誤パッチを45%以上受理しており、強いゲートにはなりません。誤パッチ55件のうち32件は、失敗するテストの要求が課題文から必ずしも導けない可能性があります。それらを除くと、どのモデルでも精度に関する2つの仮説は成り立ちませんでした。Sonnet・Haikuの結果は事前登録されていない探索的なものです。Opusとは実行日も異なります。ラベルはSWE-ABSという公式修正由来のテストに依存し、対象はDjangoのみ、サンプルも90件と小さいです。",
+        "next": [
+          {
+            "title": "SWE-ABS: Adversarial benchmark strengthening exposes inflated success rates on test-based benchmark",
+            "reason": "本研究のラベルの根拠となる強化テストの生成方法と、ベンチマーク成功率が過大評価される実態を理解できるため。"
+          },
+          {
+            "title": "Are “solved issues” in SWE-bench really solved correctly? An empirical study",
+            "reason": "SWE-benchで「解決」とされたパッチの誤りという問題設定を、実証的に掘り下げているため。"
+          },
+          {
+            "title": "CodeJudgeBench: Benchmarking LLM-as-a-judge for coding tasks",
+            "reason": "コード評価における推論型ジャッジの性能を比較しており、本研究のレビュアー設計の背景になるため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "AI 生成コードの問題の分類：リポジトリ履歴、AI との会話、開発者インタビューから",
+      "original": "AI-Generated Code Issues: A Taxonomy from Repository Histories, AI Conversations, and Developer Interviews",
+      "url": "https://arxiv.org/abs/2611.32676",
+      "source": "arXiv",
+      "date": "2026-11-24",
+      "authors": [
+        "Rosalia Tufano",
+        "Nargiz Humbatova",
+        "Daniele Bifolco",
+        "Gunel Jahangirova"
+      ],
+      "summary": "リポジトリ履歴、AI との会話、開発者インタビューを組み合わせた混合手法で、実際の開発で AI 生成コードにどんな品質問題が現れるかを分類しています。コードレビューやテストを、AI 生成コードに多い問題に合わせて調整することを狙っています。",
+      "why": "レビューやテストの観点を AI 生成コード向けに見直す手がかりになります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "実際のソフトウェア開発で開発者がAI生成コードに帰属させた品質問題を、GitHubコミット履歴、開発者とAIの共有会話、実務者・研究者20名へのインタビューという3つの情報源から分析した研究です。その結果、機能バグ以外も含む87種類の品質問題からなる階層的な分類体系(タクソノミー)を構築しました。AIコーディング支援のコードレビューやテスト、評価の設計に役立てることを狙っています。",
+        "novelty": "先行研究は主にHumanEvalやCoderEvalなどのベンチマークでLLMを実行して問題を分類していました。本研究は実開発の記録(修正コミット、会話、インタビュー)から問題を抽出します。Fine-grainedなラベルを付けた結果、既存の分類にない50種類の問題型を含む分類体系が得られました。会話分析ではコミットに残りにくい高レベルの推論失敗を、インタビューではテスト関連の問題を補完できた点も新しい点です。",
+        "method": "GHArchive(2022年1月〜2025年10月)のコミットメッセージを、修正動作・問題表現・因果帰属表現・AIツール名(17種)の4要素を近接制約付きの正規表現で照合し、914件を抽出しました。これを2名ずつで手作業のオープンコーディング(リフレクシブ・テーマ分析)にかけ、真陽性を分類しました。ChatGPT共有会話はDevGPTの手法を再現して6,491件を収集し、メッセージ交換数やコードの有無、謝罪表現でフィルタして299件に絞り込みました。インタビュー20件の書き起こしは、既存ラベルを初期値としてコーディングし、分類体系を拡張・検証しました。",
+        "validation": "コミット914件のうち真陽性は230件で、51種類の問題型が得られました。会話299件(1,863メッセージ交換)からは453件の真陽性が見つかり、新規リーフ25件を追加しました。インタビュー(185箇所の有効な記述)ではさらに11リーフと1サブカテゴリを追加し、最終的に87種類・8ルートカテゴリとなりました。偽陽性判定のCohenのκはコミットで0.76、会話で0.70です。機能的正しさが全体の38.8%、ビルド/コンパイル/静的エラーが25.2%、保守性・可読性が11.8%を占めました。インタビューでは8ルートすべてと、リーフ76件中46件(61%)が確認されました。",
+        "discussion": "コミットメッセージにAI由来と明記された事例のみが対象で、明記されない問題は漏れる可能性があります。また、会話はChatGPTのみで、Claude/Geminiは収集できませんでした。インタビューは便宜的サンプリング(20名)で、うち研究者は3名です。分類体系はAI生成コードの問題の頻度や重大度の比較ではなく、問題の種類を整理するものです。今後は、会話の複数ターンにわたる要件保持や、API の意味的な正しさを評価するベンチマークが求められます。",
+        "next": [
+          {
+            "title": "Bugs in large language models generated code: an empirical study",
+            "reason": "CoderEvalを使った失敗コードの分類で、ベンチマークベースの代表的なタクソノミーとして本研究と比較できます。"
+          },
+          {
+            "title": "Refining ChatGPT-generated code: characterizing and mitigating code quality issues",
+            "reason": "ChatGPT生成コードの品質問題を4カテゴリで整理した先行研究で、本研究の細粒度ラベルとの違いを把握できます。"
+          },
+          {
+            "title": "DevGPT: studying developer-ChatGPT conversations",
+            "reason": "本研究が会話データ収集手法を再現した元データセットで、共有会話の扱い方を理解できます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "diff だけでなく軌跡を見せる：軌跡を使ったコードレビューの実証研究",
+      "original": "Diffs Are Cheap, Show Me the Trajectory: An Empirical Study of Trajectory-Informed Code Review",
+      "url": "https://arxiv.org/abs/2611.31316",
+      "source": "arXiv",
+      "date": "2026-11-23",
+      "authors": [
+        "Zijian Luo",
+        "Pengfei Gao",
+        "Dayi Lin",
+        "Zhiyu Fan"
+      ],
+      "summary": "最終 diff だけでなく、コーディングエージェントの軌跡（途中の判断、失敗した試行、検証の証拠）を独立したレビューエージェントに与えると、コードの問題を見つけやすくなるかを調べています。",
+      "why": "エージェントが書いた PR のレビューで、どんな情報を添えるべきかの示唆になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "コーディングエージェントの開発軌跡（メッセージ、ツール呼び出し、観測結果、修正履歴）を、独立したレビューエージェントに渡すと、最終diffとリポジトリだけのレビューより問題を見つけやすくなるかを実証的に調べた研究。軌跡の見せ方・使わせ方を4通り比較し、効果とトークン・時間・コストの関係も評価した。あわせて、軌跡付きのコードレビュー評価用データセットも構築した。",
+        "novelty": "既存の自動コードレビューは、検索例、PRメタデータ、リポジトリ文脈などでパッチを補うものが中心だった。本研究は、開発過程の証拠（捨てた案、失敗と修正、検証の限界）をレビュー文脈として体系的に検証した点が新しい。全文を渡すだけでなく、表現と利用手順の違いが効果とコストに与える影響まで比較している。",
+        "method": "PRの初期版とマージ版（DeepSWEでは保持された参照実装）の差分から、初期版への指摘を言語モデルに生成させ、参照レビューコメントとした。DeepSWEの113タスクについて3つのコーディング構成で実装と軌跡を集め、339実装と882件の参照コメントを得た。比較した方式は、全軌跡、Messages（ユーザーとエージェントの発話のみ）、Self-selected signals（レビュアーが証拠を自己選択）、Evidence-linked map（出典付きの事実・質問・反例・確認手順を事前に作成）、Code-first adversarial scrutiny（先にコードを見てから軌跡で検証）の5つ。これらをdiffのみのレビューと、Codex CLIとGitHub Copilot CLIの/reviewで比較し、参照コメントの再現率（recall）で評価した。",
+        "validation": "参照コメント生成手法は、人間レビュー済みの100PR・126コメントに対して平均micro recall 81.22%、precision 100%だった。レビュー実験では、diffのみの平均recall 23.03%に対し、全軌跡は25.87%（6構成中4構成で改善）だった。4方式はいずれもdiffのみより4.05〜7.32ポイント高く、Evidence-linked mapが30.35%、Messagesが29.03%だった。検証器の失敗に直結するコメントでは、Evidence-linked mapが22.90%から40.40%に上がった。一方、中央値のレビューコストはdiffのみの約0.36〜0.56米ドルに対し、mapは1.13〜2.06米ドルで、入力トークンは2.81〜6.18倍だった。",
+        "discussion": "指標は参照コメントの再現率で、レビューコメント自体の正確さや有用性は測っていない。参照コメントはLLMが保持された参照実装との比較から作った合成物で、人間の指摘とは異なりうる。効果は構成によって一貫せず（GPT-5.6 Solのコードでは全軌跡で低下）、高い再現率にはコストの増加が伴う。軽量なMessagesが有力な代替になる。",
+        "next": [
+          {
+            "title": "AUGER: automatically generating review comments with pre-training models",
+            "reason": "検索や文脈で補強する自動レビューコメント生成の代表例で、本研究が上乗せした軌跡情報との違いを理解できる。"
+          },
+          {
+            "title": "Automating Code Review Activities by Large-Scale Pre-training (CodeReviewer)",
+            "reason": "学習ベースのコードレビュー自動化の基礎的な研究で、本研究の背景を押さえられる。"
+          },
+          {
+            "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+            "reason": "本研究が扱うコーディングエージェントの軌跡（探索・実装・デバッグ・テスト）の構造を理解できる。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "エージェントの地図は実際の土地と合っているか：コンテキストファイルのアーキテクチャ記述とコードの整合性",
+      "original": "Does the Agent's Map Match the Territory? Architectural Claims in AI Agent Context Files and Their Fit with the Code",
+      "url": "https://arxiv.org/abs/2611.29916",
+      "source": "arXiv",
+      "date": "2026-11-23",
+      "authors": [
+        "Bachan Ghimire",
+        "Daniela Damian"
+      ],
+      "summary": "CLAUDE.md や AGENTS.md の 3,602 ファイルから、パスの記述 41,090 件と依存ルール 184 件を取り出し、リポジトリの実際のコードと突き合わせています。エージェントはこれらのファイルを真として扱うため、内容がコードと合っているかを検証しています。",
+      "why": "コンテキストファイルが古くなるリスクと、その保守の必要性を考える材料になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "CLAUDE.md や AGENTS.md などの AI エージェント向けコンテキストファイルに書かれたアーキテクチャ上の主張が、実際のコードとどの程度一致するかを大規模に調べた研究。対象は、フォルダやファイルを挙げるパス主張と、何が何を import してよいかを定める依存ルールの2種類。3,346個のOSSプロジェクト(3,602ファイル)から、41,090件のパス主張と184件の依存ルールを集めて検証した。",
+        "novelty": "従来の研究は、コンテキストファイルの内容分類、エージェントの性能への効果、コード要素名の陳腐化(context rot)を扱っていた。本研究は、構造と依存のレベルで主張が正しいかを、書かれた日から履歴を追って実コードと突き合わせた点が新しい。READMEを比較基準に置き、エージェント支援コミットとそれ以外でルール違反の出方を比べる探索的分析も加えた。",
+        "method": "パス主張は規則ベースの抽出器で取り出し、スナップショット時点のファイルツリーと照合した。誤検出は、missing 300件と found 100件の人手レビューで除いた。履歴分析では、コンテキストファイルとREADMEの全バージョンをコミット単位で再生し、書かれた時点で無効だった主張、後から陳腐化した主張、修正された主張を区別した。依存ルールは、キーワード抽出の後にLLM(Claude Opus 5.5)で判定して構造化し、全件を筆頭著者が確認した。その後、11の言語系統に対応した import チェッカーで、書かれた時点、スナップショット、後続の各コミットを検査した。エージェント支援コミットは、コミットメッセージ、アカウント、プルリクエストの痕跡から判定し、Mantel-Haenszel オッズ比でプロジェクト内比較をした。LLMの出力は第二のレビュアーが一部を検証した。",
+        "validation": "パス主張の約5%は見つからなかったが、人手レビューで補正した実際の誤りは約2.2%で、READMEの3.5%と同程度だった。コード移動で陳腐化した主張の61%は修正され、その多くは同じコミットで直されていた。一方、依存ルール184件のうち33件(18%)は書かれた日にすでに破られていることが確認され、ほぼすべてが破られたままだった。7,480コミットの探索的比較では、エージェント支援コミットのルール違反率は0.29%、その他は0.16%(約1.8倍)だったが、違反は14件のみで有意ではない。",
+        "discussion": "コンテキストファイルは地図としては信頼できる一方、ルールブックとしては「現状」ではなく「望ましい理想のアーキテクチャ」を書いていることが多い。静的 import のみを対象とするため、破られたルールの数は下限値である。違反が14件と少ないので、エージェント支援コミットが違反しやすいかどうかは結論できず、今後の検証が必要である。",
+        "next": [
+          {
+            "title": "Context rot in agent context files (Treude and Baltes, 2026)",
+            "reason": "コンテキストファイルの陳腐化を識別子レベルで扱った最も近い先行研究で、本研究との差分を理解できる。"
+          },
+          {
+            "title": "Agent READMEs: an empirical study of context files for agentic coding (Chatlatanagulchai et al.)",
+            "reason": "コンテキストファイルにアーキテクチャ記述がどれほど含まれるかを示した大規模な内容分析で、本研究の動機の裏付けになる。"
+          },
+          {
+            "title": "Evaluating AGENTS.md: are repository-level context files helpful for coding agents? (Gloaguen et al.)",
+            "reason": "コンテキストファイルがエージェントの成功率とコストに与える影響を検証しており、記述の正確さが重要になる背景を押さえられる。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "sudo L7：コーディングエージェントはスタッフエンジニアのように振る舞えるか",
+      "original": "sudo L7: Can Coding Agents Act Like Staff Engineers?",
+      "url": "https://arxiv.org/abs/2611.30517",
+      "source": "arXiv",
+      "date": "2026-11-23",
+      "authors": [
+        "Nick Heiner",
+        "Ian Niebres",
+        "Suhaas Garre",
+        "Sushant Mehta"
+      ],
+      "summary": "スタッフレベルのエンジニアが作った 60 件のソフトウェア開発タスクのベンチマークです。多くは非公開の本番コードベースで、最先端モデルが失敗した場面をもとにしています。依頼に書かれていないリスクへの気づき、前提への疑問、既存コードの再利用、確認した範囲の報告などを評価します。",
+      "why": "テストを通すだけでなく、エンジニアとしての判断力をエージェントに求められるかを測る視点です。"
+    },
+    {
+      "title": "DevEx は人間のため、AX はエージェントのため：エージェント作業のコンテキストの健全性を測る",
+      "original": "DevEx is for Humans, AX is for Agents: Measuring Context Health in Agentic Software Work",
+      "url": "https://arxiv.org/abs/2611.33480",
+      "source": "arXiv",
+      "date": "2026-11-24",
+      "authors": [
+        "Gratiana Fu",
+        "Josh Beitler",
+        "Brian Houck"
+      ],
+      "summary": "開発者体験の研究をもとに、Agent Experience（AX）という指標を提案しています。セッションの記録を、Clarity、Actionability、Fidelity、Efficiency の 4 つの観点（CAFE(S) フレームワーク）で、言語モデルが 1〜5 点で採点します。",
+      "why": "エージェントに与える文脈の質を、成果物ではなく入力側から測る考え方として参考になります。"
+    },
+    {
+      "title": "AI エージェントがデータベースで間違えたとき、被害を決めるのは何か",
+      "original": "When an AI agent makes a mistake in a database, what decides the damage?",
+      "url": "https://arxiv.org/abs/2611.30483",
+      "source": "arXiv",
+      "date": "2026-11-23",
+      "authors": [
+        "Abdullah Kaya",
+        "Cevheri Bozoglan",
+        "Yusuf Gundogdu"
+      ],
+      "summary": "本番データベースでエージェントが誤操作したとき、被害の大きさを決めるのがモデル、前段のガード層、DB エンジン自体のどれかを調べています。事前登録した 2 層の研究で、第 1 層では 22 種の典型的なミスをスクリプトで 4 つのリレーショナルエンジンに適用しています。",
+      "why": "エージェントに本番 DB を触らせる際の防御を、どの層に置くべきかの判断材料になります。"
+    }
+  ]
+}

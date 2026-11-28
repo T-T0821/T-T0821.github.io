@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-29",
+  "model": "claude-sonnet-5-5",
+  "overview": "今週は AWS WAF の料金体系の簡素化、API Gateway API Portal による API と AI エンドポイントの検出・保護、IAM の trusted identity propagation 拡張など、ガバナンスとセキュリティ関連の発表が目立ちました。AI エージェント向けでは、Lambda MicroVMs と durable functions の連携、Neptune Graph Sessions、SageMaker HyperPod の運用機能強化が出ています。そのほか、ELB for Envoy の GA、CloudFormation の 206 リソースタイプ追加、Graviton5 インスタンスのリージョン拡大がありました。",
+  "news": [
+    {
+      "title": "AWS WAF の料金体系を簡素化",
+      "original": "AWS WAF introduces simplified pricing",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-waf-introduces-simplified-pricing/",
+      "source": "AWS What's New",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "AWS WAF の課金が、保護対象のリソース、検査するトラフィック、適用する保護レベルの 3 つの軸に整理されました。従来は Web ACL、ルール、ルールグループのサブスクリプション、キャパシティ階層ごとに別々に課金されていました。今後はルールを追加・変更しても請求が変わりにくくなります。",
+      "impact": "既存環境のコストが変わる可能性があるため、新料金での見積もりを再確認する価値があります。"
+    },
+    {
+      "title": "AWS WAF が API エンドポイントの自動検出と保護に対応",
+      "original": "AWS WAF announces automated discovery and protection for API endpoints",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/api-security-with-waf/",
+      "source": "AWS What's New",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "API Gateway、ALB、CloudFront の背後にある API を、AWS Organization 全体で自動検出して AWS WAF で保護する機能が GA になりました。検出には新しい API Gateway API Portal を使います。API Portal はトラフィックログとサービス構成の記録から API を識別し、エージェントやログ転送は不要です。",
+      "impact": "把握できていない API の洗い出しと保護を組織単位で進められます。"
+    },
+    {
+      "title": "Amazon API Gateway が API Portal を発表",
+      "original": "Amazon API Gateway announces API Portal",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-api-gateway-announces-api-portal/",
+      "source": "AWS What's New",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "API Gateway、ALB、CloudFront の背後にある API と AI エンドポイントを、AWS 組織全体で検出、管理、文書化する機能です。AWS 側のトラフィックログとサービス構成の記録から、継続的に更新されるインベントリを作ります。",
+      "impact": "未登録や保守されていない API、保護のない API の可視化に使えます。"
+    },
+    {
+      "title": "AWS WAF が LLM・MCP・A2A エンドポイントの自動検出と保護に対応",
+      "original": "AWS WAF announces automated discovery and protection for LLM, MCP, and A2A endpoints using Amazon Bedrock Guardrails",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/",
+      "source": "AWS What's New",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "API Gateway、ALB、CloudFront の背後にある LLM、MCP、A2A エンドポイントを検出し、Amazon Bedrock Guardrails を使って AWS WAF で保護する機能が GA になりました。検出は API Portal が担います。",
+      "impact": "AI エージェント関連のエンドポイントにも既存の WAF 運用を広げられます。"
+    },
+    {
+      "title": "IAM の trusted identity propagation を IAM federation と Roles Anywhere に拡張",
+      "original": "AWS IAM extends trusted identity propagation to IAM federation and IAM Roles Anywhere, and simplifies it in IAM Identity Center",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam/",
+      "source": "AWS What's New",
+      "date": "2026-11-25",
+      "authors": [],
+      "summary": "ユーザーやワークロードの ID をリクエストと共に対応サービスへ伝える trusted identity propagation が、IAM federation と IAM Roles Anywhere に広がりました。IAM Identity Center での利用手順も簡素化されています。伝播された ID は IAM ポリシー条件や CloudTrail で使えます。",
+      "impact": "アクセス制御と監査で、元のユーザーやワークロードを追跡しやすくなります。"
+    },
+    {
+      "title": "ELB for Envoy が一般提供開始",
+      "original": "Elastic Load Balancing for Envoy is now generally available",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available",
+      "source": "AWS What's New",
+      "date": "2026-11-25",
+      "authors": [],
+      "summary": "オープンソースの Envoy プロキシを動かす新しいロードバランサータイプです。各ロードバランサーは Nitro System によるハードウェア分離がされた専用 EC2 インスタンス上でプロキシを動かします。Envoy の更新、セキュリティパッチ、AZ をまたぐ容量管理は AWS が担います。",
+      "impact": "Envoy を自前運用しているプラットフォームチームは、運用負荷の削減を検討できます。"
+    },
+    {
+      "title": "Lambda durable functions から Lambda MicroVMs をオーケストレーション（開発者プレビュー）",
+      "original": "AWS Lambda now supports orchestrating MicroVMs with Lambda durable functions",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-microvm/",
+      "source": "AWS What's New",
+      "date": "2026-11-25",
+      "authors": [],
+      "summary": "Lambda MicroVMs の実行とライフサイクル管理のため、durable operations を追加する拡張が開発者プレビューで出ました。信頼できないコードやエージェントが生成したコードを、分離されたサンドボックスで実行するワークフローを組めます。",
+      "impact": "CI/CD ジョブやセキュリティスキャナーなど、隔離実行が必要な処理の構成を検討できます。"
+    },
+    {
+      "title": "CloudFormation が 206 の新リソースタイプに対応",
+      "original": "AWS CloudFormation makes resource coverage comprehensive with 206 new types",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-coverage-expansion/",
+      "source": "AWS What's New",
+      "date": "2026-11-24",
+      "authors": [],
+      "summary": "88 サービスにまたがる 206 のリソースタイプが追加されました。SageMaker Hub、Bedrock AgentCore PolicyEngine、EC2 Snapshot などが含まれます。新しい AI 駆動の内部フレームワークで、リソースタイプの追加コストを下げたとのことです。",
+      "impact": "これまで IaC で管理できなかったリソースが CloudFormation で扱える可能性があります。"
+    },
+    {
+      "title": "Amazon Neptune に Graph Sessions を追加",
+      "original": "Amazon Neptune introduces Neptune Graph Sessions, smaller graphs designed for agents that scale to zero and resume automatically",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-neptune-graph-sessions-generally-available",
+      "source": "AWS What's New",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "エージェント向けのコンピュートモードで、メモリと CPU を自動でスケールし、アイドル時はゼロまで縮小します。開始サイズは 4 s-NCU か 8 s-NCU から選べます。プロビジョニング型の最小 16 m-NCU を払わずに、エージェント、ユーザー、タスクごとにグラフを持てます。",
+      "impact": "GraphRAG やユーザー単位の分析で、小さなグラフを多数持つ構成を低コストで試せます。"
+    },
+    {
+      "title": "Aurora Serverless for MySQL が最大 384 ACU に対応",
+      "original": "Amazon Aurora serverless for MySQL now supports up to 384 ACUs",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aurora-serverless-mysql-supports-384-acu/",
+      "source": "AWS What's New",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "Aurora MySQL 互換エディションの Aurora Serverless で、容量の上限が 256 ACU から 384 ACU に 50% 拡大しました。1 ACU は約 2 GiB のメモリなので、1 つのデータベースで最大 768 GiB のメモリまでスケールします。",
+      "impact": "大きめのワークロードでも Serverless を選びやすくなります。"
+    },
+    {
+      "title": "RDS for SQL Server が 1 インスタンスあたり最大 500 データベースに対応",
+      "original": "Amazon RDS for SQL Server now supports up to 500 databases per instance",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/rds-sqlserver-supports-500-databases-per-instance",
+      "source": "AWS What's New",
+      "date": "2026-11-24",
+      "authors": [],
+      "summary": "1 つの DB インスタンスで扱えるデータベース数が、従来の 100 から 500 に増えました。SaaS やマルチテナント構成で、複数のインスタンスに分けていたデータベースを集約できます。",
+      "impact": "インスタンス数の削減による運用の簡素化とコスト削減を検討できます。"
+    },
+    {
+      "title": "CloudFront がオリジンへの HTTP/2 接続に対応",
+      "original": "Amazon CloudFront Announces HTTP/2 Support for Connections to Origins",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/01/amazon-cloudfront-http2-origins/",
+      "source": "AWS What's New",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "カスタムオリジンと VPC オリジンへの接続で HTTP/2 が使えるようになりました。少ない接続で多数のリクエストを送れるため、オリジン側の接続数と TLS ハンドシェイクが減ります。従来はオリジンへの接続が HTTP/1.1 のみでした。",
+      "impact": "API や MCP サーバーを呼ぶ構成で、オリジンの負荷軽減と性能改善が見込めます。"
+    },
+    {
+      "title": "CloudWatch が基本的な OpenTelemetry エンリッチメントを追加料金なしで提供",
+      "original": "Amazon CloudWatch announces basic OpenTelemetry enrichment at no additional cost",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-opentelemetry-enrichment/",
+      "source": "AWS What's New",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "AWS サービスが CloudWatch に出すメトリクスを、PromQL で問い合わせられる OpenTelemetry のデータポイントに変換します。ARN、クラウドプロバイダー、リージョン、アカウント ID がリソース属性として付与されます。",
+      "impact": "AWS のメトリクスを PromQL と OpenTelemetry 形式で扱う監視基盤を、追加費用なしで試せます。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "ModelLess: 共有 GPU 上でマルチティア LLM 推論を行うサーバーレスシステム",
+      "original": "ModelLess: A Serverless System for Multi-Tier LLM Inference on Shared GPUs",
+      "url": "https://arxiv.org/abs/2611.32634",
+      "source": "arXiv",
+      "date": "2026-11-24",
+      "authors": [
+        "Ding Shi",
+        "Wei Wu",
+        "Jiayuan Chen",
+        "Chenghu Yang"
+      ],
+      "summary": "オンライン、非同期、バッチ、ロールアウトの各 LLM 推論を、製品ごとに GPU を確保するとバースト間で遊休が生じるという課題に取り組む論文です。アイドル中のサービスはゼロにスケールし、重みをホストメモリに置いたまま待機します。報告では、GLM-5.2 の TP8 で解放が約 1 秒、復帰が約 4 秒で、コールドスタートの 4 分超より大幅に短くなっています。",
+      "why": "GPU の遊休と待ち時間を減らす LLM 推論基盤の設計として、AWS 上の推論構成の参考になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "ModelLess は、LLM 推論をサーバーレス化するシステムです。ユーザーはモデルサービスを宣言するだけで、インスタンスの配置とスケールはプラットフォームが担います。アイドルなオンラインサービスは重みをホストメモリに残したままスリープ(scale-to-zero)し、空いた GPU を下位ティア(job・flex)に貸し出します。",
+        "novelty": "クラスタマネージャはタスクを不透明なものとして扱い、立ち退きは全か無かです。エンジン単位の研究(sleep mode、InferCept、ConServe)は、1つのエンジンが何を保持するかを決めるだけで、解放した GPU を別モデルに渡しません。ModelLess は、インスタンスの状態を実行・重み・KV・リクエストの4層に分けます。そのうえで、ティアごとに失ってよい層を定める立ち退きセマンティクスを置き、重みを含めて GPU を別モデルへ渡しながら実行中リクエストを失わない点が新しいところです。",
+        "method": "modelentry、modeldispatcher、modellet、SGLang プラグインの4コンポーネントで構成します。sleep/wake は重みをホストメモリに保持して秒単位で復帰させます。pause/resume は実行中リクエストを KV ページやサンプリング状態ごとホストメモリへ退避します。RL ロールアウト用には、重みを別エンジンからコピーする follow/seal 経路があります。プリエンプションは、admission を閉じてからメモリを解放し、abort の前にリクエストを永続キューへ再投入し、失敗時は閉じたまま止める(fail closed)順序で行います。",
+        "validation": "1,100 枚の H20 の1週間分トレースを再生した結果、粗いレイテンシ目標かつ固定のアイドル閾値1つで、GPU 時間の約38%(417 GPU 相当)を貸し出せるとの上限推定を得ました。サービス別の閾値なら約46%(507 GPU)です。ただし 240 秒のコールドスタートでは8%未満しか残りません。1ノードでの4時間の実行(ポリシーごとに1回)では、pause は abort-and-requeue よりも、保持 GPU サンプルあたりのボロワートークンが22%多く、オンラインのレイテンシ中央値は同等でした(176 ms と 170 ms)。GLM-5.2 の TP8 での解放は約1秒、復帰は約4秒で、コールドスタートは4分超です。",
+        "discussion": "貸し出し容量の数値は理想化された上限で、復旧が秒単位で済むことが条件です。job ティアと follow/seal は end-to-end で未評価です。実機評価は1ノードで、ポリシーごとに4時間の実行1回のみです。オンラインの P99 TTFT は 10〜11 秒で、ハンドオーバーが裾を決めます。",
+        "next": [
+          {
+            "title": "ServerlessLLM: Low-Latency Serverless Inference for Large Language Models",
+            "reason": "LLM のコールドスタートを短縮する代表的手法で、ModelLess の sleep/wake と比較できます。"
+          },
+          {
+            "title": "InferCept: Efficient Intercept Support for Augmented Large Language Model Inference",
+            "reason": "エンジン内で中断リクエストの KV をどう扱うかの方針を扱っており、pause/resume の位置づけを理解する助けになります。"
+          },
+          {
+            "title": "ROSE: Rollout on Serving GPUs via Cooperative Elasticity for Agentic RL",
+            "reason": "サービング GPU を RL ロールアウトに流用する関連研究で、ModelLess の job ティアと比較できます。"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "date": "2026-11-29",
+  "model": "claude-sonnet-5-5",
+  "overview": "今週はOpenAIのGPT-6系モデル（Astra、Sol、Luna）が、タンパク質設計、天文データ解析、サポート自動化、コーディングエージェントの大規模運用といった実務に使われる事例が目立ちました。Hugging Faceのブログでは、マルチエージェントの構築・評価、エージェント評価の維持、各種ハードウェア（Trainium3、AMD、RTX PRO 6000）での推論最適化が取り上げられました。論文では、コーディングエージェントを使ったロボット制御や動画生成、CUAベンチマーク、ループ型Transformerや線形アテンションの改良が多く見られました。",
+  "news": [
+    {
+      "title": "GPT-6モデルがタンパク質設計能力を示す",
+      "original": "GPT-6 models demonstrate intrinsic protein-design capabilities",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+      "source": "OpenAI News",
+      "date": "2026-11-24",
+      "authors": [],
+      "summary": "GPT-6モデルが推論とコードを使ってタンパク質の構造と配列を設計しました。実験室での検証では、5つの標的に対して結合の証拠が確認されたとのことです。",
+      "impact": "汎用LLMが科学分野の設計タスクにも使われ始めており、研究開発でのエージェント活用を検討する材料になります。"
+    },
+    {
+      "title": "iFoodが15,000リポジトリでコーディングエージェントを展開",
+      "original": "How iFood scales coding agents across 15,000 repositories",
+      "url": "https://openai.com/business/customer-stories/ifood",
+      "source": "OpenAI News",
+      "date": "2026-11-24",
+      "authors": [],
+      "summary": "OpenAIが、iFoodが15,000のリポジトリ規模でコーディングエージェントを運用している事例を紹介しました。概要は提供されておらず、詳細は原文の確認が必要です。",
+      "impact": "大規模な組織でコーディングエージェントを展開する際の参考事例になる可能性があります。"
+    },
+    {
+      "title": "OpenAIとCisco、Linux向けOSSランタイム「Shirudo」を発表",
+      "original": "OpenAI and Cisco introduce Shirudo",
+      "url": "https://openai.com/index/introducing-shirudo",
+      "source": "OpenAI News",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "OpenAIとCiscoが、Linux向けのオープンソースランタイムShirudoを発表しました。パッチを展開する間も、稼働中のシステムを保護できるようにするものです。",
+      "impact": "運用中のLinuxシステムのパッチ適用やセキュリティ対策を担当するエンジニアは、内容を確認する価値があります。"
+    },
+    {
+      "title": "Richpanel、GPT-6系モデルでサポートの50%を30日で自動化",
+      "original": "Richpanel helps companies automate 50% of support in 30 days",
+      "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
+      "source": "OpenAI News",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "RichpanelはGPT-6 AstraとGPT-6.1 Solでサポート用AIエージェントにツールと手順を持たせ、GPT-6 Lunaで顧客との会話を担当させています。この構成で、30日でサポートの50%を自動化したとしています。",
+      "impact": "用途ごとにモデルを使い分けるエージェント設計の実例として参考になります。"
+    },
+    {
+      "title": "ClayがCodexとChatGPTで営業支援を強化",
+      "original": "Clay helps sales teams win with Codex and ChatGPT",
+      "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
+      "source": "OpenAI News",
+      "date": "2026-11-24",
+      "authors": [],
+      "summary": "ClayのChatGPTとCodex連携により、ユーザーは案件のリサーチやデータの営業施策への変換ができます。推論はGPT-6モデルが担当します。",
+      "impact": "営業・GTM業務のデータ連携にLLMを組み込む際の構成例になります。"
+    },
+    {
+      "title": "CodexとAstraで系外惑星候補を探索",
+      "original": "Searching for distant planets with Astra",
+      "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+      "source": "OpenAI News",
+      "date": "2026-11-24",
+      "authors": [],
+      "summary": "2人のアマチュア天文家が、CodexとAstraを使ってNASAのKeplerとTESSの公開データから系外惑星の候補を探しました。",
+      "impact": "公開データとコーディングエージェントを組み合わせた、専門外の人による分析の可能性を示す事例です。"
+    },
+    {
+      "title": "マルチエージェントシステムの構築・訓練・評価方法",
+      "original": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+      "url": "https://huggingface.co/blog/training-swarms",
+      "source": "Hugging Face Blog",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "Hugging Faceが、マルチエージェントシステムの構築、訓練、評価の方法を解説する記事を公開しました。概要は提供されていません。",
+      "impact": "マルチエージェント設計を検討するエンジニアが、手法を整理するのに役立ちます。"
+    },
+    {
+      "title": "エージェント評価の構築と維持の方法",
+      "original": "How to build and maintain an agentic evaluation",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "source": "Hugging Face Blog",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "Hugging Faceが、エージェント評価を作り、維持していく方法をまとめた記事を公開しました。概要は提供されていません。",
+      "impact": "エージェントの品質を継続的に測る仕組みを作る際の参考になります。"
+    },
+    {
+      "title": "GoogleがAIモードのPersonal Intelligenceを拡張",
+      "original": "A more tailored Google Search that’s uniquely yours",
+      "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+      "source": "Google AI Blog",
+      "date": "2026-11-23",
+      "authors": [],
+      "summary": "検索のAIモードで、Google Wallet、Drive、GeminiアプリをPersonal Intelligenceに接続できるようになりました。ユーザーが明示的に許可した場合に限り、より個人に合った回答が得られます。",
+      "impact": "個人データ連携型の検索体験の方向性を把握する材料になります。"
+    },
+    {
+      "title": "Trainium3で動画生成モデルLTX-2.5を動かす",
+      "original": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+      "url": "https://huggingface.co/blog/video-trainium3",
+      "source": "Hugging Face Blog",
+      "date": "2026-11-27",
+      "authors": [],
+      "summary": "Hugging Faceが、AWSのTrainium3上でLTX-2.5による動画生成を行う事例を紹介しました。概要は提供されていません。",
+      "impact": "GPU以外のアクセラレータで生成AIを動かす選択肢を検討する際の参考になります。"
+    },
+    {
+      "title": "AMD Ryzen/Radeon向けllama.cppベンチマークダッシュボード",
+      "original": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "source": "Hugging Face Blog",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "Hugging Faceが、AMD RyzenとRadeon向けのllama.cppベンチマークダッシュボードを公開しました。",
+      "impact": "AMD環境でローカルLLMを動かす際の性能目安を確認できます。"
+    },
+    {
+      "title": "Nemotron 3.5 Parseのオープンデータ、微調整、高速推論",
+      "original": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
+      "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+      "source": "Hugging Face Blog",
+      "date": "2026-11-26",
+      "authors": [],
+      "summary": "Hugging Faceが、Nemotron 3.5 Parseを土台にしたオープンデータ、ファインチューニング、推論高速化に関する記事を公開しました。概要は提供されていません。",
+      "impact": "文書パースの用途でモデルを調整したり高速化したりする際の手がかりになります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "モデル自身にコンテキスト管理を任せる現状",
+      "original": "Letting Models Manage Their Own Context: Where We Stand",
+      "url": "https://arxiv.org/abs/2611.34147",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-24",
+      "authors": [
+        "Alessio Devoto",
+        "Avinash Vem",
+        "Tara Safavi",
+        "Sanjay Kariyappa"
+      ],
+      "summary": "エージェントのハーネスが要約で圧縮する方式と、モデル自身がコンテキストAPIで圧縮の時期と内容を決める方式を、NVIDIAのオープンソースハーネスで比較しました。コンテキストAPIをうまく使えるモデルは、特に小さい予算で精度が上がり、GPT 6.1はOfficeQA Pro v2の32K予算で21%から56%に向上しました。",
+      "why": "長期タスクのエージェント設計で、コンテキスト管理の方針を決める際に直接参考になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "エージェントのコンテキスト管理を、ハーネスが閾値で自動要約する方式(harness-driven)から、モデル自身がコンテキストAPIで「いつ・何を圧縮するか」を決める方式(model-driven)へ移した場合の効果を実証的に調べた研究。NVIDIAのオープンソースエージェントハーネスNOOAに実装し、文書リサーチと機械学習エンジニアリングのタスクで比較している。あわせて、編集後も変更のない後続部分のKVキャッシュを再利用する推論エンジン側の工夫で、prefill計算を減らせることも示した。",
+        "novelty": "SideQuest、Context Language Models、MEMENTOなど、モデルに自身のコンテキストを管理させる先行研究はある。本研究はそれらを踏まえ、複数の現行モデルに共通のコンテキストAPIを与えて、予算8K〜512Kトークンの範囲で挙動と性能を比較した実証研究という位置づけである。APIの使用頻度、圧縮の強さ、圧縮を始める時期といったモデル間の違いや、context anxietyの現れ方を明らかにした。さらにモデル駆動の編集とサフィックスKV再利用を組み合わせ、精度とprefill計算量の両面から評価した。",
+        "method": "NOOAのcontext API(collapse呼び出しでイベント範囲を要約に置換し、元のイベントはタグ付きでアーカイブして後から取得できる)をモデルに与えた。モデルには、ライブのコンテキスト使用率の表示、85%に達してから圧縮を検討する指示、上限接近時の警告も与えた。比較対象のharness-drivenは、予算の80%で過去履歴を要約し、初期指示と直近10イベントを保持する方式である。コンテキスト予算を絞ることで、長いタスクに相当するコンテキスト圧力を模擬した。推論側では、SGLangにサフィックスKV再利用のプロトタイプを実装し、編集後も変わらない後続テキストのKVキャッシュを再計算せず再利用した。",
+        "validation": "OfficeQA Pro v2(90問)とMLE-bench Lite(22コンペ)で、GPT-6.1 Sol、Kimi K3、DeepSeek V4 Pro、Claude Opus 5.5を評価した。OfficeQA Pro v2の32K予算では、GPT-6.1 Solのスコアが21%から56%へほぼ3倍になった。Kimiは32K予算で累積入力トークンが41%減(36M対62M)で、スコアは43%対41%とわずかに高かった。MLE-bench Liteでの効果は最も厳しい予算に限られ、はるかに小さかった。モデル差も大きく、GPT・Kimi・DeepSeekがAPIを使ったタスクは42〜53%だったのに対し、Opusは4%にとどまった。タイミング指示を外すとKimiとDeepSeekは大幅に早く圧縮し、128K以上の予算ではハーネス基準より約8ポイント低下した。サフィックスKV再利用(Qwen3.6-27B)では、prefill計算がリクエストあたり4〜15%減り、精度への影響は測定できなかった。",
+        "discussion": "ベンチマークが小規模で、圧縮予算の縮小による疑似的なコンテキスト圧力に頼っている。評価したモデルは4つで学習方法も不明なため、GPTが強い理由は推測にとどまる。KV再利用も1モデル・1エンジンでの近似的な検証で、測ったのはprefill計算量であり、エンドツーエンドの遅延やコストではない。今後は、いつ何を圧縮するかを学習したモデルと、コンテキスト編集を安く提供できる推論エンジンの共同設計が課題とされている。",
+        "next": [
+          {
+            "title": "Context Language Models",
+            "reason": "ライブのコンテキストを編集可能にし、学習済みの管理戦略やSuffix Cache Reuseも扱う、本研究に最も近い先行研究であるため。"
+          },
+          {
+            "title": "SideQuest: model-driven KV cache management for long-horizon agentic reasoning",
+            "reason": "モデル主導でKVキャッシュの削除対象を選ぶ手法で、推論エンジンとの協調設計の背景を理解できるため。"
+          },
+          {
+            "title": "MEMENTO: teaching LLMs to manage their own context",
+            "reason": "モデルに自分のコンテキスト管理を学習させる手法で、本論文が訓練の必要性として挙げた方向性の具体例であるため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "コーディングエージェント訓練に適したデータとは：SWE-Gymの分析",
+      "original": "What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym",
+      "url": "https://arxiv.org/abs/2611.30207",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-22",
+      "authors": [
+        "Yikai Zhang",
+        "Mai Xu",
+        "Yunbei Zhang",
+        "Qirui Jin"
+      ],
+      "summary": "SWE-Gymを監査し、9Bのベースモデルが解けないタスクの74%に、正しい修正を拒否するテストがあることを示しました。こうしたタスクを修正または除外すると、SWE-bench Verifiedなどで2.4〜2.7ポイント高いスコアが得られました。",
+      "why": "RL用タスクの報酬ラベルの品質が学習結果を左右することを具体的に示しています。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "RLでコーディングエージェントを訓練する際、隠しテストが報酬ラベルとなる。本研究はSWE-Gymのタスクをテスト単位(fail-to-passのassertion単位)で監査し、報酬ラベルの誤り(正しい修正を落とす偽陰性FN、誤ったパッチを通す偽陽性FP)を実行で裏付けて測定した。監査済みの1,087タスクをSWE-Gym-Verifiedとして公開し、データの質がRLの結果に与える影響を統制実験で調べた。",
+        "novelty": "従来のタスクレベルのLLM判定と異なり、assertion単位で判定し、疑われる誤りは代替修正(witness)や反例を実際に実行して再現できたものだけを誤りとして数える。誤りが勾配を持つか(GRPOでの影響)まで分解して、パス率フィルタが有害なラベル誤りを残すことを示した。また、サイズと難易度を揃えた訓練セットを3シードで比較した点も新しい。",
+        "method": "Claude Opus 5.5とGPT-6.1 Solの2系統のLLMが全F2P assertionを課題文に照らして評価する。フラグが立った箇所ごとに、課題文には沿うが正解パッチとは異なるwitnessパッチを書いて実行する。テストがそれを落とせばFN判定とし、課題文に不足要件(Requirements)を追記して修復するか、修復できなければ除外する。FPは、反例スクリプトで確認できたものを数え、その反例を新テストにしてCleanを強化したClean+FPも作る。訓練にはQwen3.5-9BをGRPO(SWE-agent、80ステップ)で使い、Orig、Orig+Filter、Clean、Clean+FPの各512タスクを比較する。",
+        "validation": "監査対象のうち判定できた2,001タスクの55%にFN判定が出た。ベースモデルが一度も解けないタスクの74%がFN欠陥で、時々解けるタスクでは20%だった。FPは通過パッチの26.1%だった。Cleanは同サイズ・同難易度のOrigより保持テスト(SWE-bench Verified)で+2.4pt、SWE-bench Proで+2.7pt高く、平均ゲインは+3.9ptに対しOrigは+1.4ptだった。Orig+Filterは平均+0.9ptで、パス率フィルタに利得はなかった。Clean+FPは検出可能な差が出なかった(Verified −0.1pt、Pro +1.1pt)。",
+        "discussion": "検証は1つのベースモデル、スキャフォールド、RL手法、タスク源、3シード、80ステップに限られる。CleanとOrigの差は除外・修復・置換の効果が混在し、分離できていない。FP対策の効果は、保持ベンチマーク自体が誤ったラベルを含むうえ、3シードでは同等と断定もできない。検証はLLM判定を実行で裏付けたもので、人手で確認したのは105件のサンプルにとどまる。大規模モデルへの一般化、修復と除外のどちらが優れるか、FPの除去方法は未解決である。",
+        "next": [
+          {
+            "title": "Training Software Engineering Agents and Verifiers with SWE-Gym",
+            "reason": "本研究が監査対象とした訓練タスク集合の原論文で、データ構築とタスク採用基準を理解できる。"
+          },
+          {
+            "title": "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?",
+            "reason": "本研究の保持評価に使われ、人手で書いた要件を課題文に付ける設計が修復方針の参考になる。"
+          },
+          {
+            "title": "Delay, Plateau, or Collapse: Evaluating the Impact of Systematic Verification Error on RLVR",
+            "reason": "FNとFPが系統的に生じたときにRL学習がどう影響を受けるかの理論的・実証的背景を与える。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "検証可能な信念によるRL（RLVB）で怠惰なエージェントを是正",
+      "original": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe",
+      "url": "https://arxiv.org/abs/2611.32884",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-23",
+      "authors": [
+        "Richmond Sin Jing Xuan",
+        "Peilin Feng",
+        "Wenbin Wang",
+        "Soujanya Poria"
+      ],
+      "summary": "エージェントが十分な証拠なしに答えを確定する「怠惰」の問題に対し、各ステップで答えの事後分布を計算し、証拠が足りるまで探索を続けるよう報酬を与えるRLVBを提案しました。",
+      "why": "長期タスクのエージェントが早まって回答する問題への、学習面での対策です。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "長いタスクで十分な証拠が集まる前に答えを確定してしまうエージェントの「怠惰」を扱った研究です。シミュレータが各ステップで隠れた答えの正確な事後分布を計算できる点を使い、Reinforcement Learning with Verifiable Beliefs (RLVB) を提案しています。また、小さな窓から大きな世界を見て、いつ答えるかを判断させる視覚パズルのベンチマーク Pro-Worlds も導入しています。",
+        "novelty": "最終答えだけを報酬にすると、まぐれ当たりと証拠に裏付けられた正解が同じ報酬になります。RLVB は、正解がどれかには依存せず、集めた証拠だけに依存するプロセス報酬を、正確な事後分布から計算します。LLM judge・critic・報酬モデルは不要です。LLM judge を使うPPO (belief + action) と比べ、平均9.3%高い精度で、GPU時間は1.6倍少なく済みます（EMなら4倍少ない）。",
+        "method": "各履歴で、シミュレータが事後分布 b_t を計算します。教師方策 π* は、先読みによる Q値を使い、回答する価値と証拠収集行動の価値を比べて行動を選びます。報酬の主項は、エージェントの行動が教師方策の下で持つ対数確率 log π*(u|b) です。証拠が不十分なときの回答は大きく罰せられ（図1では約-7.4）、追加ステップの罰はわずかな時間割引だけです。報酬はエージェントが書く belief 行（Possible: cups 2, 4 など）を読みませんが、ターン全体の尤度を上げる更新により、belief 行も行動と一緒に学習されます。学習器は、同一履歴からサンプルしたN個のターンを比べるグループ相対の方策勾配か、EMのどちらかです。",
+        "validation": "Qwen3-VL-4B/8B-Thinking と Qwen3.5-4B の3モデルを、HiddenGames（未見のゲーム）、Pro-Worlds、RoboQuest（後2者は学習で未見）の3ベンチマークで評価しました。RLVB は全9設定でベースを上回り、平均+17.1%、EM版は+10.4%でした。一方、結果報酬のGRPOとPPOは平均でベースを下回りました。証拠が十分な状態で回答するエピソードの割合は、3ベンチマークでそれぞれ51%・12%・74%で、ベースは8%・0.4%・36%でした。証拠不十分なうえ belief 行が複数候補を示すターンで確定回答する割合は、0.1〜2.2%にまで下がりました（ベースは3〜68%）。アブレーションでは、belief項だけの報酬では精度が上がらず、効果の源は行動項だと示されました。",
+        "discussion": "belief 行の正確さは全ターンで見るとベースより一貫して高いわけではなく、学習済みエージェントが単独で挙げる答えもしばしば誤りです。つまり改善の主因は、自分の belief に従って行動することであり、証拠の読み取りや証拠収集行動の質の向上ではありません。今後は、読み取りの改善で精度がさらに伸びるかを調べることになります。また、正確な事後分布が計算できる環境が前提で、RoboQuest のように事後分布のないタスクへの適用は限定的です。",
+        "next": [
+          {
+            "title": "Group-in-group policy optimization for LLM agent training (GiGPO)",
+            "reason": "同じ状態を共有するステップをグループ化して細かなクレジット割り当てを行う手法で、RLVB の履歴単位の比較と対比できます。"
+          },
+          {
+            "title": "RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning",
+            "reason": "多段エージェントRLで疎で遅延した報酬が各ステップの推論を強化できない問題を示した論文で、RLVB の動機を理解できます。"
+          },
+          {
+            "title": "Let's Verify Step by Step",
+            "reason": "プロセス報酬モデルの基本文献で、RLVB の「モデル不要の厳密なプロセス報酬」との違いを理解できます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "視覚推論はコードで解く：コーディングエージェントが動画生成モデルを上回る",
+      "original": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+      "url": "https://arxiv.org/abs/2611.34813",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-24",
+      "authors": [
+        "Dezhi Luo",
+        "Fengyuan Yu",
+        "Haotian Zhang",
+        "Zehong Zhao"
+      ],
+      "summary": "同じタスクと評価器で、動画生成モデルとコーディングエージェント（レンダリングプログラムを書いて動画を出力）を比較しました。コード側が視覚推論でより強いという主張です。",
+      "why": "動画生成モデルを視覚推論器とみなす評価パラダイムに対する、反証となる結果です。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "動画生成モデルの視覚推論ベンチマーク VBVR-Pro-Bench を、同じ入力（最初のフレームとプロンプト）・同じ出力形式・同じ公式評価器のままで、コーディングエージェントにも解かせた研究です。エージェントは画素をデノイズせず、答えの動画を描画するプログラムを書きます。動画生成と、プログラム合成による記号的な解法を直接比較しました。さらに、エージェントが書いたプログラムの推論戦略を分類しています。",
+        "novelty": "動画モデルによる「視覚の中で完結する推論」が、記号的な代替手段より信頼できるかは、同一条件で検証されていませんでした。本研究は媒体だけを動画生成からコード生成に替え、他の条件を固定して比較した点が新しいです。また、プログラムを depictive（画像を走査して汎用的な手順を得る）と propositional（ハードコードした値を描画するだけ）に分け、視覚推論の起こり方を分析しました。",
+        "method": "各インスタンスを新しいコンテナで実行します。エージェントには最初のフレーム、プロンプト、出力仕様（フレームサイズ、fps、フレーム数）だけを与えます。正解、メタデータ、生成モデルは使えません。CPUサンドボックスで制限時間は30分、試行は1回で、動画がなければ0点です。Codex、Claude Code、Gemini CLI の3つの閉鎖モデルエージェントと、OpenCode 経由の open-weight 23モデルを評価しました。動画モデルのスコアは公開リーダーボードの値を使っています。プログラムの分類は、同じタスク族の別インスタンスで再実行し、答えが入力に追従するかで判定する行動的な方法です。",
+        "validation": "VBVR-Pro-Bench の500インスタンスで評価しました。閉鎖モデルの3エージェントは 0.923、0.894、0.893 で、全5カテゴリで首位でした。最強の動画モデル（評価器を報酬にRL学習したもの）は 0.670 です。open-weight 最良の GLM-5 は 0.572 で、RL学習モデル以外の全動画モデルを上回りました。open-weight の低スコアは主に動画の未出力（delivery failure）が原因でした。ツール呼び出し回数はスコアを予測せず、閉鎖3エージェントはスコア差が0.030なのにコストは約1桁違いました。1,385本のプログラムでは、depictive の割合は Perception で67%、Transformation で45%、Abstraction で33%、Knowledge で27%でした。どちらの戦略も性能の高低とは対応しませんでした。",
+        "discussion": "このベンチマークはコードで生成され、平坦な色や厳密な幾何、決定的な評価器を持つため、プログラム的な解法に有利です。質感や遮蔽のある実世界映像で同じ優位が成り立つかは未検証です。比較自体も、ツール利用と最大30分の反復ができるエージェントと、1回だけサンプリングする動画モデルとで非対称です。今後は評価器を報酬にしたGRPOによるコード生成方策の学習や、コーディングエージェントと生成レンダラーを組み合わせたハイブリッド化が挙げられています。",
+        "next": [
+          {
+            "title": "VBVR-Pro: a scalable and verifiable suite for native visual reasoning",
+            "reason": "本研究が使うベンチマーク、評価器、動画モデルのリーダーボードの出典で、比較の前提を理解するために必要です。"
+          },
+          {
+            "title": "Video models are zero-shot learners and reasoners",
+            "reason": "動画生成モデルを視覚推論器として評価する流れの代表的な先行研究です。"
+          },
+          {
+            "title": "Visual Programming: Compositional Visual Reasoning Without Training",
+            "reason": "プログラム合成による視覚推論の先行研究で、本研究のアプローチの背景がわかります。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "OS-Omni：クロスプラットフォームの長期ワークフロー向けCUAベンチマーク",
+      "original": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+      "url": "https://arxiv.org/abs/2611.34232",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-24",
+      "authors": [
+        "Hui Shen",
+        "Yunta Hsieh",
+        "Jianing Ma",
+        "Zhuoran Yin"
+      ],
+      "summary": "Windows、Ubuntu、macOS、iOS、Android、Webにまたがる、ライブのクロスプラットフォーム評価環境です。v1にはプラットフォームごとに48タスクと、デスクトップとAndroidを組み合わせる12のワークフローが含まれます。",
+      "why": "複数OSをまたぐ汎用コンピュータ操作エージェントを評価する基盤として使えます。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "OS-Omni は、Windows・Ubuntu・macOS・iOS・Android・Web の6プラットフォームと、デスクトップと Android を組み合わせたクロスプラットフォームのワークフローで、コンピュータ操作エージェントを評価するライブベンチマークです。v1 は 300 タスクで、各プラットフォーム 48 タスクとクロスプラットフォーム 12 件で構成されます。成否は途中経過ではなく、実行後の最終状態で判定します。",
+        "novelty": "既存のベンチマークは Web・モバイル・デスクトップのどれか1つに絞っていました。OS-Omni は複数OSにまたがる長いワークフローと、永続的なアプリ状態の最終状態評価を1つの枠組みで扱います。人間が1タスクに要する操作は 67.54 ステップで、OSWorld の 15.0 ステップより大幅に長いです。さらに、銀行・ショッピング・旅行予約などを再現する自作アプリ群(Open シリーズ18本)を用意し、v1 の 300 タスクのうち 180 をこれらで構成しています。これにより、外部の商用サービスや実アカウントに頼らず再現性を確保しています。また 300 タスクずつ版を重ね、アプリの追加とタスクの難化を進める設計です。",
+        "method": "各タスクは、自然言語の指示、再現可能な初期化、プラットフォーム別アダプタ、実行可能な最終状態評価器で定義されます。初期化では VM スナップショット、Tart VM のクローン、シミュレータのクローン、ADB によるリセットなどを使い分けます。行動空間は2層で、PyAutoGUI 風の共通アクションを、ADB や Appium/XCUITest などの各プラットフォームのネイティブなバックエンドに対応付けます。主な観測は、全プラットフォームで使えるスクリーンショットのみです。クロスプラットフォームのタスクは、デスクトップ画面に scrcpy で Android 端末を映した単一画面で操作します。タスクは5段階の注釈工程(設計、独立レビュー、難易度較正、オラクル軌跡による検証、失敗状態テスト)で作成しました。",
+        "validation": "9モデルと人間を v1 で比較しました。最良の Claude Opus 5.5 はマクロ平均 68.5% で、人間の 77.3% を 8.8 ポイント下回りました。GPT-6-Astra は 66.1%、Gemini 4 Argon は 58.6% です。Linux では frontier の3モデルが人間(74.6%)を上回る一方、iOS と macOS の最良値(41.7% と 54.2%)は人間より 33.5 ポイントと 25.6 ポイント低く、Qwen 3.8 27B と 9B はほとんど解けませんでした。失敗の主な原因は、視覚的な位置特定の誤り、状態追跡の失敗、最終状態の未保存、モーダルダイアログやタイミングの問題の4つに分類されています。",
+        "discussion": "クロスプラットフォームは 12 件しかなく、1件で成功率が 8.3 ポイント動くため、この区分の差は慎重に読む必要があります。macOS と iOS の評価には Apple のハードウェアが、Windows には利用者によるライセンス認証が必要で、再現のハードルになります。評価は主にスクリーンショットのみの設定で、アクセシビリティツリーを併用した場合の評価は今後の課題です。",
+        "next": [
+          {
+            "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+            "reason": "OS-Omni が拡張元とし、ステップ数や人間の所要時間の比較基準にしている、実デスクトップでの実行ベース評価の代表的ベンチマークだからです。"
+          },
+          {
+            "title": "AndroidWorld: A Dynamic Benchmarking Environment for Autonomous Agents",
+            "reason": "モバイル側の動的な評価環境の代表例で、OS-Omni の Android タスクと評価器の設計を比べる手がかりになります。"
+          },
+          {
+            "title": "OpenCUA: Open Foundations for Computer-Use Agents",
+            "reason": "クロスプラットフォームで動くオープンなコンピュータ操作エージェントの基盤で、OS-Omni で評価対象になりうるモデル側の背景を押さえられます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "コンピュータ操作エージェント向けの自己進化型評価環境",
+      "original": "Self-Evolving Evaluation Environments for Computer-Use Agents",
+      "url": "https://arxiv.org/abs/2611.30962",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-22",
+      "authors": [
+        "Wenhao Wang",
+        "Panrong Tong",
+        "Quyu Kong",
+        "Pengxiang Li"
+      ],
+      "summary": "タスクと実行可能な検証器を、ロールアウトの証拠から共進化させるクローズドループの評価環境CUA-SEEを提案しました。難易度上限の固定化や粗い集計スコアといった、静的ベンチマークの弱点に対処します。",
+      "why": "CUAの進歩で既存ベンチマークが飽和する問題への対応策として注目できます。"
+    },
+    {
+      "title": "Stable Gated DeltaNet-2：再帰状態の不安定性の理解と緩和",
+      "original": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+      "url": "https://arxiv.org/abs/2611.34051",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-24",
+      "authors": [
+        "Xichong Zhang",
+        "Xixuan Hao",
+        "Zhichen Liu",
+        "Le Zhou"
+      ],
+      "summary": "Gated DeltaNet-2が長文脈の学習で失敗する原因を、消去時の非正規な演算子による状態の指数的な増大と特定しました。対称な消去と減衰で調整する残差書き込みで、状態の伝播を非拡大に保つ手法を提案しています。",
+      "why": "線形アテンション系モデルを長文脈で安定して学習させる際の知見になります。"
+    },
+    {
+      "title": "Loop Residualsで事前学習済みLLMのループ構造を活用",
+      "original": "Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals",
+      "url": "https://arxiv.org/abs/2611.31094",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-22",
+      "authors": [
+        "Xuanlei Zhao",
+        "Hailun Xu",
+        "Kai Wang",
+        "Yang Luo"
+      ],
+      "summary": "事前学習済みLLMをループ化する際に、各ループ層が以前のループの出力へ直接注意を向けるLoopResを提案しました。ループごとに学習可能なキーを与え、単純なSFTより大きく一貫した改善を狙います。",
+      "why": "パラメータを増やさずに計算量を増やす手法を、既存モデルへ低コストで適用する方向性を示しています。"
+    }
+  ]
+}
