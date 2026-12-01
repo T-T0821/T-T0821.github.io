@@ -68,6 +68,23 @@ const ctx = await browser.newContext({
   viewport: { width: 1280, height: 900 },
 })
 const page = await ctx.newPage()
+// 成果物をダウンロードできない環境でも原因がわかるよう、ページの状態をログに出す
+const dump = async (label) => {
+  const text = (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 1200)
+  const fields = await page
+    .locator('input, textarea, button, [contenteditable="true"]')
+    .evaluateAll((els) =>
+      els.slice(0, 40).map((e) =>
+        [e.tagName.toLowerCase(), e.type, e.id && '#' + e.id, e.name && 'name=' + e.name, e.placeholder && 'ph=' + e.placeholder, e.tagName === 'BUTTON' ? 'text=' + e.innerText.trim().slice(0, 20) : '', e.getAttribute('aria-label') && 'aria=' + e.getAttribute('aria-label')]
+          .filter(Boolean)
+          .join(' '),
+      ),
+    )
+    .catch(() => [])
+  log(`--- ${label}: ${page.url()} (${await page.title().catch(() => '')})`)
+  log('text:', text)
+  for (const f of fields) log('  ', f)
+}
 const shot = async (name) => {
   const file = join(SHOTS, `${String(++step).padStart(2, '0')}-${name}.png`)
   await page.screenshot({ path: file, fullPage: true }).catch(() => {})
@@ -81,6 +98,7 @@ try {
   await page.goto('https://note.com/login', { waitUntil: 'domcontentloaded' })
   await pause(2000)
   await shot('login')
+  await dump('login')
   await page.locator('input[type="email"], input#email, input[name="login"]').first().fill(NOTE_EMAIL)
   await page.locator('input[type="password"]').first().fill(NOTE_PASSWORD)
   await page.getByRole('button', { name: 'ログイン', exact: true }).click()
@@ -148,6 +166,7 @@ try {
   log(`完了 (${MODE}): ${url}`)
 } catch (e) {
   await shot('error')
+  await dump('error')
   log('失敗:', e.message)
   process.exitCode = 1
 } finally {
