@@ -1,0 +1,64 @@
+# 週刊ダイジェストのまとめ記事を note に投稿する
+# 必要な設定（Settings → Secrets and variables → Actions）:
+#   Secrets:   NOTE_EMAIL, NOTE_PASSWORD
+#   Variables: NOTE_MODE = draft（下書き保存）または publish（公開）。未設定なら draft
+name: Post digest to note
+
+on:
+  schedule:
+    # 毎週日曜 12:00 JST（ダイジェストは 9:00 頃に追加される）
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'draft（下書き保存）か publish（公開）'
+        type: choice
+        options: [draft, publish]
+        default: draft
+      date:
+        description: '投稿する号の日付（YYYY-MM-DD）。空なら最新号'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: note
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Post to note
+        env:
+          NOTE_EMAIL: ${{ secrets.NOTE_EMAIL }}
+          NOTE_PASSWORD: ${{ secrets.NOTE_PASSWORD }}
+          NOTE_MODE: ${{ inputs.mode || vars.NOTE_MODE || 'draft' }}
+          NOTE_DATE: ${{ inputs.date }}
+        run: node scripts/note/post.mjs
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: note-shots
+          path: note-shots
+          retention-days: 7
+      - name: Record posted issue
+        run: |
+          git add data/note/posted.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898269+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: note への投稿記録を更新'
+          git push
