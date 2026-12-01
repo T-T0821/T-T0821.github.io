@@ -1,8 +1,6 @@
-# 週刊ダイジェストのまとめ記事を note に投稿する
-# 必要な設定（Settings → Secrets and variables → Actions）:
-#   Secrets:   NOTE_EMAIL, NOTE_PASSWORD
-#   Variables: NOTE_MODE = draft（下書き保存）または publish（公開）。未設定なら draft
-name: Post digest to note
+# 週刊ダイジェストの note 用まとめ記事を作り、GitHub の Issue として届ける。
+# note のログインには reCAPTCHA があり自動ログインできないため、投稿は人が Issue から貼り付けて行う。
+name: Prepare note article
 
 on:
   schedule:
@@ -10,55 +8,39 @@ on:
     - cron: '0 3 * * 0'
   workflow_dispatch:
     inputs:
-      mode:
-        description: 'draft（下書き保存）か publish（公開）'
-        type: choice
-        options: [draft, publish]
-        default: draft
       date:
-        description: '投稿する号の日付（YYYY-MM-DD）。空なら最新号'
+        description: '号の日付（YYYY-MM-DD）。空なら最新号'
         required: false
 
 permissions:
-  contents: write
-
-concurrency:
-  group: note
-  cancel-in-progress: false
+  contents: read
+  issues: write
 
 jobs:
-  post:
+  issue:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: main
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Install Playwright
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
-      - name: Post to note
+      - name: Create issue
         env:
-          NOTE_EMAIL: ${{ secrets.NOTE_EMAIL }}
-          NOTE_PASSWORD: ${{ secrets.NOTE_PASSWORD }}
-          NOTE_MODE: ${{ inputs.mode || vars.NOTE_MODE || 'draft' }}
-          NOTE_DATE: ${{ inputs.date }}
-        run: node scripts/note/post.mjs
-      - name: Upload screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: note-shots
-          path: note-shots
-          retention-days: 7
-      - name: Record posted issue
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ inputs.date }}
         run: |
-          git add data/note/posted.json
-          git diff --cached --quiet && exit 0
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898269+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: note への投稿記録を更新'
-          git push
+          node scripts/note/build.mjs $DATE > note.md
+          title=$(head -1 note.md | sed 's/^# //')
+          if gh issue list --state all --search "\"note投稿: $title\" in:title" --json number --jq '.[0].number' | grep -q .; then
+            echo "$title の Issue は作成済みです"; exit 0
+          fi
+          {
+            echo "noteに投稿する記事です。タイトルは下の1行、本文はその下の区切り線以降をコピーしてください。"
+            echo
+            echo "**タイトル**: $title"
+            echo
+            echo '---'
+            echo
+            tail -n +3 note.md
+          } > body.md
+          gh issue create --title "note投稿: $title" --body-file body.md --assignee "${{ github.repository_owner }}"
