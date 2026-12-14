@@ -14,6 +14,39 @@ export function todayJst() {
 }
 export const DATE = process.env.DIGEST_DATE || todayJst()
 
+/**
+ * 収集期間の基準時刻。DIGEST_DATE を指定したとき（過去の号を作るとき）は、その日の 9:00 JST
+ * （定期実行の時刻）を「今」とみなす。指定がなければ現在時刻。
+ */
+export const NOW = process.env.DIGEST_DATE ? new Date(`${DATE}T00:00:00Z`).getTime() : Date.now()
+
+/**
+ * 要約の進め方。
+ *   cli     … ログイン済みの claude CLI で要約まで行う（手元で `npm run digest` するとき）
+ *   collect … 収集だけして .digest/<DATE>/ に要約の依頼（*.task.md）と候補データを書き出す
+ *   apply   … .digest/<DATE>/ の候補データと、Claude が書いた要約（*.summary.*）からページを作る
+ * collect → （定期実行の Claude が要約を書く）→ apply の流れなら claude CLI のログインは不要。
+ */
+export const MODE = process.argv.includes('--collect') ? 'collect' : process.argv.includes('--apply') ? 'apply' : 'cli'
+export const WORK_DIR = path.join(ROOT, '.digest', DATE)
+export const workPath = name => path.join(WORK_DIR, name)
+
+export function writeWork(name, content) {
+  fs.mkdirSync(WORK_DIR, { recursive: true })
+  fs.writeFileSync(workPath(name), typeof content === 'string' ? content : JSON.stringify(content, null, 2) + '\n')
+  log(`作業ファイル: .digest/${DATE}/${name}`)
+}
+
+export function readWork(name) {
+  const file = workPath(name)
+  if (!fs.existsSync(file)) return null
+  const text = fs.readFileSync(file, 'utf-8')
+  return name.endsWith('.json') ? JSON.parse(text) : text
+}
+
+/** 要約を書いた Claude のモデル名（apply のとき）。未指定なら MODEL */
+export const AUTHOR_MODEL = process.env.DIGEST_AUTHOR_MODEL || MODEL
+
 export const log = (...a) => console.error('[digest]', ...a)
 
 export async function fetchText(url, headers = {}) {
