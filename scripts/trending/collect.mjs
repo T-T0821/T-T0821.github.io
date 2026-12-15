@@ -130,6 +130,14 @@ async function enrich(repo) {
 // 漢字を含むのにかなを含まない文は中国語とみなす（日本語の説明には必ずかなが入る）
 const isChinese = s => /[\u4e00-\u9fff]/.test(s) && !/[\u3040-\u30ff]/.test(s)
 
+// ---------- 除外: 成人向けのリポジトリは紹介しない ----------
+// 名前と説明は広めの語で、README は誤検知を避けるため強い語だけで判定する
+// （画像生成ツールの README には「NSFW フィルター」などが普通に出てくるため）。
+const ADULT_STRONG = /hentai|porn|\bxxx\b|\bjav\b|\br-?18\b|成人向け|成人内容|アダルト|18禁|色情|黄色网站|成人网站/i
+const ADULT_NAME = new RegExp(`${ADULT_STRONG.source}|nsfw|\\badult\\b|erotic|\\bsex\\b`, 'i')
+const isAdultByName = r => ADULT_NAME.test(`${r.fullName} ${r.description || ''}`)
+const isAdultByReadme = r => ADULT_STRONG.test((r.readme || '').slice(0, 3000))
+
 // ---------- 要約 ----------
 const SYSTEM = `あなたは日本のソフトウェアエンジニア向けに OSS の技術解説を書くテクニカルライターです。
 与えられたリポジトリ情報と README だけを根拠に、正確で簡潔な日本語の解説を書きます。
@@ -289,6 +297,7 @@ ${SYSTEM}
 
 \`.digest/${DATE}/${SUMMARY_FILE}\` を次の形で書きます。見出しの行（\`# overview\` と \`# repo: <名前>\`）はこのとおりに書き、
 リポジトリ名は下の一覧の名前をそのまま使います。README が無いなど要約できないリポジトリは、その節ごと省略して構いません。
+成人向け（アダルト）のコンテンツを扱うリポジトリが混じっていたら、その節ごと省略してください。
 
 \`\`\`markdown
 # overview
@@ -368,15 +377,24 @@ async function main() {
 
   const fresh = []
   const carried = []
+  const excluded = []
   for (const c of candidates) {
+    if (isAdultByName(c)) {
+      excluded.push(c.fullName)
+      continue
+    }
     const coveredOn = covered.get(c.fullName.toLowerCase())
     if (coveredOn) carried.push({ ...c, coveredOn })
-    else if (fresh.length < LIMIT) fresh.push(c)
+    else if (fresh.length < LIMIT) {
+      // README を読んでから成人向けと分かったものは外し、次の候補で埋める
+      await enrich(c)
+      if (isAdultByReadme(c)) excluded.push(c.fullName)
+      else fresh.push(c)
+    }
   }
+  if (excluded.length) log(`成人向けのため除外: ${excluded.join(', ')}`)
   log(`要約対象 ${fresh.length} 件 / 紹介済み ${carried.length} 件`)
   if (!fresh.length) return log('新たに要約するリポジトリがありません')
-
-  for (const r of fresh) await enrich(r)
 
   if (MODE === 'collect') {
     writeWork(INPUT_FILE, { date: DATE, repos: fresh.map(({ readme, ...r }) => r), carried })
