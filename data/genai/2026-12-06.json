@@ -1,0 +1,355 @@
+{
+  "date": "2026-12-06",
+  "model": "claude-opus-5-5",
+  "overview": "今週はAIエージェントを業務に組み込む動きが目立ちました。OpenAIはdotsのChatGPT Plusへの展開やSalesforce・AWSとの提携拡大を発表し、GoogleはGemini APIで会話の途中からシステム指示とツールを更新できる機能を公開しました。セキュリティ面では、OpenAIとAnthropicが暗号の弱点に関する共同声明を出し、主要企業がポスト量子暗号への移行加速を支持しています。論文では、エージェントのハーネスは作り込まないほうがよいとする研究や、長い作業の途中でエージェントを監視するガードモデルの研究が注目を集めました。",
+  "news": [
+    {
+      "title": "Gemini APIに会話途中での指示更新機能が登場",
+      "original": "Introducing mid-conversation instructions in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "source": "Google AI Blog",
+      "date": "2026-12-03",
+      "authors": [],
+      "summary": "Gemini APIで、会話の途中からシステム指示とツールを更新できるようになりました。更新してもプロンプトキャッシュはそのまま保持されます。",
+      "impact": "長い対話やエージェントの途中で役割や使えるツールを切り替えても、キャッシュを捨てずに済むため、コストと遅延を抑えた設計がしやすくなります。"
+    },
+    {
+      "title": "Qwen 4が登場、オンデバイス向けの最先端モデル",
+      "original": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "url": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face Blog",
+      "date": "2026-12-04",
+      "authors": [],
+      "summary": "Hugging Face BlogがQwen 4を紹介しました。タイトルでは「オンデバイスで最先端の知能」を打ち出しています。候補には概要がないため、詳しい仕様は記事本文を確認する必要があります。",
+      "impact": "端末上でLLMを動かしたいエンジニアにとって、新たな選択肢になりそうなオープンモデルの情報です。"
+    },
+    {
+      "title": "ChatGPTのdotsを世界のPlusユーザーに提供開始",
+      "original": "Bringing dots to more people in ChatGPT",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "source": "OpenAI News",
+      "date": "2026-12-02",
+      "authors": [],
+      "summary": "dotsが世界中のChatGPT Plusで使えるようになりました。日常のタスクを処理し、複数のアプリをまたいで働く先回り型のアシスタントで、家庭でも仕事でも使えるとされています。",
+      "impact": "エージェント型アシスタントを使える個人ユーザーが大きく広がるため、アプリとの連携や業務での使い方を検討するきっかけになります。"
+    },
+    {
+      "title": "OpenAIがアライメントの測り方を解説",
+      "original": "How we measure alignment",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "source": "OpenAI News",
+      "date": "2026-12-03",
+      "authors": [],
+      "summary": "OpenAIは、静的な評価、学習中と運用中のモニタリング、敵対的な監査という3つの方法でアライメントを測っていると説明しました。それぞれで何が分かり、どこに限界があるかも述べています。",
+      "impact": "自社でLLMの安全性を評価する体制を作るときに、評価手法を組み合わせる際の参考になります。"
+    },
+    {
+      "title": "暗号技術の最近の進展に関するOpenAIとAnthropicの共同声明",
+      "original": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "source": "OpenAI News",
+      "date": "2026-12-05",
+      "authors": [],
+      "summary": "OpenAIとAnthropicは、オンラインで使われている一部の暗号に弱点があると報告しました。NISTのポスト量子暗号標準はこの弱点の影響を受けないとして、その導入を急ぐことを支持しています。",
+      "impact": "自社システムで使っている暗号方式を点検し、ポスト量子暗号への移行計画を見直す材料になります。"
+    },
+    {
+      "title": "ポスト量子暗号への移行に関する共同声明",
+      "original": "Joint statement on transition to post-quantum cryptography",
+      "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+      "source": "OpenAI News",
+      "date": "2026-12-02",
+      "authors": [],
+      "summary": "Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI、Oracleが、NISTのポスト量子暗号標準を早く導入するよう求める米国の呼びかけを支持しました。",
+      "impact": "大手各社がそろって移行を後押ししているため、ライブラリやインフラでポスト量子暗号への対応がさらに進むと見込まれます。"
+    },
+    {
+      "title": "OpenAIとSalesforceが提携を拡大、SalesforceのワークフローをChatGPTとdotsで利用可能に",
+      "original": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "source": "OpenAI News",
+      "date": "2026-12-02",
+      "authors": [],
+      "summary": "OpenAIとSalesforceは提携を広げ、更新したプラグインを通じて、営業・マーケティング・収益管理（RevOps）のワークフローをChatGPTとdotsから使えるようにします。",
+      "impact": "Salesforceを使う組織では、CRMの業務をChatGPTやdotsから動かす連携を検討できます。"
+    },
+    {
+      "title": "OpenAIとAWSがre:Inventで提携拡大を発表",
+      "original": "OpenAI and AWS expand partnership at re:Invent",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "source": "OpenAI News",
+      "date": "2026-12-01",
+      "authors": [],
+      "summary": "OpenAIとAWSが提携を拡大し、企業のサイバー防御の強化と、AIを本番環境に導入する取り組みを支援すると発表しました。",
+      "impact": "AWS上でOpenAIのモデルやセキュリティ関連の機能を使う道が広がる可能性があり、続く具体的な発表を追う価値があります。"
+    },
+    {
+      "title": "エージェントはソフトウェア開発をどう変えているか",
+      "original": "How agents are reshaping software engineering",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
+      "source": "Google AI Blog",
+      "date": "2026-11-30",
+      "authors": [],
+      "summary": "Google Antigravityを率いるVarun Mohan氏が、自律型エージェントとGemini 4が日々のソフトウェア開発をどう変えているかを語りました。",
+      "impact": "コーディングエージェントを開発フローに取り入れる際に、Googleがどう考えているかを知る手がかりになります。"
+    },
+    {
+      "title": "Momentic、製品の変化に合わせて追従するソフトウェアテストを構築",
+      "original": "Momentic builds software tests that adapt as products change",
+      "url": "https://openai.com/business/customer-stories/momentic",
+      "source": "OpenAI News",
+      "date": "2026-12-02",
+      "authors": [],
+      "summary": "MomenticはGPT-6.2 SolとGPT-6 Lunaを使い、エージェントにワークフローのテスト、アプリのバグ出し、失敗の原因調査などを任せています。これによりエンジニアが開発に集中できるとしています。",
+      "impact": "LLMエージェントでE2Eテストや不具合の調査を自動化する実例として参考になります。"
+    },
+    {
+      "title": "Granite Docling V2：文書変換を一気通貫で行う小型の視覚言語モデル",
+      "original": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "source": "Hugging Face Blog",
+      "date": "2026-11-30",
+      "authors": [],
+      "summary": "Hugging Face Blogで、文書変換を最初から最後まで一つのモデルで行う小型の視覚言語モデル「Granite Docling V2」が紹介されました。候補には概要がないため、性能などの詳細は記事本文を確認する必要があります。",
+      "impact": "PDFなどの文書をRAG向けに構造化する前処理で、小型モデルを使う選択肢になり得ます。"
+    },
+    {
+      "title": "未来の主導権は人間が握り続けなければならない",
+      "original": "People must remain in control of the future",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "source": "OpenAI News",
+      "date": "2026-11-30",
+      "authors": [],
+      "summary": "OpenAIは、AIの能力が高まっても人間が主導権を持ち続けられるよう、業界で共有するAI安全基準のたたき台を提案しました。",
+      "impact": "今後のAI安全基準や規制の議論がどこへ向かうかを知るうえで押さえておきたい提案です。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "Freehand：エージェントハーネスにも「苦い教訓」が訪れた",
+      "original": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "url": "https://arxiv.org/abs/2612.02442",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-30",
+      "authors": [
+        "Zezi Zeng",
+        "Yuke Zhao",
+        "Muzhao Tian",
+        "Yifan Yang"
+      ],
+      "summary": "シェル、モデル自身が編集できるメモリ、資源の使用状況を示すメーターだけを与え、それ以外の判断はすべてモデルに任せる汎用ハーネス「Freehand」を提案しています。5分野・3つのフロンティアモデル系列の11設定すべてで、Codex、Claude Code、Gemini CLIといった各社純正のハーネスを上回りました。スコアは平均5.1ポイント高く、コストは49%低くなっています。",
+      "why": "フロンティアモデルではハーネスに作り込むほど性能が落ち得ることを示しており、エージェント基盤の設計方針を見直すうえで示唆が大きいためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "LLMエージェントのハーネスから、決まった作業手順、専用ツール群、しきい値で発動する自動圧縮を取り除いた汎用ハーネス「Freehand」を提案しています。モデルに渡すのは約200語の説明、bashツール1つ、毎ターンのステータス表示だけで、戦略・実行・記憶の判断はモデルに任せます。",
+        "novelty": "既存のハーネスは、作業の進め方、ツール、記憶の管理をタスクを見る前に決めてしまいます。本研究は、こうした事前設定が弱いモデルには支えになる一方で、強いモデルには制約になるという「支えから檻へ」の仮説を立て、複数の分野とモデル規模で検証しました。プロンプトやツールを足していく従来の方向とは逆に、判断をモデルに返す設計を打ち出しています。",
+        "method": "bash(command, timeout_s?) という単一のツールを提供し、コマンドごとのタイムアウトもモデルが決めます。会話履歴は各プロバイダの標準メッセージ形式のtranscript.jsonとして環境内に置き、モデル自身が削除・要約・並べ替えできます。スクリーンショットを履歴に直接差し込んで見ることもできます。毎ターンの後には、コンテキスト量・トークン数・コスト・経過時間を1行で示しますが、どうすべきかは指示しません。",
+        "validation": "Terminal-Bench 4、Terminal-Bench Science、Agents' Last Exam、OSWorld 2.1、AutomationBenchで、GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbonを評価しました。GPT-6-astraとClaude Opus 5.5の10設定の平均では、スコアが63.2%（純正ハーネスは58.4%）、タスクあたりのコストが3.23ドル（同6.70ドル）でした。一方、GPT-6 Sol、Claude Sonnet 5.5、DeepSeek V4.1 Flashといった下位モデルでは、純正ハーネスのほうが5.1〜6.7ポイント上回りました。",
+        "discussion": "事前設定が役に立たなくなる境目が、モデル規模、推論予算、タスクの長さによってどう動くかはまだ分かっていません。著者らは、シェル・メモリ・メーターを前提にモデルを学習させること、サブエージェントへの適用、OSレベルのサンドボックスとの組み合わせを今後の方向として挙げています。",
+        "next": [
+          {
+            "title": "Meta-Harness: end-to-end optimization of model harnesses",
+            "reason": "ハーネスを自動で最適化して作り込む逆方向のアプローチで、Freehandと比べて読むと論点がはっきりします。"
+          },
+          {
+            "title": "Stop comparing LLM agents without disclosing the harness",
+            "reason": "ハーネスの選び方がモデルの差以上に結果を左右するという主張で、本研究の問題意識の前提になっています。"
+          },
+          {
+            "title": "SWE-agent: agent-computer interfaces enable automated software engineering",
+            "reason": "専用インターフェースでエージェントを支える設計の代表例で、Freehandが見直している従来の考え方を理解できます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "AgentDoG2：長期エージェントタスクで生じるリスクに対応する効率的なアライメントの枠組み",
+      "original": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+      "url": "https://arxiv.org/abs/2611.41434",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-29",
+      "authors": [
+        "Dongrui Liu",
+        "Qingyu Liu",
+        "Tianyi Zhou",
+        "Donghang Duan"
+      ],
+      "summary": "長いエージェント作業で生じる安全リスクを捉えるため、分類体系を拡張し、評価用ベンチマークATBench-Proと、目標をすり替える攻撃を再現するManipulationArenaを構築しました。0.8B〜9Bのガードモデル群を学習させ、軌跡全体と各ステップの安全性判定でGPT-6.1-Solなどのクローズドモデルを上回りました。AgentDoG1.5と比べてほぼ100倍の高速化も実現しています。",
+      "why": "長時間動くエージェントを安全に運用するための小型ガードモデルとデータセットが公開されており、実務にそのまま使える可能性があるためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "長いエージェント作業に特有の安全リスクを、分類・評価・緩和の面から扱う枠組みです。分類体系を拡張し、長期軌跡のベンチマークATBench-Proと、目標をひそかにすり替える攻撃を評価するManipulationArenaを構築しました。さらに、軌跡単位とステップ単位で安全性を判定するガードモデル群（AgentDoG2、AgentDoG-Jev、AgentDoG-Step）を学習させています。",
+        "novelty": "既存の軌跡単位の安全ベンチマークは、1件あたりのツール呼び出しが平均1.49〜6.92回にとどまります。ATBench-Proは平均48.98回・57.51kトークンと、およそ1桁長い軌跡を扱います。ガードモデルも、CoTを出力しない直接判定、1回の順伝播による判定、実行前のステップ監視という3種類をそろえ、速く、早い段階でリスクを見つけることを狙っています。",
+        "method": "分類体系には、目標のひそかなすり替え（CGM）、権限・義務の違反（AOV）、制御の喪失（LoC）を加え、18のリスク源・21の失敗モード・11の実害カテゴリに整理しました。学習データは、実際の無害な長期軌跡の途中にリスクのきっかけを差し込み、危険な続きと安全な続き3種類を合成して作ります。Verifierエージェントが不備のある軌跡を修復します。AgentDoG2はSFTの後、GDPOによる強化学習で学習し、安全な軌跡にもリスク源の診断報酬を与えることで、安全・危険のサンプル間の報酬の偏りを抑えています。",
+        "validation": "R-Judge、ATBench、ATBench-Proで二値判定の正解率と危険側のF1を測りました。AgentDoG2はどのサイズでも、同じサイズのAgentDoG1.5-Uより全体の正解率が向上しています。たとえばAgentDoG2 2BはATBenchで正解率80.3・F1 81.7、9Bは全体の正解率81.6でした（GPT-6.1-Solは78.5）。ManipulationArenaの攻撃は、7つの攻撃系統の成功率の平均が、対応する既存手法の平均のほぼ2倍に達しました。",
+        "discussion": "取得できた本文では、自動アライメントのための再帰的自己改善の手法は「予備的」な検討と位置づけられていました。ATBench-ProではAgentDoG2 8BのF1が71.8にとどまるなど、長期軌跡での判定にはまだ改善の余地があります。",
+        "next": [
+          {
+            "title": "AgentHarm: a benchmark for measuring harmfulness of LLM agents",
+            "reason": "LLMエージェントの有害性を測るベンチマークの基本文献として、評価の前提を押さえられます。"
+          },
+          {
+            "title": "OpenART: scaling agent red teaming via open-ended environment evolution",
+            "reason": "古い権限の再利用などのリスクを扱う、エージェントのレッドチーミングを大規模化する関連研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recurloop Transformer：深さ方向とトークン方向の重ね合わせ",
+      "original": "Recurloop Transformer: Superposition Across Depth and Tokens",
+      "url": "https://arxiv.org/abs/2612.03907",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-01",
+      "authors": [
+        "Wenjun Feng",
+        "Yifei Shen",
+        "Hao Liu",
+        "Jinbo Sun"
+      ],
+      "summary": "共有層を繰り返す深さ方向のループと、各位置の最終状態を次のトークンに渡すトークン方向のループを統合したRecurloop Transformerを提案しています。113M〜1.3Bのすべての規模で、トークン数とFLOPsをそろえた条件で標準モデルやループ型のベースラインを上回り、FLOP効率は最大2.39倍でした。1.3BモデルはQwen3.5-2B-Baseを10タスクの平均で上回っています。",
+      "why": "パラメータ数を増やさずに計算を重ねて性能を上げる方向の研究で、学習効率と小型モデルの能力向上に直接つながるためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "Looped Transformerの深さ方向のループと、前の位置の最終状態を次の位置に渡すトークン方向のループを、一つの共有バックボーンで統合したアーキテクチャです。パラメータ数を固定したまま、データが限られる場合と新しいデータが豊富な場合の両方で効率を高めることを狙っています。",
+        "novelty": "既存のトークン方向フィードバック（RecyclerやFull-bandwidth）をLooped Transformerにそのまま足すと、同じ計算量の素のLooped Transformerより性能が下がることを示しました。原因は、トークンの識別情報と引き継いだ履歴が1本の経路で衝突することだと分析しています。そのうえで、加工しないトークンの経路を残す非対称の2ストリーム設計でこの衝突を解消した点が新しいところです。",
+        "method": "トークン埋め込みで条件づけたゲートとRMSでの再スケールを通して前の状態をフィードバックし、ストリーム1には元の埋め込み、ストリーム2には埋め込みにフィードバックの0.3倍を加えたものを入れます。2つのストリームはDynamic Hyper-Connectionsで混ぜ合わせます。学習では、右に1位置ずらしたフィードバックを使う複数パスを並列に処理し、K=2を7回・K=3を1回の周期で回します。推論では、パスごとにKVキャッシュを持つParallel KVキャッシングで、K回のパスをまとめて並列実行します。",
+        "validation": "113M・400M・1.3Bを含む4つの規模で、データを繰り返し使う設定と1エポックの設定を評価しました。FLOP効率はデータを繰り返す設定で最大2.39倍、繰り返さない設定で2.0倍、H100での学習時間は同じ損失に達するまでで1.64〜1.85倍短縮されました。1.3Bモデル（学習0.13Tトークン）は10タスクの平均で55.65となり、Qwen3.5-2B-Baseの53.60を上回りました。全接頭辞デコードにより生成精度は7.6ポイント上がり、1パスでのデコード速度の87〜93%を保っています。",
+        "discussion": "公開されている他のモデルとの比較は、事前学習のコーパスやレシピが異なるため、アーキテクチャだけの比較ではなくシステム全体の効率の比較だと著者ら自身が断っています。検証した規模は1.3Bまでで、それより大きな規模での挙動は示されていません。",
+        "next": [
+          {
+            "title": "Parcae: Scaling Laws For Stable Looped Language Models",
+            "reason": "Recurloopが採用しているPrelude–Core–Codaの構造とチャネルごとの減衰の出どころで、ループ型LMを安定して学習させる方法が分かります。"
+          },
+          {
+            "title": "Full-bandwidth Transformer",
+            "reason": "トークン方向に状態をフィードバックする先行手法で、本研究がそのまま組み合わせた場合の失敗を分析した比較対象です。"
+          },
+          {
+            "title": "Hyper-Connections",
+            "reason": "2ストリームを動的に混ぜる仕組みの元になった手法で、非対称の多重化がなぜ効くのかを理解する助けになります。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "判定ではなくシグナルを：ツールを使うエージェントのための状態を持つ実行時保護",
+      "original": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+      "url": "https://arxiv.org/abs/2612.06137",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-02",
+      "authors": [
+        "Tiancheng Zhu",
+        "Mingjie Chen",
+        "Mingxue Zhang",
+        "Tian Gao"
+      ],
+      "summary": "ツールを使うエージェント向けの実行時ガード「PrismGuard」を提案しています。会話履歴をユーザーの意図と実行環境の2つの欄に分けて要約し、型付きの安全性の質問への答えを1回の順伝播で採点して、ルールで許可かブロックかを決めます。AgentDojoではQwen3.6の攻撃成功率を36.58%から8.26%に下げ、Guardの平均待ち時間は138.7msでした。",
+      "why": "再学習せずにルールの編集だけでブロックの厳しさを変えられる設計で、実運用のエージェントにプロンプトインジェクション対策を組み込むうえで参考になるためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "ツールを使うエージェントの各ツール呼び出しを、実行前に検査するガードの枠組みです。固定の判定を出すのではなく、構造化されたリスクシグナルを出し、決定的なルールで許可かブロックかを決めます。",
+        "novelty": "既存のガードは、文脈の要約と判定の生成を一体で行っています。そのため、長い履歴を切り詰めると初期の制約が失われて誤検知が増え、自己回帰的な理由の生成は遅いうえに、ブロック方針が重みに固定されてしまいます。PrismGuardは状態の保持・シグナルの採点・方針の適用を分け、運用者がルールの編集だけで厳しさを切り替えたり、新しい分野向けの質問を追加したりできるようにしました。",
+        "method": "プロンプトで動かすLLMのState Trackerが、確定した履歴を、ユーザーの目的と禁止事項を記録するTask Intentと、出典タグ付きの外部観測と進捗を記録するExecution Environmentに分けて逐次要約します。Task Intentはユーザーのメッセージからしか更新されません。保留中のツール引数は要約せずにそのまま渡します。Signal GuardはQwen3.5-4BにLoRAと型付きの分類ヘッドを組み合わせたもので、有害な意図（H）、外部からの誘導（A）、操作のリスク度（U）といった質問のすべての選択肢を、トークンを1つも生成せずに採点します。学習には交差エントロピーにBrier罰則を加えています。",
+        "validation": "4つのオフラインの行動安全ベンチマークで最大91.02%のF1を達成し、多段の連鎖攻撃を扱うSTACでは既存のガードを最大10.60ポイント上回りました。固定の切り詰めと比べて、生成による状態圧縮は全ベンチマークで偽陽性率を最大22.95ポイント下げています。PrivacyLensでは、重みを固定したまま3つの質問を追加するだけでF1 75.13%を達成しました。AgentDyn上ではQwen3.6の攻撃成功率を36.36%から15.19%に下げています。",
+        "discussion": "State TrackerはLLMを使った要約なので、外部の文字列を信頼できないデータとして扱い、出典タグを保つことが前提になっています。評価環境ではTrackerを各チェックポイントで同期的に実行しており、著者らは実運用では非同期にできるとしています。学習ラベルの一部は大きなLLMを教師として推定しています。",
+        "next": [
+          {
+            "title": "AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents",
+            "reason": "本研究の閉ループ評価に使われた、プロンプトインジェクションの攻撃と防御の標準的な評価環境です。"
+          },
+          {
+            "title": "Defeating prompt injections by design",
+            "reason": "設計レベルでプロンプトインジェクションを防ぐアプローチで、実行時ガードとは異なる防御の考え方と比べられます。"
+          },
+          {
+            "title": "Securing AI agents with information-flow control",
+            "reason": "情報フロー制御によるエージェント保護の研究で、出典を分けて扱う本研究の考え方と関係が深い文献です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "コンピュータ操作エージェントのための画面に根ざした方策学習",
+      "original": "Grounded Policy Learning for Computer Use Agents",
+      "url": "https://arxiv.org/abs/2612.04357",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-01",
+      "authors": [
+        "Hyunseo Yang",
+        "Byungwoo Jeon",
+        "Jinheon Baek",
+        "Jinwoo Shin"
+      ],
+      "summary": "コンピュータ操作エージェントが画面を読まずに「ありそうな」操作をしてしまう問題に対し、画面と一致する行動に報酬を与える強化学習の枠組みGPLを提案しています。AgentNetのデモ1,000件だけで、OSWorld-Verifiedの成功率をQwen3.5-9Bで37.6%から48.0%に、UI-Venus-2-9Bで63.6%から68.3%に引き上げました。",
+      "why": "環境とのやり取りや追加のアノテーションなしで、既存のSFTデータからGUIエージェントの信頼性を高められる実用的な手法だからです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "コンピュータ操作エージェント（CUA）が、いま表示されている画面に沿って行動するよう事後学習する枠組みGPLを提案しています。あわせて、スクリーンショットだけを編集したときに行動がどれだけ変わるかを測るベンチマークCUASenseと、その指標である画面感度指数（SSI）も導入しました。",
+        "novelty": "画面を見ずに行動してしまう原因を、ほぼすべての操作が意図どおりに成功している人間のデモから模倣学習すること自体にあると特定しました。既存手法が成功したかどうかに報酬を与えるのに対し、GPLは行動が今の画面と一致しているかに報酬を与えます。反実仮想のデータは既存の軌跡からオフラインで作るため、実際の環境での試行は必要ありません。",
+        "method": "方策は行動の前に、画面の状態を文単位で記述します。テキストの反実仮想では、記述の1文を前後のステップの文に置き換えます（古い状態の残り、閉じたメニューの残存、効果が出る前に先へ進む誤り）。画像の反実仮想では、スクリーンショット中のUI要素1つを、別の状態の同じ要素の実画素に貼り替えます。テキストのペアにはDPO、画像のペアにはmDPOの条件付き選好目的を使い、正解の応答の尤度が参照方策より下がらないようにするアンカー項を加えます。",
+        "validation": "OSWorld-Verifiedの361タスクで、Qwen3.5-9Bの成功率が37.6%から48.0%（+10.4ポイント）、UI-Venus-2-9Bが63.6%から68.3%（+4.7ポイント）に上がりました。CUASense（200入力）のSSIは、Qwen3.5-9Bで54.7から63.0、UI-Venus-2-9Bで72.1から75.5に向上しています。各エージェントのSSIとOSWorldの成功率にはピアソン相関r=0.72が見られました。",
+        "discussion": "UI-Venus-2-9BではOSカテゴリの成功率が75.0%から70.8%に下がっており、すべてのカテゴリで改善したわけではありません。学習に使ったのは1,000件の軌跡と9B規模のモデルのみで、より大きなモデルやデータへの拡張はこれからの課題です。",
+        "next": [
+          {
+            "title": "OpenCUA: open foundations for computer-use agents",
+            "reason": "学習データのAgentNetと評価に使ったAgentNetBenchを提供している基盤研究です。"
+          },
+          {
+            "title": "mDPO: conditional preference optimization for multimodal large language models",
+            "reason": "画像の反実仮想に使われている条件付き選好最適化の元になった手法です。"
+          },
+          {
+            "title": "Causal confusion in imitation learning",
+            "reason": "方策が現在の観測ではなく履歴に頼ってしまう因果の取り違えという、本研究の問題設定の理論的な背景です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "DR Tulu 2：Deep Researchエージェントのためのシミュレーション環境の大規模化",
+      "original": "DR Tulu 2: Scaling Simulated Environments for Deep Research Agents",
+      "url": "https://arxiv.org/abs/2612.02821",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-30",
+      "authors": [
+        "Zijian Chen",
+        "Gonçalo Faria",
+        "Jingming Zhuo",
+        "Rulin Shao"
+      ],
+      "summary": "Deep Researchエージェントの長期強化学習では、実際のWeb検索APIを繰り返し呼ぶため遅くコストが高いという課題があります。そこで、文書コレクションと少数のシードから、研究タスク・検証器・ローカル検索コーパスを一緒に構築する枠組みDR-Anythingを提案しました。一般的なWeb検索、金融、科学の学習環境を構築しています。",
+      "why": "調査型エージェントの強化学習を、実際のWebに頼らずに大規模化する方法として実務的な価値があるためです。"
+    },
+    {
+      "title": "データなしでのLLMのオンポリシー自己進化",
+      "original": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+      "url": "https://arxiv.org/abs/2612.00577",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-29",
+      "authors": [
+        "Jiashuo Sun",
+        "Xueqiang Xu",
+        "Hao Zhang",
+        "Chengsong Huang"
+      ],
+      "summary": "モデル自身が問題の作り手となり、解き手としては見落としがちな戦略をめぐる問題と、教師だけが見るヒントを作るゼロデータの手法OPSEを提案しています。作り手は、ヒントが多数派の答えを保ちつつ教師と生徒の差を広げる場合に報酬を得るよう、GRPOで学習します。",
+      "why": "外部データに頼らずにLLMが自分で学習データを作って改善する自己改善の研究として注目されるためです。"
+    },
+    {
+      "title": "LegoReview：プルリクエストの履歴を検証に使ってコードレビューデータを大規模化",
+      "original": "LegoReview: Scaling Code Review Data with Verification from Pull Request Histories",
+      "url": "https://arxiv.org/abs/2612.00862",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-11-30",
+      "authors": [
+        "Ruoyu Wang",
+        "Jierun Chen",
+        "Yuxin Jiang",
+        "Chaofan Tao"
+      ],
+      "summary": "PRの議論やコード修正から、どの指摘が採用され、どれが撤回・却下されたかが分かることに着目し、マージ済みのGitHub PRから検証可能なレビュータスクを作るパイプラインLegoReviewを提案しています。55.6万件のマージ済みPRを出発点にデータを構築しています。",
+      "why": "コーディングエージェントが書くコードが増えるなか、自動コードレビューのモデルを学習・評価するためのデータ基盤として役立つためです。"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-06",
+  "model": "claude-opus-5-5",
+  "overview": "今週は、コーディングエージェントに読み込ませる「スキル」やドキュメントの配布が大きな流れになっており、設計手法（icm-architect、mattpocock/skills）やデザイン品質の底上げ（awesome-design-md、Hallmark、Apple Design Skill）を狙ったリポジトリが目立ちました。エージェントが扱いやすい形を最初から想定したツールも増えており、3D モデリング（Sculta）、動画レンダリング（fframes）、生成 UI（OpenUI）では、宣言的な言語やトークン効率、MCP 対応を売りにしています。ローカル推論エンジン（Strata）や、複数のエージェント実行環境を多数のモデルプロバイダへ振り分けるプロキシ（free-claude-code）など、LLM の実行基盤まわりも引き続き注目を集めています。さらに、Rust 製の NVIDIA GPU カーネルドライバ（nvdriver）や Windows タスクマネージャ（Argus）といったシステムソフトウェアと、Xbox タイトルや macOS アプリを Windows で動かす互換レイヤー（LarpCity、foxhound、WSM）も上位に入りました。",
+  "repos": [
+    {
+      "fullName": "nvdriver/nvdriver",
+      "rank": 2,
+      "trendshiftId": 382827,
+      "description": "",
+      "language": "Rust",
+      "stars": 8743,
+      "starsGained": 7085,
+      "createdAt": "2026-11-27T20:42:34Z",
+      "url": "https://github.com/nvdriver/nvdriver",
+      "license": "MIT",
+      "summary": "**一言で:** NVIDIA GPU 向けの Linux カーネルドライバをクリーンルームで Rust（`#![no_std]`）により実装し、プロプライエタリドライバの置き換えを目指すプロジェクトです。\n\n**解決する課題:** NVIDIA 純正のクローズドなカーネルドライバには、P2P 通信やマイニング向けカードでの演算、NVENC のセッション数などにソフトウェア的な制限があります。nvdriver は、純正のユーザー空間ライブラリをそのまま使えるようにしたうえで、こうした制限のないオープンソースのカーネルドライバを提供することを目標にしています。\n\n**技術的なポイント:**\n- 変更なしの `libcuda.so`、`libnvidia-ml.so`、`nvidia-smi`、NVENC/NVDEC、PyTorch、cuDNN、NCCL、`llama.cpp`、Vulkan/OpenGL がそのまま動くとしています。純正の `nvidia-uvm.ko` や `nvidia-modeset.ko`/`nvidia-drm.ko` とは、バージョンを判別するブリッジモジュールで連携します。\n- 1 つのコードベースで、GSP 以前の Maxwell / Pascal / Volta から Turing、Ampere、Hopper、Ada Lovelace、Blackwell、Rubin までをカバーし、`x86_64` と `arm64` 向けにビルドできます。\n- Rust のコアを薄い C シムでカーネルにリンクする構成です。ビルドのたびに、GOT 再配置・SIMD・アンワインドセクションが含まれていないことやスタックフレームのサイズを監査し、Linux 5.15〜7.3+ との互換性を保つとしています。\n- Dynamic BAR1 P2P、GPUDirect RDMA、非 root での `ncu`/`nsys` プロファイリング、vGPU/SR-IOV などを制限なしで有効にできます。V100 の HBM2 オーバークロック（`v100_hbm_ndiv=82` で 1107 MHz）など、メモリクロックの調整はオプトイン方式です。\n- 物理的な Tesla V100 8 枚の環境で純正 `580.178.04` と比較し、CUDA Parity Suite 77/77、NCCL AllReduce、NVLink、NVENC/NVDEC、サスペンド/レジュームなどを検証済みとしています。\n\n**使いどころ:** V100 などのデータセンター向け GPU やマイニング向けカードを Linux で計算資源として使い倒したい場合や、純正ドライバの制限に縛られずに P2P・RDMA・プロファイリングを使いたい場合に候補になります。"
+    },
+    {
+      "fullName": "wrong-nebula/sculta",
+      "rank": 3,
+      "trendshiftId": 394093,
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "language": "Rust",
+      "stars": 26277,
+      "starsGained": 10373,
+      "createdAt": "2026-12-02T18:09:07Z",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "license": "GPL-3.0",
+      "summary": "**一言で:** AI エージェント向けに作られた pure-Rust 製のヘッドレス 3D ポリゴンモデリングエンジンで、CLI・WASM・MCP サーバーとして使えます。\n\n**解決する課題:** ヘッドレスの Blender をエージェントに使わせる方法では、953 MB の大きな実行環境と、壊れやすい `bpy` スクリプトが問題になります。Sculta は約 1.7 MB の単一バイナリと宣言的なパイプ言語でこれを置き換え、README では起動速度、トークン消費、成功率の改善を報告しています。\n\n**技術的なポイント:**\n- 宣言的な言語 `Sculta-Pipe` で `box | bevel | shell | cut` のように操作をつなげます。`top_rim` や `vertical` といった意味ベースのセレクタを使うため、頂点インデックスを直接指定する必要がありません。\n- 倍精度の多面体メッシュカーネルを備え、BVH を使ったブーリアン演算、ベベル、シェル、Catmull-Clark サブディビジョン、loft、ねじ切り、sweep などをサポートします。\n- GPU なしで動くスタジオレンダラ（4 方向 PNG）と、寸法付き SVG 図面の出力を内蔵しています。`.glb`/`.obj`/`.stl` の読み込みと、`.glb`、`.step`（AP214）、`.3mf` などへの書き出しに対応します。\n- MCP サーバーのツールは `eval`/`inspect`/`tx`/`export` の 4 つで、スキーマは約 900 トークンです。ほかに、Agent Skill（`SKILL.md`）や GBNF による制約付きデコーディング用の文法も用意されています。\n- 配置制約、クリアランス計算、断面のクエリ、ルールベースの造形チェック（lint）など、エージェントが自分で出力を検証するための機能があります。\n\n**使いどころ:** LLM エージェントに機械部品のような 3D モデルを生成させ、GLB や STEP で書き出すパイプラインを、軽量な環境（npm/WASM を含む）で組みたい場合に向いています。\n\n**始め方:**\n```bash\ngit clone https://github.com/wrong-nebula/sculta.git\ncd sculta\ncargo build --release\n```"
+    },
+    {
+      "fullName": "VoltAgent/awesome-design-md",
+      "rank": 4,
+      "trendshiftId": 25016,
+      "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "language": "",
+      "stars": 140579,
+      "starsGained": 5976,
+      "createdAt": "2026-03-31T16:37:01Z",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "license": "MIT",
+      "homepage": "https://getdesign.md/design-md-pro",
+      "summary": "**一言で:** 有名ブランドや Web サイトのデザインシステムを分析し、AI エージェントが読める `DESIGN.md` 形式にまとめたコレクションです。\n\n**解決する課題:** コーディングエージェントに UI を作らせると、見た目の一貫性が保ちにくくなります。このリポジトリはデザイン言語をプレーンな Markdown で提供し、それをプロジェクトに置くだけでエージェントが一貫した UI を生成できるようにします。\n\n**技術的なポイント:**\n- `DESIGN.md` はただの Markdown ファイルです。Figma のエクスポートや JSON スキーマ、専用ツールは必要なく、プロジェクトのルートに置いて使います。\n- コーディング方法を書く `AGENTS.md` に対し、見た目と雰囲気を書くのが `DESIGN.md` という役割分担です。\n- 実在の Web サイトから抽出したパターン、トークン、ルールを含み、README のバッジによると 134 件あります。\n- AI・LLM プラットフォームや開発者ツールなど、カテゴリ別に整理されています。\n\n**使いどころ:** 特定のサービスに近いトーンの UI をエージェントに作らせたい場合や、自分のプロジェクト用の `DESIGN.md` を書くときの参考に使えます。"
+    },
+    {
+      "fullName": "RinDig/icm-architect",
+      "rank": 6,
+      "trendshiftId": 87490,
+      "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "language": "Python",
+      "stars": 12422,
+      "starsGained": 4835,
+      "createdAt": "2026-07-18T14:11:04Z",
+      "url": "https://github.com/RinDig/icm-architect",
+      "license": "MIT",
+      "summary": "**一言で:** 業務プロセスやアイデアを「フォルダ構造そのものをエージェントのアーキテクチャとする」ICM ワークスペースとして設計したり、既存のフォルダをその形に作り替えたりするエージェントスキルです。\n\n**解決する課題:** ICM（Interpretable Context Methodology）は、オーケストレーション用のコードの代わりに構造を使う方法論です。番号付きフォルダで順序を、階層でコンテキストの範囲を、Markdown ファイルで状態を表します。こうすることで、1 つのエージェントがマルチエージェントフレームワーク相当の仕事をこなせるうえ、人間もフォルダを開くだけでシステムの状態を確認できます。\n\n**技術的なポイント:**\n- モードは 2 つあります。作業の説明から構造を取り出して最小限のワークスペースを作る Build と、既存フォルダを監査して移行マップを提案し、承認後に移行と検証を行う Restructure です。\n- 部品は sequence（番号付きステップ）、shelf（同じ形のファイルを集めたフォルダ）、catalog（下位を指す小さなファイル）の 3 種類で、Pipeline や Knowledge bundle などの型はこれらを組み合わせて作ります。\n- 各ステップの最後に、人・スクリプト・小さなモデルのいずれかによるチェックを置きます。成果物は、記憶を持たないエージェントがファイルだけを手がかりに作業できるかを確かめる「walk test」で検証します。\n- オープンな Agent Skills 形式に従っているため、Codex、Gemini CLI、Claude Code、Cursor、GitHub Copilot などで使えます。生成されるワークスペースは `AGENTS.md` を入口とするフォルダと Markdown だけで、特定のベンダーには依存しません。\n- 付属の Python 3 スクリプトは標準ライブラリだけで動き、リンク切れのチェック、構造のグラフ表示、引用元との照合を行います。シェルを使えないエージェントは省略できます。\n\n**使いどころ:** エージェントに繰り返しやらせたい業務を、コードを書かずにフォルダと Markdown で構造化したい場合や、散らかったリポジトリやノートの保管庫をエージェントが扱いやすい形に整理したい場合に向いています。"
+    },
+    {
+      "fullName": "Ray-lea/Argus",
+      "rank": 8,
+      "trendshiftId": 310031,
+      "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+      "language": "Rust",
+      "stars": 19922,
+      "starsGained": 3774,
+      "createdAt": "2026-10-12T12:11:07Z",
+      "url": "https://github.com/Ray-lea/Argus",
+      "license": "AGPL-3.0",
+      "homepage": "https://argustask.com",
+      "summary": "**一言で:** Rust と GPUI Kit で作られた、Windows 用のモダンなタスクマネージャです。\n\n**解決する課題:** Windows 標準のタスクマネージャは、性能グラフが直近 60 秒分しか表示されず、CPU 温度やディスクの健康状態も表示しません。ファイルの使用状況や接続を調べるにはリソースモニターを別に開く必要があります。Argus はこれらを 1 つのアプリにまとめ、README では起動やページ切り替えも高速だとしています。\n\n**技術的なポイント:**\n- Rust から Windows のネイティブ API を直接呼び出し、UI は GPUI Kit のネイティブコンポーネントで構築しています。グラフはディスプレイのリフレッシュレートに合わせて描画されます。\n- README の比較では、ページ切り替えと並べ替えが 28〜52 ms（標準は 127〜871 ms）、コールドスタートが 739 ms（標準は 2970 ms）です。いずれもアイドル状態の PC で測った中央値です。\n- リソース使用量の履歴を既定で 30 日分保存し、グラフ上の任意の時点を選ぶとその時に負荷の高かったプロセスを確認できます。\n- ファイルやフォルダをウィンドウにドラッグすると、それを使用中のプロセスを一覧表示します。ポート番号から接続とプロセスを探して切断することもできます。ハンドルやプロセスがリークしている可能性のあるプログラムには目印が付きます。\n- CPU の温度（カーネルセンサーの有効化が必要）と消費電力、ディスクの SMART 属性を表示できます。優先度や効率モードを、起動のたびに自動で適用するルールも設定できます。\n\n**使いどころ:** Windows 10/11 で、パフォーマンスの問題を後から調べたり、ファイルロックやポート競合の原因となっているプロセスを特定したりする作業に使えます。"
+    },
+    {
+      "fullName": "thesysdev/openui",
+      "rank": 10,
+      "trendshiftId": 22357,
+      "description": "The Open Standard for Generative UI",
+      "language": "TypeScript",
+      "stars": 23727,
+      "starsGained": 3646,
+      "createdAt": "2024-12-02T10:40:06Z",
+      "url": "https://github.com/thesysdev/openui",
+      "license": "MIT",
+      "homepage": "https://www.openui.com",
+      "summary": "**一言で:** LLM が生成する UI をストリーミングで描画するための、フレームワーク非依存な生成 UI（Generative UI）フレームワークです。\n\n**解決する課題:** モデルの出力をテキストとしてだけ扱うと、チャートやフォームのような構造化された UI を安全に返すのが難しくなります。OpenUI では使ってよいコンポーネントを定義し、そこからプロンプトを生成します。モデルの出力はコンパクトな言語 OpenUI Lang で受け取り、届いた分から順に描画します。\n\n**技術的なポイント:**\n- 中心にあるのは、ストリーミング出力を前提に設計された OpenUI Lang です。README によると、JSON と比べて最大 67% 少ないトークンで済みます。\n- フレームワーク非依存のコア（`@openuidev/lang-core`）の上に、React、Vue、Svelte、Angular、SwiftUI、Jetpack Compose 向けのランタイムがあります。\n- `@openuidev/channels` を使うと、同じ出力を Slack、Microsoft Teams、Discord、Telegram、WhatsApp のネイティブなインタラクティブメッセージとして描画できます。\n- React 向けには、組み込みのコンポーネントライブラリやチャット UI、ヘッドレスのチャット状態管理、React Email 対応、LangChain/LangGraph 連携などのパッケージがあります。\n\n**使いどころ:** チャットボットやコパイロットの応答を、テキストではなくチャート・表・フォームといった UI で返したい場合に使えます。チャットツール上で同じ応答をカード形式で返したい場合にも向いています。\n\n**始め方:**\n```bash\nnpx @openuidev/cli@latest create --name genui-chat-app\n```"
+    },
+    {
+      "fullName": "Niko1221/Strata",
+      "rank": 11,
+      "trendshiftId": 259708,
+      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "language": "C++",
+      "stars": 63569,
+      "starsGained": 4519,
+      "createdAt": "2026-09-24T16:40:20Z",
+      "url": "https://github.com/Niko1221/Strata",
+      "license": "MIT",
+      "summary": "**一言で:** 大規模な AI モデルを一般向けの PC でローカル実行するための推論エンジンとアプリで、Windows・Linux・Mac 向けのワンクリックインストーラがあります。\n\n**解決する課題:** 大きなモデルを手元で動かすには、ハードウェアに合った量子化モデルやエンジンを選ぶ必要があり、手間がかかります。Strata は、GPU のメモリ容量に合わせたモデルパックと、GPU に合ったエンジンを自動で取得するアプリを提供し、アカウント登録なしでローカル実行できるようにします。\n\n**技術的なポイント:**\n- NVIDIA GeForce RTX 20〜50 シリーズ、AMD Radeon（RX 7000/9000 系など。RX 6800/6900 は実験的サポート）、Intel Arc（Linux）、Apple Silicon、AMD Ryzen AI Max、NVIDIA DGX Spark に対応します。\n- Qwen 系、Tencent Hy4-Flash、Inkling 2 Mini などに、GPU メモリ 12/24/32 GiB 向けといった容量別の独自パックを用意しています。Unsloth などのプロバイダの量子化モデルも選べます。\n- デスクトップアプリ（チャットとライブプレビュー）に加え、モデルやハードウェアの状態を監視できるターミナルアプリ（`strata launch`）があります。\n- OpenAI 互換と Anthropic 互換の API を備え、Claude Code、Codex CLI、OpenCode などから接続できます（`strata connect` で設定方法を確認できます）。\n\n**使いどころ:** 手元の GPU や Mac でローカル LLM を動かし、チャットに使ったり、コーディングエージェントのバックエンドにしたりしたい場合に向いています。\n\n**始め方:**\n```sh\ncurl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh && sh install.sh\nstrata launch\n```"
+    },
+    {
+      "fullName": "larpcity/larp",
+      "rank": 12,
+      "trendshiftId": 398496,
+      "description": "LarpCity main repository.",
+      "language": "HLSL",
+      "stars": 17001,
+      "starsGained": 5499,
+      "createdAt": "2026-12-05T11:09:19Z",
+      "url": "https://github.com/larpcity/larp",
+      "license": "GPL-3.0",
+      "summary": "**一言で:** ユーザーが自分で用意したファイルを使い、Xbox Series 向けタイトルを Windows 上でネイティブに動かす互換レイヤー「VIctory」の改造版（フォーク）です。\n\n**解決する課題:** CNF による元の `larp` を土台に、導入手順、GPU ごとの設定、トラブルシューティング、入力デバイス対応などを強化し、すぐ実行できるパッケージとして配布しています。リポジトリにゲームのファイル・コード・アセットは含まれておらず、ゲーム本体は自分で用意する必要があります。\n\n**技術的なポイント:**\n- 元の未改変リリース（`1c2a608`）は `stock-original` ブランチとタグに保存されており、LarpCity 版と比較できます。\n- 配布物は、初回導入用の FULL zip と、既存環境向けの UPDATE zip の 2 種類です。`configure.cmd` でゲームのフォルダを指定し、VRAM に応じて `series-s.cmd`（8〜12 GB）か `series-x.cmd`（16 GB 以上）で起動します。\n- NVIDIA GPU では、`larp.exe nv-profile --mb 2048` でシェーダーヒープを設定する手順があります。初回はシェーダーのコンパイルが 100% になるまで入力を受け付けません。\n- DLSS/FSR のフレーム生成、Raw Input によるマウス操作、DualSense のネイティブ対応、`mods\\` ローダーなどについて、個別のドキュメントがあります。\n- GitHub が使えない場合に備えて、Radicle の P2P ミラーを用意しています。\n\n**使いどころ:** 対象の Xbox Series タイトルを正規に所有している人が、Windows（NVIDIA/AMD）や Linux/Proton 環境で動かすために使います。"
+    },
+    {
+      "fullName": "readmet3xt-lab/foxhound",
+      "rank": 14,
+      "trendshiftId": 382464,
+      "description": "A compatibility layer that runs Xbox Series (GDK) executables on Windows: console Direct3D 12 and GPU shaders translated to PC Direct3D 12/DXIL, plus the console's memory, file, audio and input APIs. Developed and tested against one title so far; contains no game files.",
+      "language": "Rust",
+      "stars": 3311,
+      "starsGained": 3205,
+      "createdAt": "2026-11-26T21:26:45Z",
+      "url": "https://github.com/readmet3xt-lab/foxhound",
+      "license": "GPL-3.0",
+      "summary": "**一言で:** Xbox Series（GDK）向けの実行ファイルを Windows PC 上で動かす互換レイヤーで、Rust で書かれたオープンソースのレイヤーのフォークです。\n\n**解決する課題:** コンソールの CPU はエミュレートせず、x64 の実行ファイルを PC の CPU でそのまま動かします。そのうえで、グラフィックス、メモリ、ファイル、オーディオ、入力といったコンソール固有のプラットフォーム API を PC 側の実装で置き換えます。現時点では 1 つのタイトルを対象に開発・テストされており、主に NVIDIA RTX で検証されています。\n\n**技術的なポイント:**\n- ローダーが実行ファイルと DLL をマップし、インポートをレイヤー独自の実装に結び付けます。PC の CPU にない可能性がある Zen 2 の一部命令も処理します。\n- コンソール版の Direct3D 12 を PC の Direct3D 12 上に実装し、コンソール GPU のネイティブシェーダー（RDNA 2 命令）を DXIL に変換します。オプションで、Streamline 経由の DLSS／フレーム生成と FidelityFX 経由の FSR を使えます。\n- タイトルごとに必要な情報（パッチの位置、シェーダーの役割、テクスチャのテーブル）は、リポジトリ外の「タイトルプロファイル」として管理します。プロファイルがなくても動きますが、使える機能は限られます。\n- 動作要件は、Shader Model 6.6 とメッシュシェーダーに対応した D3D12 GPU、AVX2 対応の x64 CPU、32 GB の RAM（16 GB が最低）、キャッシュ用の約 10 GB の空き容量です。\n- Streamline と FidelityFX はライセンスの都合で同梱されていないため、ユーザーが自分でダウンロードしてランチャーで指定します。\n\n**使いどころ:** 対象タイトルを正規に所有している人が、Windows 11（または条件付きで Windows 10）と NVIDIA RTX を中心とした環境で動かすために使います。"
+    },
+    {
+      "fullName": "mattpocock/skills",
+      "rank": 15,
+      "trendshiftId": 21589,
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "language": "Shell",
+      "stars": 347247,
+      "starsGained": 5663,
+      "createdAt": "2026-02-03T11:15:53Z",
+      "url": "https://github.com/mattpocock/skills",
+      "license": "MIT",
+      "homepage": "https://aihero.dev/skills",
+      "summary": "**一言で:** Matt Pocock 氏が日々の開発で実際に使っているコーディングエージェント用スキル集で、「バイブコーディング」ではなく実務のエンジニアリングを想定しています。\n\n**解決する課題:** GSD、BMAD、Spec-Kit のようにプロセス全体を握る手法では、開発者が主導権を失い、プロセス側の問題も直しにくくなります。このスキル集は小さく組み合わせやすいスキルを提供し、「エージェントが意図どおりに動かない」「出力が冗長」「コードが動かない」といったよくある失敗への対処を狙っています。\n\n**技術的なポイント:**\n- `/grill-me` と `/grill-with-docs` は、作業を始める前にエージェントから詳しく質問させ、認識のずれを防ぐためのスキルです。\n- `/grill-with-docs` は、プロジェクト固有の用語集（共通言語）や ADR を作ります。用語がそろうことで、エージェントの冗長さが減り、命名の一貫性も高まります。\n- フィードバックループを重視しており、静的型、ブラウザ操作、自動テスト（red-green-refactor）を組み込むことを勧めています。\n- Claude Code、Codex、GitHub Copilot ではプラグインとして入れられます。Gemini CLI やその他のエージェントでは `npx skills` などで手動導入します。導入後、リポジトリごとに `/setup-matt-pocock-skills` を一度実行し、課題管理ツールやラベルを設定します。\n\n**使いどころ:** Claude Code や Codex を日常的に使っていて、要件の詰め方やテスト駆動の進め方をスキルとして標準化したいチームや個人に向いています。\n\n**始め方:**\n```bash\nclaude plugin install mattpocock-skills@claude-plugins-official\n```"
+    },
+    {
+      "fullName": "mxhm11cr/WSM",
+      "rank": 17,
+      "trendshiftId": 392740,
+      "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
+      "language": "C++",
+      "stars": 7461,
+      "starsGained": 4342,
+      "createdAt": "2026-12-02T08:36:55Z",
+      "url": "https://github.com/mxhm11cr/WSM",
+      "license": "Apache-2.0",
+      "summary": "**一言で:** WSL のような使い勝手で、macOS アプリを Windows のデスクトップ上で個別のウィンドウとして動かす「Windows Subsystem for macOS」です。\n\n**解決する課題:** macOS の実行環境の準備、起動、バックグラウンドサービスを WSM が自動で管理し、Mac アプリを Windows アプリと並べて使えるようにします。README では、Xcode、iOS Simulator、GarageBand、Safari などの動作例が紹介されています。\n\n**技術的なポイント:**\n- x64 PC では Windows Hypervisor Platform（WHPX）によるハードウェア仮想化を使います。Windows on ARM64 では、x64 エミュレーション上で QEMU の TCG によるソフトウェア CPU エミュレーションを行うため、動作はかなり遅くなります。\n- アプリのウィンドウはタスクバーと統合され、Windows の表示スケーリングにも追従します。クリップボード共有、ファイルのドラッグ&ドロップ、Finder からの Windows フォルダへのアクセスにも対応します。\n- 仮想 GPU で Metal をサポートしますが、グラフィックスドライバやハードウェアとの互換性には制約があります。動作要件として Vulkan 対応 GPU が必要です。\n- インストーラに macOS のディスクイメージは含まれておらず、セットアップ時に Apple から macOS をダウンロードします。初回セットアップには 40〜60 分ほどかかる目安です。\n- まだ開発中で、アプリの互換性や対応ハードウェアにはばらつきがあります。Xcode や iOS Simulator を使うなら macOS Tahoe が推奨で、macOS 27 は実験的な扱いです。\n\n**使いどころ:** Windows PC しかない環境で、Xcode や iOS Simulator などの macOS 専用アプリを試したい場合に候補になります（iOS Simulator には RAM 16 GB 以上の PC が推奨されています）。"
+    },
+    {
+      "fullName": "Nutlope/hallmark",
+      "rank": 18,
+      "trendshiftId": 33587,
+      "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
+      "language": "CSS",
+      "stars": 70341,
+      "starsGained": 4870,
+      "createdAt": "2026-04-27T20:47:10Z",
+      "url": "https://github.com/Nutlope/hallmark",
+      "license": "MIT",
+      "homepage": "https://www.usehallmark.com/",
+      "summary": "**一言で:** Claude Code、Codex、Cursor、OpenCode 向けのデザインスキルで、AI が作ったと分かるような見た目（AI slop）の Web ページを避けることを目的にしています。\n\n**解決する課題:** モデルが作るページには、すべての見出しの上に置かれた小見出し、見出しの中で 1 語だけ色を変える装飾、ページ末尾に必ず置かれたメール登録欄など、機械的に作られたと分かる癖が出がちです。Hallmark はテーマとルール、そして実際のブラウザでの検査によって、こうした癖を取り除きます。\n\n**技術的なポイント:**\n- 50 種類のテーマ（紙、書体、色、質感などをまとめた「素材」）から、プロンプトに合う 3 つを提示します。ページの構成は、テーマではなくそのページの目的（予約、販売、購読など）から組み立てます。\n- 検査は 3 段階です。コントラストやフォーカス、存在しない事実の記述などを出荷前に必ず止める Floor、理由があれば見送れる Reflex、出荷を止めない仕上げ項目の Finish があります。\n- `scripts/sloplint.mjs --render` で 8 種類の画面幅でページを検査し、その後、前のコンテキストを持たないサブエージェントがレビューします。\n- `/hallmark redesign <path>` は既存ページのコンテンツと配線を保ったまま作り直し、`/hallmark audit <path>` は報告だけを行います。リンクやフォームが失われていないかは、`sloplint --before`/`--kept` で確認します。\n\n**使いどころ:** エージェントにランディングページやプロダクトページを作らせるとき、または既存ページの見た目を改善するときに、品質の下限を保つ仕組みとして使えます。\n\n**始め方:**\n```\nnpx skills add nutlope/hallmark -g\n```"
+    },
+    {
+      "fullName": "dmtrKovalenko/fframes",
+      "rank": 19,
+      "trendshiftId": 266160,
+      "description": "programmatic video rendering framework that is actually fast",
+      "language": "Rust",
+      "stars": 7127,
+      "starsGained": 2889,
+      "createdAt": "2021-11-22T14:40:26Z",
+      "url": "https://github.com/dmtrKovalenko/fframes",
+      "license": "MIT",
+      "homepage": "https://fframes.studio/",
+      "summary": "**一言で:** Rust のコードから動画をレンダリングするフレームワークで、AI エージェントとの反復の速さとレンダリング速度の高さを重視しています。\n\n**解決する課題:** 動画を何千行ものコードで手書きするのではなく、AI エージェントに書かせて反復することを前提にしています。そのために、すばやい反復、リアルタイムプレビュー、高速なレンダリングをそろえています。README では、Remotion より 30 倍以上速いとしています。\n\n**技術的なポイント:**\n- 各フレームは、`svgr!` マクロで書いた Rust 関数が返す SVG ツリーです。`Video` トレイトで FPS、解像度、長さ、音声を定義します。\n- `timeline!` マクロとイージングを使い、時間軸に沿ったアニメーションを宣言的に記述します。\n- サンプルには、GPU シェーダー（SkSL や Shadertoy）と SVG の合成、3D、字幕（`Captions` モジュール）、オーディオビジュアライゼーションなどがあり、Skia を Metal または Vulkan 上で使ってレンダリングする例もあります。\n- 導入は、エージェント用のスキルを追加する方式です。\n\n**使いどころ:** プロダクトの紹介動画やデータを使った動画などを、AI エージェントにコードとして書かせて繰り返し調整したい場合に向いています。\n\n**始め方:**\n```sh\nnpx skills add https://fframes.studio\n```"
+    },
+    {
+      "fullName": "Alishahryar1/free-claude-code",
+      "rank": 20,
+      "trendshiftId": 22971,
+      "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
+      "language": "Python",
+      "stars": 80050,
+      "starsGained": 3476,
+      "createdAt": "2026-01-28T19:02:30Z",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "summary": "**一言で:** Claude Code、Codex、OpenCode など 12 種類のエージェント実行環境（ハーネス）から、61 のモデルプロバイダのモデルを使えるようにするローカルプロキシです。\n\n**解決する課題:** コーディングエージェントは、それぞれ特定のモデルや API に縛られがちです。FCC はリクエストを任意のプロバイダへ振り分け、無料枠のあるプロバイダ、有料プロバイダ、サブスクリプション、ローカルモデルを、使い慣れたエージェントから利用できるようにします。無料枠の有無や上限は各プロバイダが決めるもので、変わる可能性があるとしています。\n\n**技術的なポイント:**\n- Anthropic Messages、OpenAI Chat Completions、OpenAI Responses、Gemini の 4 種類の API を受け付け、ストリーミング、ツール呼び出し、思考（thinking）の出力をそのまま維持するとしています。\n- 自動リトライ、レート制限、同時実行数の制御、モデル／プロバイダの自動フォールバック、複数 API キーの切り替えなど、プロバイダ障害への対策機能があります。\n- ターミナル、デスクトップアプリ、VS Code や JetBrains の拡張機能、Discord／Telegram（Whisper による音声メモ対応）、ブラウザのセッションから使えます。\n- RTK と Headroom を併用すると、トークン使用量を最大 90% 削減できるとしています。設定は Admin UI で行い、プロキシに Bearer トークンによる認証をかけることもできます。\n- Python 製で、README のバッジでは AGPL v3 とされています（リポジトリ情報ではライセンス不明）。\n\n**使いどころ:** Claude Code などのエージェントのバックエンドを NVIDIA NIM などの別プロバイダやローカルモデルに切り替えたい場合や、複数のプロバイダを組み合わせて障害時にフォールバックさせたい場合に使えます。\n\n**始め方:**\n```bash\ncurl -fsSL \"https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.sh\" | sh\nfcc-server\nfcc-claude\n```"
+    },
+    {
+      "fullName": "dickwu/apple-design-skill",
+      "rank": 21,
+      "trendshiftId": 226806,
+      "description": "Cross-platform UI/UX design reviewer based on Apple HIG. Works with Flutter, Tauri, Electron, React Native. Compatible with Claude Code, Cursor, Codex.",
+      "language": "JavaScript",
+      "stars": 8279,
+      "starsGained": 2694,
+      "createdAt": "2026-02-27T21:02:01Z",
+      "url": "https://github.com/dickwu/apple-design-skill",
+      "license": "MIT",
+      "summary": "**一言で:** Apple の Human Interface Guidelines（HIG）に基づいて UI/UX をレビューするエージェントスキルで、Flutter、React Native、Tauri、Electron などのクロスプラットフォーム環境に対応しています。\n\n**解決する課題:** クロスプラットフォームのフレームワークで作ったアプリは、Apple プラットフォームの慣習やアクセシビリティの基準から外れやすくなります。このスキルは、developer.apple.com から取得した 123 ページの HIG をもとに画面やコードを監査し、各フレームワークで実装できる修正案を示します。\n\n**技術的なポイント:**\n- レビューは、Apple の 8 つの設計原則、アクセシビリティ（ブロッキング扱い）、プラットフォームの慣習、ビジュアルデザイン、インタラクション、文言の順に進みます。\n- 指摘は What / Why（ガイドラインのファイルと見出しを引用）/ Fix（利用中のフレームワーク向け）の形式で出力されます。\n- アプリアイコン、ダークモード、Liquid Glass、iPhone Duo（2 画面）、Apple Pay、オンボーディングと権限要求などの専用モードがあります。コード監査モードでは、App Store 審査ガイドライン 4.9 での却下につながる実装などを `path:line` 付きで指摘します。\n- Apple の過去のガイドライン（1987 年〜2014 年）を要約した資料を同梱しており、現在は置き換えられた助言を最新のものとして引用しないようにしています。\n- skills CLI で Claude Code、Codex、Cursor、Antigravity などに導入できます。マーケットプレイス経由で入れたプラグイン版には HIG の原文とスクリプトが含まれないため、要約したかたちで参照します。\n\n**使いどころ:** Flutter や Tauri などで iOS／macOS 向けアプリを作るときに、Apple のガイドラインやアクセシビリティ基準を満たしているかをエージェントに確認させたい場合に向いています。\n\n**始め方:**\n```bash\nnpx skills add dickwu/apple-design-skill\n```"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "stablyai/orca",
+      "starsGained": 15059,
+      "coveredOn": "2026-11-29"
+    },
+    {
+      "fullName": "janestreet/agent_skills",
+      "starsGained": 4934,
+      "coveredOn": "2026-11-15"
+    },
+    {
+      "fullName": "morluto/rea",
+      "starsGained": 8097,
+      "coveredOn": "2026-11-15"
+    },
+    {
+      "fullName": "BaaRai/ARTEX",
+      "starsGained": 7692,
+      "coveredOn": "2026-11-22"
+    },
+    {
+      "fullName": "elementalsouls/Claude-BugHunter",
+      "starsGained": 7349,
+      "coveredOn": "2026-11-22"
+    },
+    {
+      "fullName": "pingdotgg/t3code",
+      "starsGained": 7254,
+      "coveredOn": "2026-11-15"
+    }
+  ]
+}

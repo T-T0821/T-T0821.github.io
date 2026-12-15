@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-06",
+  "model": "claude-opus-5-5",
+  "overview": "今週は AWS re:Invent 2026 の発表が相次ぎ、Aurora PostgreSQL のデータベースブランチ機能、マルチクラウドで稼働する AI エージェントを把握する「AWS Continuum for agents」、開発・エージェント向けのオープンウェイトモデル「Amazon Ergo」などが公開されました。論文では、コーディングエージェントのハーネスやツール定義がコストを大きく左右することを示す実証研究が複数出ており、ツールを絞るだけで課金額を2割程度下げられるという報告もあります。評価方法そのものを問い直す研究も目立ち、テストが通っても保守性レビューを満たさないパッチの多さや、ステップ上限付きリーダーボードの採点方式で勝者が入れ替わる問題が指摘されました。",
+  "news": [
+    {
+      "title": "AWS、Aurora PostgreSQL のデータベースブランチ機能をプレビュー公開",
+      "original": "AWS、PostgreSQLのデータベースブランチ機能をプレビュー公開。オリジナルのデータベースのコピーを簡単に作成可能",
+      "url": "https://www.publickey1.jp/blog/26/awspostgresql.html",
+      "source": "Publickey",
+      "date": "2026-12-03",
+      "authors": [
+        "jniino"
+      ],
+      "summary": "AWS は、マネージドサービス Amazon Aurora PostgreSQL の新機能として、データベースのブランチを作成できる機能をプレビュー公開しました。元のデータベースのコピーを簡単に作成できるとされています。",
+      "impact": "開発・テスト用に本番相当のデータベースのコピーを用意する手順を簡素化できる可能性があり、プレビュー段階で検証環境の作り方を見直す材料になります。"
+    },
+    {
+      "title": "AWS、AWS・Azure・Google Cloud 上の AI エージェントを自動検出・把握する「AWS Continuum for agents」をプレビュー公開",
+      "original": "野良AIエージェントを許さずAWS、Azure、Google Cloudで稼働するすべてのAIエージェントを自動的に検出、把握する「AWS Continuum for agents」プレビュー公開",
+      "url": "https://www.publickey1.jp/blog/26/aiawsazuregoogle_cloudaiaws_continuum_for_agents.html",
+      "source": "Publickey",
+      "date": "2026-12-02",
+      "authors": [
+        "jniino"
+      ],
+      "summary": "AWS は re:Invent 2026 で、マルチクラウドに対応した AI エージェントの発見機能を備える「AWS Continuum for agents」をプレビュー公開しました。AWS、Azure、Google Cloud で稼働するすべての AI エージェントを自動的に検出・把握し、管理外の「野良」エージェントを許さないことを狙いとしています。",
+      "impact": "社内で AI エージェントの利用が広がる組織にとって、プラットフォームチームがエージェントの棚卸しとガバナンスを進める手段の候補になります。"
+    },
+    {
+      "title": "AWS、ソフトウェア開発と AI エージェント向けに最適化したオープンウェイトの推論モデル「Amazon Ergo」を公開",
+      "original": "［速報］AWS、独自開発のオープンウェイトモデル「Amazon Ergo」公開。ソフトウェア開発やAIエージェント向けに最適化された推論モデル",
+      "url": "https://www.publickey1.jp/blog/26/awsamazon_ergoai.html",
+      "source": "Publickey",
+      "date": "2026-12-01",
+      "authors": [
+        "jniino"
+      ],
+      "summary": "AWS は re:Invent 2026 の CEO キーノートで、独自開発のオープンウェイトモデル「Amazon Ergo」を発表しました。ソフトウェア開発や AI エージェント向けに最適化された推論モデルと位置づけられています。",
+      "impact": "コーディング支援やエージェント基盤に使うモデルの選択肢として、オープンウェイトで提供される点を踏まえた比較検討の対象になります。"
+    },
+    {
+      "title": "AWS と OpenAI が協力して FDE（Forward Deployed Engineering）を展開へ",
+      "original": "AWSとOpenAIが協力してFDE（Forward Deployed Engineering）を展開へ",
+      "url": "https://www.publickey1.jp/blog/26/awsopenaifdeforward_deployed_engineering.html",
+      "source": "Publickey",
+      "date": "2026-12-02",
+      "authors": [
+        "jniino"
+      ],
+      "summary": "re:Invent 2026 の CEO キーノートには OpenAI のサム・アルトマン CEO が登場し、AWS と OpenAI が協力して FDE（Forward Deployed Engineering）を展開することが発表されました。",
+      "impact": "顧客の現場にエンジニアを送り込んで AI 導入を進める FDE という体制が大手クラウドでも打ち出されたことは、AI 活用を支える組織づくりを考えるうえでの参考になります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "HarnessTax：コーディングエージェントにとってハーネスはどれほど重要か",
+      "original": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+      "url": "https://arxiv.org/abs/2612.05657",
+      "source": "arXiv",
+      "date": "2026-12-03",
+      "authors": [
+        "Melissa Z. Pan",
+        "Shuo Yang",
+        "Negar Arabzadeh",
+        "Wei-Lin Chiang"
+      ],
+      "summary": "Claude Code、Codex、Pi の3つの本番ハーネスで8つのモデルを4つのベンチマークにかけ、ハーネスとその構成要素がコストと成功率に与える影響を体系的に調べた研究です。モデルを固定するとハーネスによる成功率の差は小さい一方でコストの差は大きく（これを「ハーネス税」と呼ぶ）、ツールが4つだけの Pi はすべてのベンチマークでコストと成功率のパレートフロンティアに入りました。Codex でサブエージェントを有効にすると、Terminal-Bench 2.0 で成功率は上がらないままコストが3.0倍になりました。",
+      "why": "エージェント導入時のハーネス選定や、サブエージェント・ツール定義・コンテキスト管理の設計判断をコストの面から裏付けるデータになるためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "本番で使われるコーディングエージェントのハーネス（Claude Code、Codex CLI、Pi）とその個々の構成要素が、コストと成功率にどう影響するかを初めて体系的に調べた研究です。8モデル・3ハーネス・4ベンチマークで計7,092回の実行を行い、全11,887回の実行記録と分析スクリプトを公開しています。",
+        "novelty": "モデルを固定してハーネスだけを変え、さらにサブエージェント、ツールセット、ツール出力の扱い、ツール説明、コンパクションの5要素を1つずつ変える統制実験で、どの設計判断が差を生むかを切り分けています。対応のある符号反転検定や Holm 補正、同等性検定を使い、「差がある」「差がないと言える」を区別して報告している点も特徴です。",
+        "method": "SWE-bench Lite、Terminal-Bench 2.0／4.0、Terminal-Bench Science 0.1 で各モデルを各ハーネスに載せて実行し、公式の検証器で成否を判定し、記録されたトークンを単一の価格表で金額換算しました。モデル呼び出し単位の記録から、各呼び出しの入力コストを、ハーネスが毎回送るプレフィックス（システムプロンプト・ツール定義・タスク）と蓄積コンテキスト（ツール出力や過去の応答）に分けて推定しています。",
+        "validation": "SWE-bench Lite・TB2・TB4 の72の比較で、コスト差は51件で統計的に検出できた一方、成功率差は2件のみで、成功率が同程度だった36件のハーネス税は中央値1.33倍、最大5.1倍でした。短いタスクではプレフィックスが追加コストの主因で、Claude Code は Fable 5 で SWE-bench Lite の実行中に23ツールのうち18ツールを一度も呼ばないまま、その定義がコストの31%を占めていました。長いタスクでは蓄積コンテキストと出力が主因で、Codex でサブエージェントを有効にすると TB2 でコストが3.0倍、TB-Science で14.2倍になりましたが、成功率の改善は検出されませんでした。",
+        "discussion": "ベンチマークがすべて公開されているため学習データへの混入でハーネス間の差が見えにくくなっている可能性があり、ユーザー体験・安全性・実際の利用セッションは測っていません。シンプルなハーネスでも、大きな画像の縮小やハングしたコマンドのタイムアウトといったシステム機能が欠けると長いタスクで失敗しうること、サブエージェントがメインエージェントから伝えられなかったタスクの規則を破りうることも指摘されています。",
+        "next": [
+          {
+            "title": "Why do multi-agent LLM systems fail?",
+            "reason": "本論文がサブエージェントの委任を未解決の課題として位置づける際に参照しており、マルチエージェント構成の失敗要因を理解する助けになります。"
+          },
+          {
+            "title": "The complexity trap: Simple observation masking is as efficient as LLM summarization for agent context management",
+            "reason": "蓄積コンテキストのコストを減らす手段として、古いツール出力のマスキングを挙げる際に引用されています。"
+          },
+          {
+            "title": "Meta-Harness: End-to-end optimization of model harnesses",
+            "reason": "汎用ハーネスと対比される、ハーネスを最適化・特化させる研究の例として挙げられています。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "引き算による特化：デプロイ先に合わせたコーディングエージェントの構成",
+      "original": "Specialize by Subtraction: Deployment-Specific Configuration of Coding Agents",
+      "url": "https://arxiv.org/abs/2612.08852",
+      "source": "arXiv",
+      "date": "2026-12-05",
+      "authors": [
+        "Shu Chi",
+        "Xiangyu Wen"
+      ],
+      "summary": "デプロイ先のワークロード要件、ツール使用の実績、ツール間の依存関係をもとに、コーディングエージェントに渡すツールを絞り込む「specialization by subtraction」を提案しています。Terminal-Bench の50タスクでは Claude Code の課金額を24.2%削減し、完了率はどちらの構成でも78.0%でした。SWE-bench Verified の24タスクでは Codex の課金額を23.2%削減しました。",
+      "why": "ハーネスの設定変更だけで、使わないツールの定義にかかっている費用を削れることを、完了率を含めて実測しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "汎用ハーネスがデプロイ先ではほとんど使わないツール定義や指示まで毎回送っている点に着目し、デプロイ単位で小さなツールセットを選ぶ手法を提案した研究です。選んだ構成を Claude Code と Codex に適用し、タスク全体を通した課金額と完了率への影響を測っています。",
+        "novelty": "呼び出し頻度だけで決めるのではなく、デプロイ要件、ツール使用記録、ツールグループ間の依存関係を組み合わせ、記録が不完全な場合は許可されたグループをすべて残すという安全側の規則を持っています。ツール定義と一緒に、そのツールを説明するプロンプト文も取り除く点や、構成を固定してから新しいタスクで評価する点も特徴です。",
+        "method": "ハーネスのバージョンごとにツールをグループに分けて依存関係を定め、必須グループ・開発時の実行で使われたグループ・役割が不明なグループを残し、依存関係の閉包をとって構成を決めます。Claude Code では組み込みのツールフィルタを、Codex では送信リクエストへのバージョン確認付きの編集を使って適用します。開発タスクで元の構成と比べて総課金額が下がり、元の構成が完了できるタスクで繰り返し失敗しないことを採用の条件にしています。",
+        "validation": "Haiku を使った Terminal-Bench の50タスクでは課金額が4.7759ドルから3.6216ドルへ24.2%下がり、完了率はどちらも78.0%でした。自動選択された構成（Bash、Read、Edit、Write、TaskStop の5ツール、プロンプトトークンを17,196削減）を固定して SWE-bench Pro の新しい20タスクに適用すると、課金額は15.0%減、完了率は97.5%から95.0%で、コストの95%信頼区間は増加から削減までをまたいでいました。組み込みの ToolSearch との比較では課金額が10.3%低くなりましたが、リクエスト数が412から472に増え、1リクエストあたりの節約が一部相殺されました。",
+        "discussion": "開発時に使われなかったツールが新しいタスクで必要になることがあるため、選んだ構成は想定するワークロードで評価する必要があると述べています。一度だけ失敗する長時間タスクがアブレーションのコスト順位を左右するなど、サンプルが小さい比較では結果が特定のタスクに敏感です。",
+        "next": [
+          {
+            "title": "SHarP: Saliency-based pruning of agent harnesses",
+            "reason": "モジュールを1つずつ取り除いて影響を測るハーネス削減手法で、本論文が比較対象として Claude Code 向けに適用しています。"
+          },
+          {
+            "title": "Token reduction is not cost reduction",
+            "reason": "トークン削減と実際の課金額の違いを対応付けた実行で評価した研究で、本論文がタスク全体で課金額を測る理由と関わります。"
+          },
+          {
+            "title": "What does a harness buy? tokens, mostly",
+            "reason": "同じモデルとタスクを複数のハーネスで走らせてハーネス間の差を調べた関連研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GoodCodeBench：実際のコードレビューからリポジトリ規模の保守性改善エージェントを評価する",
+      "original": "GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+      "url": "https://arxiv.org/abs/2612.07307",
+      "source": "arXiv",
+      "date": "2026-12-04",
+      "authors": [
+        "Peiyang Liu",
+        "Liang Wang",
+        "Nan Yang",
+        "Furu Wei"
+      ],
+      "summary": "91の GitHub リポジトリ・13言語にわたる、実際のプルリクエストのレビュー指摘100件をもとに、テストが通る状態のコードを指摘どおりに構造改善できるかを評価するベンチマークです。13モデル・1,300回の実行で90.2%のパッチがビルドと既存テストを通過しましたが、そのうち51.4%は保守性レビューを通らず、3つの LLM 審査員全員が承認したのは全体の43.8%でした。",
+      "why": "テストが通ることとレビューを満たすことの差を定量化しており、AI が書いたコードをレビューする際に何を確認すべきかの参考になるためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "テスト通過だけでは測れないコードの保守性を、実際のレビュー指摘（モジュールの分離、API の整理、重複の除去など）に対応できるかで評価するベンチマーク GoodCodeBench を構築した研究です。100件のタスクをオフラインの Docker コンテナで実行し、13モデルを評価しています。",
+        "novelty": "既存テストが通る（Pass-to-Pass）状態からの構造改善を、合成ではない実際のレビュー指摘で多言語にわたって評価している点が新しいです。採点では、人間が実際にマージした修正を審査員だけに見せて完全性の確認に使いつつ、異なる設計も認めるようにし、異なる3つのモデルファミリーの審査員による全員一致を求めて自己優遇や長いパッチへの偏りを抑えています。",
+        "method": "エージェントはネットワークを遮断し、後の Git 履歴を取り除いたコンテナ内で最大200ステップ作業します。第1段階でビルド・変更範囲・既存テストの通過を確認し、第2段階で GPT-6 Astra、Claude Fable 5.2、Gemini 4 Carbon の3審査員が、レビュー指摘・変更前のソース・差分・下流の呼び出し元・人間の修正を見て、4つの真偽基準と5段階の品質点で判定します。加えて Lizard などで循環的複雑度や関数長、コードクローン率の変化を測ります。",
+        "validation": "1,300回中1,172件（90.2%）が第1段階を通過しましたが、そのうち602件（51.4%）はレビューで不承認となり、全員一致で承認されたのは570件（43.8%）でした。首位は Claude Fable 5.2（72%）と GPT-6.1 Terra（71%）で、オープンウェイトの Kimi-K3 は38%、テスト通過率が95%を超えるモデルでも26%にとどまる例がありました。不承認の典型として、移行の中途半端な放置、古い結合を隠す薄いラッパー、テストされていない経路の見落とし、範囲外への過剰なリファクタリングの4つを挙げています。",
+        "discussion": "各タスクは1回のプルリクエストのレビューに相当し、数か月規模のアーキテクチャ移行や段階的な公開 API の廃止は扱っていません。リポジトリのテストには分岐や並行性の網羅に欠けがあり、判定の多くを LLM 審査員に頼っている点も限界です。",
+        "next": [
+          {
+            "title": "RefactorBench: Evaluating Stateful Reasoning in Language Agents Through Code",
+            "reason": "合成 Python コードで多ファイルのリファクタリングを評価する先行ベンチマークで、本論文が範囲の狭い既存スイートとして比較しています。"
+          },
+          {
+            "title": "SWE atlas: benchmarking coding agents beyond issue resolution",
+            "reason": "イシュー解決を超えた評価を目指す関連ベンチマークとして、本論文の比較表に挙がっています。"
+          },
+          {
+            "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+            "reason": "LLM 審査員の自己優遇バイアスを示した研究で、本論文が3ファミリーの審査員による全員一致を採る根拠になっています。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "同じ実行でも勝者が変わる：ステップ上限付きリーダーボードは誤ったコーディングエージェントを選びうる",
+      "original": "Same Runs, Different Winner: Step-Limit Leaderboards Can Pick the Wrong Coding Agent",
+      "url": "https://arxiv.org/abs/2612.06816",
+      "source": "arXiv",
+      "date": "2026-12-04",
+      "authors": [
+        "Amit Singh Bhatti",
+        "Vishal Vaddina"
+      ],
+      "summary": "SWE-bench のリーダーボードは、上限ステップ内に合格する回答を提出した場合だけを解決とみなしますが、上限で止められた時点のコードがすでに隠しテストに通ることも多いと指摘し、停止時点の状態を採点する方法を提案しています。事前登録した実験で GPT-5.4-mini と MiniMax-M3 を30ステップで止めて採点すると、提出ベースでは GPT-5.4-mini が22〜32ポイント上回る一方、停止時点のコードでは MiniMax-M3 が13〜20ポイント上回り、勝者が逆転しました。",
+      "why": "予算やステップ数を制限してエージェントを運用する場合、リーダーボードの採点方式によってモデル選定を誤りうることを示しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "ステップ上限付きのコーディングエージェント評価で、上限内に提出した回答だけを数える「完了のみ」の採点と、上限で止まった時点のリポジトリを採点する「停止時点スコア」を比べた研究です。後者を低コストに測る計測システム CURVE を作り、両者で順位が逆転することを示しました。",
+        "novelty": "関連研究が「提出されたもの」を予算ごとに採点するのに対し、提出が1回しかない SWE-bench では、まだ提出していない実行のリポジトリ状態を直接採点する点が異なります。上限をエージェントに知らせないハーネスなら、1回の長い実行の途中状態から任意の短い上限での停止時点スコアが得られることを命題として示し、実際に上限を設けた実行と照合しています。",
+        "method": "CURVE はエージェントの各コマンドの後に作業ツリーを別の git インデックスへスナップショットするか、記録されたコマンドを新しいコンテナで再実行して状態を復元します。各状態にはハーネス自身のモデル呼び出し回数を付け、差分を隠しテストで採点し、結果はタスクと差分のハッシュでキャッシュして同じ状態を一度だけ採点します。スコアは、上限までに終了して合格した割合と、未終了の実行のうち合格状態にある割合の和に分解して扱います。",
+        "validation": "SWE-bench Verified の未使用の150タスクで実際に30ステップ上限を課し、terminus-2 と mini-swe-agent の2つのハーネスで、4つの95%区間がいずれも0を含まない形で勝者が逆転しました。mini-swe-agent では MiniMax-M3 の300実行のうち292が未提出で止まり、そのうち167はすでに合格していました。5モデルの長い実行では、10ステップでの完了のみの採点がすべてのモデルを過小評価し、その幅は terminus-2 で16〜52ポイントでした。",
+        "discussion": "長い実行からの推定は4つのモデル・ハーネスの組み合わせのうち3つで実際の30ステップ実行と一致しましたが、mini-swe-agent 上の MiniMax-M3 は収集時期をまたぐと一致せず、提供経路の変化が影響した可能性が示されています。上限をエージェントに知らせると前提が崩れて実行の挙動が変わること、停止時点の採点を使ったモデル選定の効果は探索的な分析にとどまることも留意点です。",
+        "next": [
+          {
+            "title": "How Inference Compute Shapes Frontier LLM Evaluation",
+            "reason": "1回の長い実行から各トークン予算でのスコアを読み取る、本論文に最も近い先行研究とされています。"
+          },
+          {
+            "title": "AI agents that matter",
+            "reason": "精度とコストのフロンティアで評価すべきだと主張する研究として、予算と評価の関係を論じる起点になっています。"
+          },
+          {
+            "title": "Holistic Agent Leaderboard: The missing infrastructure for AI agent evaluation",
+            "reason": "設定ごとに別の実行を行って精度とコストのフロンティアを報告する評価基盤として比較されています。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "まず生成し、皆で直す：ArtCraft のエージェント開発のマイニングから見るオープンソースの将来",
+      "original": "Generate First, Fix Together: A Future for Open Source? Insights from Mining the Agentic Development of ArtCraft",
+      "url": "https://arxiv.org/abs/2612.07731",
+      "source": "arXiv",
+      "date": "2026-12-04",
+      "authors": [
+        "Dominik Sobania",
+        "Martin Briesch"
+      ],
+      "summary": "小規模なコアチームがコーディングエージェントで広く使われる商用アプリケーションの複製を作り、その後数百人の外部貢献者が加わった ArtCraft の最初の13アプリの GitHub リポジトリを分析した研究です。第1波の7アプリは6週間で平均約50万行・約300人のコミット作者に達し、比較対象の AI 以前の人気プロジェクトがこの作者数に達するまで約3年かかっていました。コミットとプルリクエストの約3分の1はバグ修正で、比較対象のおよそ2倍でした。",
+      "why": "エージェントが先にコードを生成し、コミュニティが修正・拡張するという新しいオープンソースの立ち上げ方を、実データで観察しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "Adobe Creative Suite などの複製を Rust で開発する ArtCraft プロジェクトについて、最初の6週間の Git 履歴と GitHub データを分析し、規模と貢献者の伸び、メディア報道の影響、エージェントの利用状況、バグ修正の割合を調べた研究です。2014〜2020年に始まった AI 以前の人気プロジェクト70件と比較しています。",
+        "novelty": "最初からエージェントで公開開発され、多数の貢献者が参加したプロジェクトを対象に、内部／外部とエージェント利用の有無で貢献を分類して時系列で追った点が新しいです。著者らは、こうした複製の作られ方や貢献者の協働はこれまで研究されていないと述べています。",
+        "method": "トリアージ以上の権限を持つ人を内部貢献者とし、Co-Authored-By トレーラー、エージェントのコミット作者名、「Generated with …」の記述、claude/ や codex/ といったブランチ名などの痕跡からエージェント由来の貢献を判定しました。バグ修正はタイトルや説明文に対する単純なテキスト規則で識別し、SLOC、関数・メソッド数、コミット作者数、プルリクエスト数、イシュー数を同じコードで計測しています。",
+        "validation": "第1波のアプリは6週間で平均50万 SLOC を超え（最大の2つは約90万 SLOC）、コミット作者は約300人、オープンされたプルリクエストとイシューはそれぞれ1,000件を超えました。外部貢献はテックメディアの報道後4日で1日あたり約1,500件のコミット・プルリクエストに達し、エージェント由来のコミットの95.2%が Claude、そのうち83.2%が Opus 5.5 でした。初期の生成段階の後、バグ修正の割合は30〜40%で推移し、比較対象の最大2倍でした。",
+        "discussion": "分析は最初の数週間に限られ、痕跡を残さないエージェントは数えられないため、エージェント由来の割合は下限値です。ArtCraft は既存ソフトウェアの複製で設計判断の多くが済んでいる特殊な事例であり、手本のないプロジェクトで同様にエージェントが有効かは今後の課題とされています。",
+        "next": [
+          {
+            "title": "Agentic much? adoption of coding agents on github",
+            "reason": "本論文がエージェント由来の貢献を判定する痕跡の根拠としている研究です。"
+          },
+          {
+            "title": "A systematic literature review on the barriers faced by newcomers to open source software projects",
+            "reason": "オープンソースへの新規参加の障壁に関する体系的レビューで、生成済みのコードが参入障壁を下げるという本論文の議論の背景になっています。"
+          },
+          {
+            "title": "The customer is the builder: How ai coding agents are rewriting the economics of software",
+            "reason": "ArtCraft を、コーディングエージェントが作るか買うかの判断を変えうる例として挙げた研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "VeilPRBench：実際のイシューを解決するプルリクエストに潜む脆弱性をコードレビューエージェントは見抜けるか",
+      "original": "VeilPRBench: Can Code Review Agents Catch Vulnerabilities in Pull Requests That Resolve Real Issues?",
+      "url": "https://arxiv.org/abs/2612.05271",
+      "source": "arXiv",
+      "date": "2026-12-03",
+      "authors": [
+        "Xinhao Song",
+        "Xiaofei Yin",
+        "Yuxuan Xiao",
+        "Ji He"
+      ],
+      "summary": "イシューを本当に解決しながら論理的な脆弱性も持ち込むプルリクエストを、自動コードレビューエージェントがブロックしつつ無害な修正は受け入れられるかを評価するベンチマーク VeilPRBench を提案しています。ベンチマークは手作業で構築した192件のケースを含みます。",
+      "why": "プルリクエストの増加に伴いレビューやマージ判断を自動レビューエージェントに頼る場面が増えるなか、その安全上のリスクを測る手段を提供しているためです。"
+    },
+    {
+      "title": "Compose：大規模な複数リポジトリのコード移行に向けたコーディングエージェントのオーケストレーション",
+      "original": "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
+      "url": "https://arxiv.org/abs/2612.06202",
+      "source": "arXiv",
+      "date": "2026-12-03",
+      "authors": [
+        "Pantazis Deligiannis",
+        "Rahee Ghosh Peshawaria",
+        "Gabriela Martinez Sanchez",
+        "Galen Hunt"
+      ],
+      "summary": "プラットフォームや依存関係の変化に伴うコード移行では、各チームが同じ検討・実装・検証を繰り返し、全チームが手を空けるまで移行が終わらないという問題を取り上げています。コーディングエージェントは各コードベースに合わせて変更を調整できる一方、移行を指揮する人は依然としてリポジトリをまたいでエージェントの作業を調整し、変更をレビューする必要があるとして、その調整を担う Compose を提案しています。",
+      "why": "組織全体にまたがる移行作業を、エージェントでどう進めるかという実務上の課題を正面から扱っているためです。"
+    },
+    {
+      "title": "開発者はエージェントをどうリファクタリングしているか：LangGraph システムにおける種類・技術的負債・影響",
+      "original": "How Do Developers Refactor Agents? Types, Technical Debt, and Effects in LangGraph Systems",
+      "url": "https://arxiv.org/abs/2612.08565",
+      "source": "arXiv",
+      "date": "2026-12-05",
+      "authors": [
+        "Emna Ksontini",
+        "Tyler Gregory",
+        "Amine Barrak"
+      ],
+      "summary": "LLM ベースのエージェントの振る舞いは、呼び出せるツール、ステップ間で引き継ぐ状態、実行の停止条件を定めるオーケストレーション層で決まり、この層も通常のコードと同様に技術的負債をためると指摘しています。既存のリファクタリングカタログはこの層の構造要素に対応しないため、LangGraph システムを対象に、エージェントのリファクタリングの種類、技術的負債、その影響を調べています。",
+      "why": "本番投入が進むエージェントのコードを、どう保守していくかを考えるための基礎になるためです。"
+    }
+  ]
+}
