@@ -17,19 +17,6 @@
       "summary": "**一言で:** DeepSeek Harness（DSH）を Android・iOS・HarmonyOS で使えるようにする、コミュニティ製の非公式モバイルクライアントです。\n\n**解決する課題:** DSH をスマートフォンの中だけで動かしたり、PC やサーバーで動いている DSH をスマートフォンから操作したりできるようにします。ネイティブ UI と公式 Web 版を切り替えながら、同じ会話を続けられます。\n\n**技術的なポイント:**\n- 主要言語は Dart です。3 つの OS すべてに DSH `0.3.0-rc.1` のエンジンを内蔵しています（Android は Ubuntu 環境込み、iOS と HarmonyOS は Linux 環境をオプションで追加）。root 化は不要です。\n- SSH または DSHarness Remote を通じて、PC やサーバー上の DSH にワンタップで切り替えられます。\n- マルチモデルとサードパーティのプロバイダー、音声入力と音声通話、ストリーミングで表示される対話カード（電卓・グラフ・フォーム・HTML の小さなアプリ）に対応しています。\n- アプリ内にプラグインマーケットがあり、自作の MCP サーバーや、Feishu・WeCom・DingTalk・Notion などの公式コネクターを管理できます。リポジトリには SDK とサンプルも入っています。\n- 画面を読み取ってタップするスマートフォン操作機能があり、確認の段階を 3 つから選べます。パスワードや支払いなどの操作は、既定でユーザーに戻されます。\n\n**使いどころ:** 移動中にスマートフォンから DSH でエージェント作業を進めたい場合や、手元の PC の DSH を遠隔で操作したい場合に向きます。ライセンスは AGPL-3.0 です。"
     },
     {
-      "fullName": "twobirdsfly/Hentai-Park",
-      "rank": 4,
-      "trendshiftId": 358739,
-      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
-      "language": "Dart",
-      "stars": 15098,
-      "starsGained": 8690,
-      "createdAt": "2026-10-11T04:00:54Z",
-      "url": "https://github.com/twobirdsfly/Hentai-Park",
-      "license": "AGPL-3.0",
-      "summary": "**一言で:** 第三方サイトの成人向けコンテンツ（画像集・動画・音声・小説・ゲーム）を横断して検索・閲覧・管理する、18 歳以上向けのクロスプラットフォームクライアントです。\n\n**解決する課題:** 複数のサイトに散らばったコンテンツを、1 つのアプリで検索・閲覧・お気に入り登録・更新チェックできるようにします。アプリ自体はコンテンツをホストしておらず、各サイトの内容を表示するだけです。\n\n**技術的なポイント:**\n- 主要言語は Dart です。日常利用に推奨されているのは、実機で調整を重ねた Android スマートフォン版だけです。iOS・Windows・Linux・Web 版は試作の段階にあります。\n- サイト横断の検索、ランキング、画像による逆引き検索、タイトルやコメントの翻訳、タグによる非表示に対応しています。\n- オフライン用のダウンロード、CBZ のインポートとエクスポート、PDF への書き出しができます。お気に入り・進捗・購読・設定は `.parkbak` 形式でバックアップでき、認証情報を含む場合は暗号化が必須です。\n- アプリロック、シークレットモード、カバー画像のぼかし、スクリーンショット防止（対応プラットフォームのみ）といったプライバシー機能があります。\n\n**使いどころ:** 地域の法律で認められた範囲で、成人がコンテンツの閲覧を一元管理するためのアプリです。ライセンスは AGPL-3.0 です。"
-    },
-    {
       "fullName": "magnitudedev/magnitude",
       "rank": 5,
       "trendshiftId": 79752,
