@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-13",
+  "model": "claude-opus-5-5",
+  "overview": "今週は AI エージェントの周辺を固めるツールが目立ちました。エージェント本体（FreeHand、Decepticon）、記憶やコンテキストの管理（Hindsight、context-mode）、チャットアプリへの組み込み（LangBot）、モバイル向けクライアント（dsh-Go）と、扱う層は幅広く、MCP や既存のコーディングエージェントとつなげることを前提にした作りが多く見られます。推論の分野では、手元の PC で GPU・RAM・SSD に分けて大型 MoE モデルを動かす Magnitude と、検索を組み込んだ低レイテンシの推論 API を出す Moss が並びました。Rust 関連では、GPUI で描画する Windows 向けファイルエクスプローラー Arke と、Rust のプログラムを Lean 4 で形式検証する Google の Anneal が上位に入りました。ほかに、Android 上で iOS を動かす iDroid や Xbox Series 互換レイヤー VODKA といった低レイヤーの互換技術、React 向けのガラス調 UI コンポーネントも注目を集めています。",
+  "repos": [
+    {
+      "fullName": "ccch1mneyyy/dsh-Go",
+      "rank": 3,
+      "trendshiftId": 319451,
+      "description": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+      "language": "Dart",
+      "stars": 54433,
+      "starsGained": 12176,
+      "createdAt": "2026-10-25T08:09:52Z",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "license": "AGPL-3.0",
+      "summary": "**一言で:** DeepSeek Harness（DSH）を Android・iOS・HarmonyOS で使えるようにする、コミュニティ製の非公式モバイルクライアントです。\n\n**解決する課題:** DSH をスマートフォンの中だけで動かしたり、PC やサーバーで動いている DSH をスマートフォンから操作したりできるようにします。ネイティブ UI と公式 Web 版を切り替えながら、同じ会話を続けられます。\n\n**技術的なポイント:**\n- 主要言語は Dart です。3 つの OS すべてに DSH `0.3.0-rc.1` のエンジンを内蔵しています（Android は Ubuntu 環境込み、iOS と HarmonyOS は Linux 環境をオプションで追加）。root 化は不要です。\n- SSH または DSHarness Remote を通じて、PC やサーバー上の DSH にワンタップで切り替えられます。\n- マルチモデルとサードパーティのプロバイダー、音声入力と音声通話、ストリーミングで表示される対話カード（電卓・グラフ・フォーム・HTML の小さなアプリ）に対応しています。\n- アプリ内にプラグインマーケットがあり、自作の MCP サーバーや、Feishu・WeCom・DingTalk・Notion などの公式コネクターを管理できます。リポジトリには SDK とサンプルも入っています。\n- 画面を読み取ってタップするスマートフォン操作機能があり、確認の段階を 3 つから選べます。パスワードや支払いなどの操作は、既定でユーザーに戻されます。\n\n**使いどころ:** 移動中にスマートフォンから DSH でエージェント作業を進めたい場合や、手元の PC の DSH を遠隔で操作したい場合に向きます。ライセンスは AGPL-3.0 です。"
+    },
+    {
+      "fullName": "twobirdsfly/Hentai-Park",
+      "rank": 4,
+      "trendshiftId": 358739,
+      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "language": "Dart",
+      "stars": 15098,
+      "starsGained": 8690,
+      "createdAt": "2026-10-11T04:00:54Z",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "license": "AGPL-3.0",
+      "summary": "**一言で:** 第三方サイトの成人向けコンテンツ（画像集・動画・音声・小説・ゲーム）を横断して検索・閲覧・管理する、18 歳以上向けのクロスプラットフォームクライアントです。\n\n**解決する課題:** 複数のサイトに散らばったコンテンツを、1 つのアプリで検索・閲覧・お気に入り登録・更新チェックできるようにします。アプリ自体はコンテンツをホストしておらず、各サイトの内容を表示するだけです。\n\n**技術的なポイント:**\n- 主要言語は Dart です。日常利用に推奨されているのは、実機で調整を重ねた Android スマートフォン版だけです。iOS・Windows・Linux・Web 版は試作の段階にあります。\n- サイト横断の検索、ランキング、画像による逆引き検索、タイトルやコメントの翻訳、タグによる非表示に対応しています。\n- オフライン用のダウンロード、CBZ のインポートとエクスポート、PDF への書き出しができます。お気に入り・進捗・購読・設定は `.parkbak` 形式でバックアップでき、認証情報を含む場合は暗号化が必須です。\n- アプリロック、シークレットモード、カバー画像のぼかし、スクリーンショット防止（対応プラットフォームのみ）といったプライバシー機能があります。\n\n**使いどころ:** 地域の法律で認められた範囲で、成人がコンテンツの閲覧を一元管理するためのアプリです。ライセンスは AGPL-3.0 です。"
+    },
+    {
+      "fullName": "magnitudedev/magnitude",
+      "rank": 5,
+      "trendshiftId": 79752,
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "language": "Rust",
+      "stars": 19682,
+      "starsGained": 8415,
+      "createdAt": "2026-06-12T09:06:26Z",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "license": "Apache-2.0",
+      "homepage": "https://magnitude.dev",
+      "summary": "**一言で:** モデルを GPU・RAM・SSD に分けて配置し、一般的な Mac や PC で大型のオープンモデルを動かすオープンソースの推論エンジンです。\n\n**解決する課題:** メモリに収まらない大型モデルを、手持ちのハードウェアでローカル実行できるようにします。フラグの指定や手動のチューニングは不要で、マシンに合わせて自動で設定されます。\n\n**技術的なポイント:**\n- 疎な MoE モデルを対象に、共有層とよく使われるエキスパートを VRAM に、その次によく使われるものを RAM に、残りを NVMe SSD に置きます。トークンごとに、次に使うエキスパートを予測して先読みします。\n- モデルをダウンロードすると、実際のチップ上でカーネルを自動でチューニングし、そのモデルに最適な投機的デコーディング用のドラフトモデルを組み合わせます。\n- Apple Silicon・NVIDIA・AMD・Intel の GPU と CPU のみの環境に対応し、macOS・Linux・Windows で動きます。デスクトップアプリ、ヘッドレスの CLI、Docker の 3 形態があります。\n- Hugging Face にある、対応ファミリーの GGUF モデルを実行できます。Pi・OpenCode・Codex・Claude Code などのエージェントとワンクリックで接続でき、それ以外のツールは OpenAI 互換 API で使えます。\n- SSD からの読み込みは読み取りのみで、OS のスワップは使わず直接読み込みます。ライセンスは Apache-2.0 です。\n\n**使いどころ:** API の利用料をかけずに、手元のマシンで大型のオープンモデルをコーディングエージェントのバックエンドとして使いたい場合に向きます。\n\n**始め方:**\n```sh\ncurl -fsSL https://magnitude.dev/install.sh | sh     # macOS / Linux（CLI のみ）\n```"
+    },
+    {
+      "fullName": "Koimsurai/Arke",
+      "rank": 7,
+      "trendshiftId": 358399,
+      "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
+      "language": "Rust",
+      "stars": 13920,
+      "starsGained": 8155,
+      "createdAt": "2026-11-08T17:57:47Z",
+      "url": "https://github.com/Koimsurai/Arke",
+      "license": "AGPL-3.0",
+      "summary": "**一言で:** Rust と GPUI で作られた、GPU 描画の Windows 向けファイルエクスプローラーです。\n\n**解決する課題:** 大量のファイルがあるフォルダーや、オフラインのネットワーク共有を開いたときに、標準のエクスプローラーが固まる問題を解決します。README では、10 万ファイルのフォルダーを 0.7 秒で開ける（標準エクスプローラーは 2〜3 秒）と説明しています。\n\n**技術的なポイント:**\n- 一覧表示・並べ替え・サムネイル・検索・ファイル操作をすべて UI スレッドの外で実行し、操作中も画面が固まらないようにしています。\n- ローカルドライブのファイル名インデックスを常に最新の状態に保ちます。400 万ファイルのディスクのインデックス作成は 10 秒で、Everything は 21 秒だったとしています。\n- 縦に並ぶタブ、ワークスペース、同期や比較ができる 2 画面表示、Quick Look（画像・PDF・Office・コード・アーカイブ・動画などのプレビュー）を備えています。\n- 他のプログラムが追加したシェル拡張は別プロセスで動かすため、拡張に不具合があっても Arke ごと落ちることはありません。SFTP・WebDAV（実験的）や zip・7z・tar・RAR も扱えます。\n- 実行ファイルは小さな exe 1 つで、テレメトリー・アカウント・広告はありません。配布元は GitHub Releases・Scoop・SourceForge のミラーだけで、偽サイトがマルウェアを配っていると注意喚起しています。ライセンスは AGPL-3.0 です。\n\n**使いどころ:** Windows 10/11 で大量のファイルやネットワーク共有を日常的に扱う開発者が、標準エクスプローラーの代わりとして使えます。Linux 版はベータです。"
+    },
+    {
+      "fullName": "hindsightai/hindsight",
+      "rank": 8,
+      "trendshiftId": 15603,
+      "description": "Hindsight: Agent Memory That Learns",
+      "language": "Python",
+      "stars": 73287,
+      "starsGained": 7302,
+      "createdAt": "2025-10-30T11:49:48Z",
+      "url": "https://github.com/hindsightai/hindsight",
+      "license": "MIT",
+      "homepage": "https://hindsight.ai/oss",
+      "summary": "**一言で:** 会話履歴を思い出すだけでなく、時間とともに学習するエージェントを作るためのメモリシステムです。\n\n**解決する課題:** RAG やナレッジグラフを使う方法の弱点を補い、長期記憶が必要なタスクでエージェントの精度を上げます。README によると LongMemEval ベンチマークで最高水準の結果を出しており、外部の研究者がその結果を再現しています。\n\n**技術的なポイント:**\n- 基本の操作は Retain（保存）、Recall（検索）、Reflect（記憶を踏まえた応答の生成）の 3 つで、記憶はメモリバンクごとに管理します。\n- `HINDSIGHT_API_LLM_PROVIDER` で 25 以上の LLM プロバイダーを選べます。Ollama などのローカル実行や、ChatGPT・Claude Pro などの既存サブスクリプションも使えます。\n- デプロイ方法は Docker、外部の PostgreSQL を使う構成、pip、Helm、マネージドの Hindsight Cloud から選べます。\n- Python・Node.js・Go のクライアントと CLI があり、MCP サーバーやコーディングエージェント向けの連携も用意されています。ライセンスは MIT です。\n\n**使いどころ:** セッションをまたいでユーザーの情報や過去の経験を覚え、それを活かすエージェントやアシスタントを作りたい場合に向きます。\n\n**始め方:**\n```bash\ndocker run -it --pull always --name hindsight --restart unless-stopped -p 8888:8888 -p 9999:9999 \\\n  -e HINDSIGHT_API_LLM_API_KEY=$OPENAI_API_KEY \\\n  -v hindsight-data:/home/hindsight/.pg0 \\\n  images.hindsight.ai/hindsight:latest\npip install hindsight-client -U\n```"
+    },
+    {
+      "fullName": "tiann/iDroid",
+      "rank": 9,
+      "trendshiftId": 405157,
+      "description": "",
+      "language": "C++",
+      "stars": 13053,
+      "starsGained": 10911,
+      "createdAt": "2026-12-09T12:52:57Z",
+      "url": "https://github.com/tiann/iDroid",
+      "summary": "**一言で:** Android の普通のアプリの中で、手を加えていない iOS を CPU エミュレーションなしでネイティブに動かすプロジェクトです。\n\n**解決する課題:** フラッシュも root 化もせず、Android 端末のシステムやデータに触れないまま、ホーム画面まで含めた iOS とアプリを動かせます。開発中のプロジェクトで、未完成の部分や足りない機能があると明記されています。\n\n**技術的なポイント:**\n- Android と iPhone はどちらも arm64 なので、カーネルだけを置き換えます。iOS のシステムコールを `seccomp` で横取りし、XNU の代わりになる `ikernel` が応答します（BSD コール、Mach IPC、IOKit など）。\n- iOS の各プロセスは、アプリのサンドボックス内で普通の Linux プロセスとして動き、カーネルの状態は共有メモリで共有します。\n- 対応 GPU では、Metal を reims-vgpu と `metal2vulkan` で Vulkan に変換し、最大 120 FPS で描画します。非対応の場合は CPU で描画します。\n- 動作条件は LSE アトミック命令に対応した arm64 CPU、6GB 以上の RAM（推奨 8GB）、約 50GB の空き容量です。ファームウェアは Apple のサーバーから直接ダウンロードし、リポジトリには Apple のソフトウェアは含まれていません。\n- 暗号化されていない `.ipa` をインストールできます。App Store から入手したアプリは暗号化されているため動きません。ライセンスは明記されていません。\n\n**使いどころ:** iOS とカーネルの仕組みや互換レイヤーの技術に関心がある人が試すのに向きます。arm64 の Linux ホストや Apple Silicon の Mac では Docker でも動かせます。\n\n**始め方:**\n```sh\ndocker run --rm -it \\\n  --platform linux/arm64 \\\n  --security-opt seccomp=unconfined \\\n  -p 127.0.0.1:8080:8080 \\\n  -v idroid-data:/data \\\n  ghcr.io/tiann/idroid:latest\n```"
+    },
+    {
+      "fullName": "microsoft/FreeHand",
+      "rank": 12,
+      "trendshiftId": 392718,
+      "description": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time. Preset workflows help weaker models but hold frontier ones back; with frontier models, Freehand is better, cheaper and faster than mainstream harnesses.",
+      "language": "Python",
+      "stars": 11828,
+      "starsGained": 7850,
+      "createdAt": "2026-11-17T09:07:41Z",
+      "url": "https://github.com/microsoft/FreeHand",
+      "license": "MIT",
+      "homepage": "https://microsoft.github.io/FreeHand/",
+      "summary": "**一言で:** 判断をモデルに任せるエージェントハーネスです。渡すのは `bash` ツール 1 つと約 200 語のプロンプトだけで、コンテキストもモデル自身が管理します。\n\n**解決する課題:** 主流のハーネスは、プロンプトでの手順指定、ツールのセット、閾値での要約処理などを最初から組み込んでいます。README は、こうした仕組みが性能の高いモデルにとってはかえって足かせになると指摘しています。FreeHand はそれらを外し、モデル自身に判断させます。\n\n**技術的なポイント:**\n- 5 つのベンチマークと 3 つのモデルファミリーで、Codex・Claude Code・Gemini CLI・OpenCode・Pi・DeepSeek Harness と比較しています。すべての設定でスコアが最も高くコストが最も低く、速度も平均で最速だったとしています（論文 arXiv:2612.02442）。\n- 性能の低いモデルでは従来のハーネスのほうが良い結果になるため、性能の高いモデルで使うよう明記されています。\n- コンテキスト・コスト・時間を測るメーターがあります。ターミナル、Web UI、デスクトップアプリ（ベータ）でセッションを共有できます。\n- アルファ版で、サンドボックスはありません。モデルのコマンドはユーザーの権限で確認なしに実行されるため、信頼できないコードはコンテナや VM で扱うよう勧めています。対応 OS は macOS と Linux（WSL2 を含む）で、ライセンスは MIT です。\n\n**使いどころ:** 性能の高いモデルを使って、バグ修正などのコーディング作業をシンプルなハーネスで自動化したい場合に向きます。\n\n**始め方:**\n```bash\npip install freehand-ai\nfreehand login\nfreehand\n```"
+    },
+    {
+      "fullName": "HKUDS/Game-Anything",
+      "rank": 13,
+      "trendshiftId": 399204,
+      "description": "Game-Anything: Play Games. Learn Anything",
+      "language": "JavaScript",
+      "stars": 7397,
+      "starsGained": 6365,
+      "createdAt": "2026-12-06T05:12:35Z",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "license": "MIT",
+      "homepage": "https://agx.cool",
+      "summary": "**一言で:** 学びたいテーマを、AI を使って遊べるブラウザゲームにするツールキット兼ゲーム集です。\n\n**解決する課題:** 受け身の暗記やクイズではなく、知識をゲームのルールに組み込み、選択とすぐに返ってくる結果を通して学べるようにします。\n\n**技術的なポイント:**\n- アルゴリズムの計算量、音楽理論、法廷での証拠の扱いなど、10 の分野にわたる 21 本のブラウザゲームを GameHub で公開しています。\n- `npx` で初期化したフォルダーをコーディングアシスタントで開いて、ゲームを作ります。インストーラーが Chromium、独立した Python 環境、FFmpeg などを準備します。\n- 作り方は 2 つあります。エージェントが仕組みを設計する Native モードと、人がメカニクスやアートの方向性を選んで確認しながら進める Guided モードです。\n- Three.js のスターターに、3D の小物・ライティング・物理演算のヘルパーが入っています。オフラインで使える素材 84 点（`ga art studio`）もあります。Node.js 20.10 以上と Python 3.10 以上が必要で、ライセンスは MIT です。\n\n**使いどころ:** 教材や研修のテーマを、操作して学ぶゲームとして素早く試作したい場合に向きます。\n\n**始め方:**\n```bash\nnpx --yes game-anything@latest init\n```"
+    },
+    {
+      "fullName": "skuza-oss/vodka",
+      "rank": 14,
+      "trendshiftId": 405394,
+      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza",
+      "language": "HLSL",
+      "stars": 10047,
+      "starsGained": 7886,
+      "createdAt": "2026-12-06T21:12:44Z",
+      "url": "https://github.com/skuza-oss/vodka",
+      "license": "GPL-3.0",
+      "summary": "**一言で:** Xbox Series 向けタイトルを Windows の Direct3D 12 上で動かす互換レイヤー `larp` を、高性能化したフォークとランチャーです。\n\n**解決する課題:** ユーザーが自分で用意したタイトルのコピーを PC で動かすときに、フレームレート、VRAM の安定性、セットアップの手軽さを改善します。リポジトリにゲームのファイルや独自 SDK のバイナリは含まれていません。\n\n**技術的なポイント:**\n- 主要言語は HLSL で、置き換え用のシェーダーは手書きか、互換レイヤー自身のシェーダー変換結果を手直ししたものです。\n- 必要な環境は、enhanced barriers・Shader Model 6.6・Resource Binding Tier 3 に対応した D3D12 の GPU と、AVX2 を使える x86-64-v3 の CPU です。動作確認済みなのは NVIDIA RTX で、AMD RDNA 2 以降は実験的な対応です。\n- MFG-Unlocker を組み込んでおり、RTX 20/30/40 シリーズでも DLSS のフレーム生成（2〜4 倍）と Reflex を使えます。FSR にも対応しています。\n- ランチャーは Tauri 製で、Windows と Linux で共通です。Linux では Proton や Wine を使い、対応は実験的です。ランタイムは SHA-256 で検証してからダウンロードします。ライセンスは GPL-3.0 です。\n\n**使いどころ:** 対象タイトルを持っている PC ユーザーや、D3D12 を使った互換レイヤーの実装に関心のある開発者に向きます。\n\n**始め方:**\n```powershell\n.\\scripts\\get-runtimes.ps1 -Components D3D12,DLSS,Streamline,MFG,FSR,SDL3\n.\\vodka.exe run 'F:\\Games\\Xbox Series Title\\game_scarlett_master.exe' --execute --console series-s\n```"
+    },
+    {
+      "fullName": "langbot-app/LangBot",
+      "rank": 15,
+      "trendshiftId": 15848,
+      "description": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, deerflow",
+      "language": "Python",
+      "stars": 24779,
+      "starsGained": 4986,
+      "createdAt": "2022-12-07T08:48:02Z",
+      "url": "https://github.com/langbot-app/LangBot",
+      "license": "Apache-2.0",
+      "homepage": "https://space.langbot.app/cloud",
+      "summary": "**一言で:** Slack・Discord・Telegram・WeChat・QQ・Lark などのチャットアプリに AI エージェントを組み込む、本番運用向けのボット開発プラットフォームです。\n\n**解決する課題:** コミュニティの運営、社内問い合わせへの対応、定型業務の自動化、顧客サポートを、利用者が普段使っているチャットアプリの中で AI に任せられるようにします。すべてのチャットアプリを 1 つのダッシュボードから管理できます。\n\n**技術的なポイント:**\n- 公式にメンテナンスしている連携先は Discord・Telegram・Slack・LINE・QQ・WeChat・WeCom・Lark・DingTalk です。KOOK・Matrix・WhatsApp などはコミュニティがメンテナンスしています。\n- OpenAI・Claude・Gemini・DeepSeek などのクラウドモデルや、Ollama・LM Studio のローカルモデルを使えます。Dify・Coze・n8n・Langflow のアプリや、MCP のツールもつなげられます。\n- 処理の種類は Chat・Agent・Workflow の 3 つで、ナレッジベース、ビジュアルなワークフローキャンバス、隔離されたコードサンドボックスを備えています。\n- プラグイン・MCP サーバー・Skills を入れられる拡張マーケットがあります。動かし方はクラウド版、デスクトップアプリ、セルフホスト（CLI の lbctl、Docker Compose、Kubernetes）から選べます。ライセンスは Apache-2.0 です。\n\n**使いどころ:** 既存の Dify エージェントやナレッジベースを、複数のチャットプラットフォームでボットとして公開したい場合に向きます。\n\n**始め方:**\n```bash\ncurl -fsSL https://langbot.app/install.sh | bash\n```"
+    },
+    {
+      "fullName": "bilalgursen/liquid-glass",
+      "rank": 16,
+      "trendshiftId": 373023,
+      "description": "Open-source glass controls for React: every button, switch and slider is a refracting WebGL lens with spring physics.",
+      "language": "TypeScript",
+      "stars": 6718,
+      "starsGained": 4885,
+      "createdAt": "2026-10-29T23:55:02Z",
+      "url": "https://github.com/bilalgursen/liquid-glass",
+      "license": "MIT",
+      "homepage": "https://liquidglass.onemorethink.dev",
+      "summary": "**一言で:** WebGL2 で光の屈折を描き、バネの物理で動くガラス調の React UI コンポーネント集です。\n\n**解決する課題:** ガラスのような質感と動きを持つ UI を自分で実装しなくても済むよう、ファイルをコピーするだけでデモと同じ見た目と動きが手に入るようにします。\n\n**技術的なポイント:**\n- 各コンポーネントは「押す」「合体する」「移動する」など 1 つの動きに対応しています。ボタン、タブ、スライダー、スイッチ、ダイアログ、メニュー、トーストなど 20 種類以上あります。\n- shadcn のレジストリから追加するか、ソースを直接コピーして使います。React 19、Tailwind CSS v4、`@/` エイリアスが必要です。\n- 一部のコンポーネントの動作は UI SDK（`@ui-sdk/core`、`@ui-sdk/react`）に依存し、それ以外は npm の依存がありません。\n- AI アシスタント向けに `llms.txt` と Skill を用意しています。Skill はエージェントに、ガラスの効果を作り直さずファイルをそのままコピーするよう指示します。ライセンスは MIT です。\n\n**使いどころ:** React と Tailwind のプロジェクトに、屈折するガラス調の UI を手早く取り入れたい場合に向きます。\n\n**始め方:**\n```sh\nnpx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json\n```"
+    },
+    {
+      "fullName": "usemoss/moss",
+      "rank": 17,
+      "trendshiftId": 31162,
+      "description": "Low-latency LLM inference with built-in retrieval for voice, web, and long-running agents. Python, TypeScript, and an OpenAI-compatible API.",
+      "language": "Python",
+      "stars": 5929,
+      "starsGained": 4427,
+      "createdAt": "2025-10-04T22:36:49Z",
+      "url": "https://github.com/usemoss/moss",
+      "license": "BSD-2-Clause",
+      "homepage": "https://moss.dev",
+      "summary": "**一言で:** 音声・Web・長時間動くエージェント向けに、検索機能を組み込んだ低レイテンシの LLM 推論 API（Moss Inference）のクライアントと実装例を集めたリポジトリです。\n\n**解決する課題:** 自分のインデックスを検索して回答の根拠にする処理と、LLM の応答を同じ基盤で低レイテンシに実行します。リアルタイム性が求められる音声エージェントなどで使うことを想定しています。\n\n**技術的なポイント:**\n- リクエストでインデックスを指定すると、モデルが回答する前にゲートウェイがそのインデックスを検索し、結果をプロンプトに加えます。`moss/fastlane-1` は検索と同じマシンで動くため、レイテンシが抑えられます。\n- CALLM ベンチマークで 31 モデル中 1 位、pass^5 が 64.5%、最初のトークンまでのレイテンシの中央値が 242ms だったとしています（2026 年 12 月 1 日の計測）。\n- Python と TypeScript の SDK に加えて OpenAI 互換 API があり、OpenAI SDK のベース URL とキーを変えるだけで移行できます。LiveKit・Pipecat・Vercel AI SDK・LangChain などの実装例があります。\n- Moss Inference はホスト型 API で、このリポジトリにゲートウェイやモデル本体は含まれていません。利用料はプロジェクトのクレジットから引かれます。ライセンス表記は BSD-2-Clause と PolyForm Shield です。\n\n**使いどころ:** 音声エージェントやサポートボットで、FAQ などの自社データに基づく回答を低レイテンシで返したい場合に向きます。\n\n**始め方:**\n```bash\npip install moss\nexport MOSS_PROJECT_ID=\"your-project-id\"\nexport MOSS_PROJECT_KEY=\"your-project-key\"\n```"
+    },
+    {
+      "fullName": "mksglu/context-mode",
+      "rank": 19,
+      "trendshiftId": 24012,
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "language": "JavaScript",
+      "stars": 40365,
+      "starsGained": 4082,
+      "createdAt": "2026-02-23T05:56:28Z",
+      "url": "https://github.com/mksglu/context-mode",
+      "homepage": "https://contextmode.ai",
+      "summary": "**一言で:** ツールの出力をコーディングエージェントのコンテキストウィンドウに流し込まないようにする、無料のローカルプラグインです。\n\n**解決する課題:** エージェントがファイルを読んだりコマンドを実行したりした結果が、そのままコンテキストを埋めてしまう問題を解決します。全出力はローカルの SQLite に保存し、エージェントには必要な部分だけを渡します。\n\n**技術的なポイント:**\n- 処理はローカルのサンドボックスで実行し、全出力を SQLite の FTS5 インデックス（プロジェクトごとに `~/.context-mode` 配下の `context.db`）に保存して、検索で取り出します。\n- Code Mode では、エージェントがデータを読む代わりに短いスクリプトを書き、そのスクリプトが出力した部分だけがコンテキストに入ります。\n- 生の出力が 10KB 以上あった 36 件のベンチマークでは、返答の大きさが中央値で 99.4% 小さくなったとしています。\n- Claude Code・Codex・Gemini CLI・OpenCode・Copilot CLI など 11 のエージェントに対応しています。テレメトリーはなく、インストール後はオフラインで動きます。Node 24.15.0 以上が必要です。\n- ライセンスはソースが公開された ELv2 です。ホスト型の Context Mode Gateway は別のサービスで、別途契約が必要です。\n\n**使いどころ:** 長いデバッグセッションなどで、コーディングエージェントのコンテキストの消費や要約による情報の欠落を抑えたい場合に向きます。\n\n**始め方:**\n```sh\nclaude plugin marketplace add mksglu/context-mode\nclaude plugin install context-mode@context-mode\n```"
+    },
+    {
+      "fullName": "google/anneal",
+      "rank": 20,
+      "trendshiftId": 403813,
+      "description": "Formal verification for Rust programs in Lean 4",
+      "language": "Lean",
+      "stars": 4610,
+      "starsGained": 4320,
+      "createdAt": "2026-11-24T18:24:40Z",
+      "url": "https://github.com/google/anneal",
+      "license": "Apache-2.0",
+      "homepage": "https://anneal.rs",
+      "summary": "**一言で:** Rust のプログラムを Lean 4 で形式検証するツールです。\n\n**解決する課題:** Rust の型システムが保証するメモリ安全性は safe Rust までで、`unsafe` のコードは保証の外にあります。Anneal は、この「コンパイルが通れば正しく動く」という保証を unsafe Rust や、開発者が定義した契約にまで広げることを目指しています。\n\n**技術的なポイント:**\n- プログラム、仕様、証明の 3 つを入力として互いに照合します。何が証明済みで、何が前提で、何が正しくないかを、人が読める「レシート」として出力します。\n- 証明を見つける処理と検査する処理を分けています。すべての検証の義務は Lean 4 で記述し、小さなカーネルで証明を検査するため、信頼する必要のあるコード（TCB）を `trusted/` 以下に小さくまとめられます。\n- `rustc` の MIR を Lean のデータ型に変換したうえで意味論を定義しています。lean-miri や MiniRust との詳細化の証明、`rustc` や Miri との差分テストやファジングで、その意味論の正しさを確かめています。\n- 現在のアルファ版では、仕様は Lean のモジュールとしてコードとは別に書きます。FFI やインラインアセンブリは検証の対象外で、公理として扱う必要があります。\n\n**使いどころ:** セキュリティが重要な unsafe Rust のコードで、未定義動作がないことや仕様どおりに動くことを機械的に検証したい場合に向きます。アルファ版のため、README は「正しさの保証にはまだならないが、バグを見つける手段としては役に立つ」と位置づけています。"
+    },
+    {
+      "fullName": "BitterSecurity/Decepticon",
+      "rank": 21,
+      "trendshiftId": 15987,
+      "description": "Autonomous Hacking Agent for Red Team",
+      "language": "Python",
+      "stars": 14017,
+      "starsGained": 3967,
+      "createdAt": "2025-06-06T12:55:02Z",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "license": "Apache-2.0",
+      "homepage": "https://decepticon.red",
+      "summary": "**一言で:** レッドチーム演習のための自律型ハッキングエージェントです。\n\n**解決する課題:** 攻撃側の調査や演習をエージェントで自動化し、防御を強めるための「攻撃のワクチン」を目指しています。現在はすべてのコードを Rust に移植中で、デスクトップアプリも開発しています。\n\n**技術的なポイント:**\n- 起動すると、LiteLLM・PostgreSQL・Neo4j・LangGraph・サンドボックスなどのコアサービスが Docker Compose で立ち上がり、ターミナルの CLI が開きます。BloodHound CE・Sliver C2・Ghidra は必要になったときに起動します。\n- CLI には、攻撃側の Red モードと調査側の Blue モード、計画を立てる Plan モード、セッションの保存と再開の機能があります。\n- MCP サーバーとして Claude Code や Codex に登録して使えます。PyPI のクライアント SDK（`decepticon`）でエージェントを組み込むこともできます。\n- 以前は有料だった、ターミナル・ブラウザ・Ghidra・BloodHound をまとめた Web ワークスペースを、セルフホストできる Docker イメージとして無料公開する予定です。ライセンスは Apache-2.0 です。\n\n**使いどころ:** 許可を得た環境で、レッドチーム演習やペネトレーションテストをエージェントで自動化・支援したい場合に向きます。\n\n**始め方:**\n```bash\ncurl -fsSL https://decepticon.red/install | bash\ndecepticon onboard\ndecepticon\n```"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "stablyai/orca",
+      "starsGained": 19478,
+      "coveredOn": "2026-11-29"
+    },
+    {
+      "fullName": "Ray-lea/Argus",
+      "starsGained": 10920,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "larpcity/larp",
+      "starsGained": 11014,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "wrong-nebula/sculta",
+      "starsGained": 12183,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "Niko1221/Strata",
+      "starsGained": 8760,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "pingdotgg/t3code",
+      "starsGained": 8147,
+      "coveredOn": "2026-11-15"
+    }
+  ]
+}

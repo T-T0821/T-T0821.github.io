@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-13",
+  "model": "claude-opus-5-5",
+  "overview": "今週は Aurora DSQL のポイントインタイムリカバリ（PITR）、オンラインのままメジャーバージョンを上げる機能のプレビュー、CDC ストリームの CloudFormation 対応がまとめて発表され、データベース運用の機能がそろってきました。セキュリティ面では、Organizations への招待受諾に必要になったワンタイムパスコード検証や、STS の OIDC フェデレーションに加わった制御など、アカウントと権限の統制を強める更新が続きました。生成 AI では Bedrock で GPT-6.3 Astra が一般提供（GA）となり、Claude Sonnet 5.5 は日本国内で完結するクロスリージョン推論に対応しました。可用性の面でも、Secrets Manager のシークレット取得のリージョンフェイルオーバーや Direct Connect のメンテナンス通知など、障害や保守に備える機能が増えています。",
+  "news": [
+    {
+      "title": "Amazon Aurora DSQL がポイントインタイムリカバリに対応",
+      "original": "Amazon Aurora DSQL now supports point-in-time recovery",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-point-in-time-recovery/",
+      "source": "AWS What's New",
+      "date": "2026-12-10",
+      "authors": [],
+      "summary": "サーバーレスの分散 SQL データベース Aurora DSQL で、最大 35 日まで設定できる保持期間内の任意の時点に、ナノ秒単位でクラスターを復元できるようになりました。秒未満の粒度で継続的にバックアップされます。これまでは定期スナップショットだったため、スナップショットの合間に書き込まれたデータは復元できませんでした。",
+      "impact": "スナップショットの合間に書き込んだデータを失うリスクがなくなるため、Aurora DSQL を本番の基幹データに使うかどうかを判断しやすくなります。"
+    },
+    {
+      "title": "AWS Organizations、アカウント招待の受諾にワンタイムパスコード検証を導入",
+      "original": "AWS Organizations introduces one-time passcode verification for accepting account invitations",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-orgs-one-time-passcode-verification/",
+      "source": "AWS What's New",
+      "date": "2026-12-08",
+      "authors": [],
+      "summary": "Organizations への招待を受諾する際にワンタイムパスコード（OTP）による検証を使えるようになりました。検証を有効にすると、招待されたアカウントのプライマリメールアドレスにアクセスできる人が承認しない限り、アカウントは組織に参加しません。これまでは、招待されたアカウント内で organizations:AcceptHandshake 権限を持つ IAM プリンシパルであれば、単独で招待を受諾できました。",
+      "impact": "アカウントが無断で別の組織に移されるリスクを減らせるため、マルチアカウント環境の統制を強めたいチームは確認しておくべき変更です。"
+    },
+    {
+      "title": "AWS STS、AssumeRoleWithWebIdentity による OIDC フェデレーションに制御を追加",
+      "original": "AWS Security Token Service (AWS STS) now supports additional controls for OpenID Connect (OIDC) federation via the AssumeRoleWithWebIdentity API",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sts-oidc-federation-controls/",
+      "source": "AWS What's New",
+      "date": "2026-12-08",
+      "authors": [],
+      "summary": "AssumeRoleWithWebIdentity API を使う OIDC フェデレーションで、ID プロバイダー（IdP）側から制御をかけられるようになりました。フェデレーションされたプリンシパルが引き受けられる IAM ロールと、作られるロールセッションの名前・最大継続時間を IdP が指定できます。IdP が発行する OIDC トークンに AWS 名前空間の新しいクレームを含めると、STS が API 呼び出し時にそれを評価します。",
+      "impact": "CI/CD やワークロードの ID 連携で、引き受けられるロールやセッション時間を IdP 側でまとめて管理できるようになります。"
+    },
+    {
+      "title": "Amazon CloudFront の VPC オリジンが TLS リスナー付き NLB に対応",
+      "original": "Amazon CloudFront VPC origins now support NLBs with TLS listeners",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls/",
+      "source": "AWS What's New",
+      "date": "2026-12-10",
+      "authors": [],
+      "summary": "CloudFront の VPC オリジンとして、TLS リスナーを持つ Network Load Balancer（NLB）を指定できるようになりました。TLS を終端する NLB をプライベートサブネットに置いたまま、インターネットに公開せずに CloudFront と接続できます。これまで VPC オリジンが対応していたのは TCP リスナーの NLB だけでした。",
+      "impact": "L4 で TLS を終端する構成でもオリジンを非公開にでき、証明書管理と復号をバックエンドではなく NLB に任せられます。"
+    },
+    {
+      "title": "OpenAI GPT-6.3 Astra が Amazon Bedrock で一般提供開始",
+      "original": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+      "source": "AWS What's New",
+      "date": "2026-12-11",
+      "authors": [],
+      "summary": "複雑なコーディング、ビジュアルデザイン、専門業務向けの新しいフラッグシップモデル OpenAI GPT-6.3 Astra が Amazon Bedrock で一般提供（GA）となりました。GPT-6.2 Astra の後継で、より賢く高速になり、修正を重ねても文脈を保てるよう設計されています。コーディング、エンジニアリング、財務、法務、税務、データ分析などの業務での利用が想定されています。",
+      "impact": "Bedrock 上で使えるフロンティアモデルの選択肢が増え、難度の高いコーディングや専門業務のワークロードで比較・検証する対象にできます。"
+    },
+    {
+      "title": "Claude Sonnet 5.5 が Amazon Bedrock の日本国内クロスリージョン推論に対応",
+      "original": "Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/",
+      "source": "AWS What's New",
+      "date": "2026-12-07",
+      "authors": [],
+      "summary": "Anthropic の Claude Sonnet 5.5 が、Amazon Bedrock の日本向けクロスリージョン推論で使えるようになりました。東京・大阪リージョンの利用者は、推論処理を日本国内にとどめたまま Claude Sonnet 5.5 を使えます。日本の地理的推論プロファイルでは、需要のピーク時にもスループットと可用性を保てるよう、リクエストが東京と大阪の間でルーティングされます。",
+      "impact": "データを国内にとどめる必要がある日本の組織でも、スループットを確保しながら Claude Sonnet 5.5 を本番に導入しやすくなります。"
+    },
+    {
+      "title": "AWS CloudFormation が組織全体でのプライベートタイプ共有に対応",
+      "original": "AWS CloudFormation now supports organization-wide private type sharing",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-registry-org-sharing/",
+      "source": "AWS What's New",
+      "date": "2026-12-09",
+      "authors": [],
+      "summary": "CloudFormation のプライベートリソースタイプを一度登録すれば、AWS Organizations の組織内のアカウントと共有できるようになりました。アカウントごとに登録し直す必要はありません。これまでは複数のアカウントで使うにはアカウントごとに登録する必要があり、運用の手間が増えるうえ、チーム間でバージョンがずれる原因になっていました。",
+      "impact": "独自リソースタイプを全社で配布しているプラットフォームチームは、登録の手間とバージョンのずれを減らせます。"
+    },
+    {
+      "title": "AWS Workload Credentials Provider が Secrets Manager のリージョンフェイルオーバーに対応",
+      "original": "AWS Workload Credentials Provider now supports Region failover for AWS Secrets Manager",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover/",
+      "source": "AWS What's New",
+      "date": "2026-12-09",
+      "authors": [],
+      "summary": "AWS Workload Credentials Provider がリージョンフェイルオーバーに対応しました。プライマリリージョンが使えなくなると、あらかじめ設定したフェイルオーバー先のリージョンから自動でシークレットを取得します。常にプライマリリージョンを先に試し、エラーが起きたときだけフェイルオーバーします。",
+      "impact": "リージョン障害やスロットリングが起きてもアプリケーションがシークレットを取得し続けられるため、マルチリージョン構成の可用性設計に組み込めます。"
+    },
+    {
+      "title": "AWS Direct Connect、計画メンテナンスを BGP コミュニティで通知",
+      "original": "AWS Direct Connect announces maintenance signaling BGP communities",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/",
+      "source": "AWS What's New",
+      "date": "2026-12-09",
+      "authors": [],
+      "summary": "Direct Connect が、計画メンテナンスの予定を BGP コミュニティで知らせるようになりました。ルートが取り下げられる前にトラフィックを切り替えるための、明示的なきっかけとして使えます。これまでは AS パスの付加（prepend）だけで知らせていましたが、利用者側のネットワークでもさまざまな長さの AS パス付加をしている場合には、トラフィックが十分に移らないことがありました。",
+      "impact": "Direct Connect を冗長化している場合は、ルーターのポリシーにこの BGP コミュニティを組み込むと、メンテナンス前に確実に経路を切り替えられます。"
+    },
+    {
+      "title": "Amazon Aurora DSQL、MVR 2026.1 へのオンラインアップグレードをプレビュー",
+      "original": "Amazon Aurora DSQL previews always-online upgrade to MVR 2026.1",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-major-version-upgrades-preview/",
+      "source": "AWS What's New",
+      "date": "2026-12-08",
+      "authors": [],
+      "summary": "Aurora DSQL の新しいメジャーバージョン MVR 2026.1 がプレビューとして提供されました。PostgreSQL 18 をベースにしています。あわせて、クラスターをオンラインでアクセス可能な状態に保ったままメジャーバージョンを上げる、常時オンラインのアップグレードもプレビューで導入されました。",
+      "impact": "メジャーバージョンアップでの停止をどう計画するかという負担が減る可能性があり、本番適用の前にプレビューで挙動を確認しておく価値があります。"
+    },
+    {
+      "title": "自作の Kafka コンシューマーループを Amazon MSK と AWS Lambda で置き換える",
+      "original": "Retire your Kafka consumer loop with Amazon MSK and AWS Lambda",
+      "url": "https://aws.amazon.com/blogs/architecture/retire-your-kafka-consumer-loop-with-amazon-msk-and-aws-lambda/",
+      "source": "AWS Architecture Blog",
+      "date": "2026-12-07",
+      "authors": [],
+      "summary": "自前で作った Kafka コンシューマーループを Amazon MSK と AWS Lambda に移すと、ポーリング、処理の割り当て、リトライ、デッドレター処理を、自分で運用するコードから設定に移せるという解説記事です。マネージドになる部分と利用者側に残る部分を整理しています。間違えやすいイベントソースマッピングの挙動 3 つも紹介しています。",
+      "impact": "Kafka の消費処理を自前で運用しているチームが Lambda への移行を検討する際に、責任範囲の分かれ目と落とし穴を事前に把握できます。"
+    },
+    {
+      "title": "Amazon OpenSearch Service、Amazon S3 の構造化データのインテリジェント取り込みに対応",
+      "original": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
+      "source": "AWS What's New",
+      "date": "2026-12-10",
+      "authors": [],
+      "summary": "OpenSearch Service のマネージドドメインで、S3 上の構造化データを取り込む「インテリジェント取り込み」が使えるようになりました。取り込みパイプラインを自分で作ったり運用したりせずに、データをドメインで検索可能にできます。マネジメントコンソールで S3 バケットを指定してワンクリックか、API 呼び出し 1 回で開始でき、JSON、NDJSON、JSON 配列のオブジェクトを読み込みます。",
+      "impact": "S3 にある JSON 系のログやデータを検索可能にするまでの構築・運用の手間を大きく減らせます。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "FuxiElastic：Alibaba Cloud の大規模マルチテナント・サーバーレス基盤における弾力的リソース管理",
+      "original": "FuxiElastic: Elastic Resource Management for Large-Scale Multi-Tenant Serverless Computing in Alibaba Cloud",
+      "url": "https://arxiv.org/abs/2612.16813",
+      "source": "arXiv",
+      "date": "2026-12-10",
+      "authors": [
+        "Yuhao Lin",
+        "Xianyang Zhao",
+        "Jiawei Shen",
+        "Zhi Li"
+      ],
+      "summary": "Alibaba Cloud MaxCompute を運用してきた経験をもとに、クォータ管理、リソースのスケーリング、SLA 保証を統合したリソーススケジューリングサービス FuxiElastic を提案しています。赤黒木を使った max–min 公平割り当て、イメージを使った高速スケーリング、SLA を考慮したオーバーセリングなどを組み合わせています。実験では、クォータ割り当てが既存手法より 8〜15 倍速く、スケーリング時間は最大 48 倍短縮され、予約リソースで 99.99% の SLA を達成しました。",
+      "why": "静的なサービスクォータ、スケーリングのオーバーヘッド、障害時の補償という、クラウドのサーバーレス基盤に共通する課題に、本番運用の知見から答えている論文です。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "1 日に数千万ジョブを処理し、15 万台超の計算ノードを抱える Alibaba Cloud MaxCompute 向けに、リソーススケジューリングサービス FuxiElastic を設計・実装した研究です。適応的なクォータ管理、効率的なリソーススケーリング、先回りの SLA 保証を、一つの閉ループ制御の枠組みにまとめています。",
+        "novelty": "AWS などで一般的な静的クォータ、スケールアウト・スケールインの遅さによる ECS インスタンスの低い稼働率、障害時の事後的な金銭補償という 3 つの課題を、本番運用の観点から同時に扱っています。クォータ充足率にもとづく SLA 指標を定義し、障害時には金銭ではなくリソースそのものをリアルタイムで補償する点が新しい点です。",
+        "method": "数万テナント規模で 1 ミリ秒未満で応答できるよう、赤黒木を使った二分探索で、重み付き max–min 公平割り当て（ウォーターフィリング）の水位を O(log N) で求めます。従量課金ユーザーには過去 7 日の平均値と 3 番目に大きい値から上限クォータを推奨し、予約ユーザーには AutoScale で上限を弾力的に広げます。スケーリングでは、OS や依存ライブラリなどの準備を事前作成したスナップショットイメージに移し、重いコンポーネントは段階的に非同期で構築します。さらに、最低稼働時間（例: 20 分）の強制、要求の指数平滑化、ローカルディスク Shuffle、過去の利用率と実行時の空きの両方で上限を決めるオーバーセリング、障害時のクォータ補償も組み合わせています。",
+        "validation": "114 ノード、5,370 CPU コアのテストクラスターで評価しています。クォータ割り当ては 10 万クォータ規模で 1.13 ms となり、Progressive Filling より 8.18 倍、Volcano 型の手法より 15.43 倍高速でした。スケーリング遅延は従来手法の平均 64 分から 1 分 20 秒に短縮され、要求の平滑化によって ECS の稼働率は約 10% から 80% 超に上がりました。オーバーセリングにより、スケジューリング利用率と要求充足率はそれぞれ 28.1、15.8 ポイント向上しています。",
+        "discussion": "評価の多くは本番ではなくテストクラスターで行われています。長期運用からの教訓として、I/O 負荷の高いワークロードでは計算の弾力性にストレージとネットワーク I/O の弾力性が伴う必要があること、オーバーセリングはクォータの余裕ではなくノード単位の利用率で制御すべきことが挙げられています。",
+        "next": [
+          {
+            "title": "Resource management in aurora serverless",
+            "reason": "AWS の Aurora Serverless におけるリソース管理の事例で、クラウドベンダーごとの設計を比べるのに役立ちます。"
+          },
+          {
+            "title": "Dominant resource fairness: Fair allocation of multiple resource types",
+            "reason": "比較対象の Volcano 型手法の基礎になっている、複数リソースの公平割り当ての古典です。"
+          },
+          {
+            "title": "Pocket: Elastic ephemeral storage for serverless analytics",
+            "reason": "計算だけでなくストレージ I/O も弾力的にすべきという本論文の教訓に関わる研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "HeteroLLM：細粒度に分離した LLM 推論のための効率的なデプロイフレームワーク",
+      "original": "HeteroLLM: Efficient Deployment Framework for Fine-grained Disaggregated LLM Inference",
+      "url": "https://arxiv.org/abs/2612.15731",
+      "source": "arXiv",
+      "date": "2026-12-09",
+      "authors": [
+        "Zifan He",
+        "Rui Ma",
+        "Yang Wang",
+        "David Sun"
+      ],
+      "summary": "LLM の推論を細かいサブ計算に分け、GPU のような演算中心のデバイスと、FPGA や Trainium の GPSIMD エンジンのような SRAM 中心のデータフロー型デバイスに割り当てるフレームワークを提案しています。4 段階の Memory Processing Pipeline インターフェース、モデリングとプロファイリングにもとづく探索、統一ランタイムで構成されています。手作業でのデプロイに比べてコード量を 3.5〜63 分の 1 に減らし、AWS EC2 G6E+F2 では最大 2.5 倍、Trainium では最大 1.14 倍高速化しました。",
+      "why": "AWS EC2 G6E と F2 の組み合わせや Trainium といった AWS のハードウェア上で、異種デバイスにまたがる LLM 推論の効果を実機で示しています。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "スパースアテンション、RAG、リカレントモデルといった長文脈向け手法に含まれる不均一なサブ計算を、密な演算中心のデバイスとデータフロー型デバイスに分けて実行する「細粒度の分離推論」を、汎用的にデプロイするためのフレームワーク HeteroLLM を提案しています。vLLM などの既存のサービングフレームワークに、Python の API 3 つで組み込めます。",
+        "novelty": "先行研究は特定のモデルとデバイス（単一の GPU-FPGA 構成）向けに手作業でデプロイしており、手法ごとに数千行のデバイス固有コードが必要でした。HeteroLLM は、PCIe、Ethernet、チップ内接続という 3 段階の統合度の異なるシステムに汎化しつつ、手作業によるデプロイと同等以上の性能を保ちます。",
+        "method": "LLM を Prepare Memory、Compute Relevancy、Retrieval、Apply to Inference の 4 段階の MPP として抽象化します。各段階とデータには、強い型付けと配置先（location）属性を持たせて検証します。探索では、オンチップとオフチップのメモリを考慮したルーフラインモデルで各段階の遅延を見積もり、デバイス間通信とカーネル起動のコストを加えた遅延最小化問題を解きます。そのうえで実機のプロファイリング結果で反復的に修正します。実行時は、系列長やバッチサイズに応じて、ディスパッチ戦略データベースから最適な割り当てを選びます。",
+        "validation": "AMD MI210 と Alveo U55C FPGA の PCIe 接続、ENA で接続した AWS EC2 g6e.4xlarge と f2.6xlarge、AWS Trainium 3 の 3 つのシステムで、10 種類の長文脈推論手法と DeepSeek-V4.1-Flash の Engram を評価しています。GPU 中心のベースラインに対して、GPU-FPGA 構成で幾何平均 1.13〜1.66 倍の高速化と 1.17〜2.70 倍のエネルギー削減を達成しました。G6E+F2 では最大 2.5 倍、Trainium ではモジュール単位で最大 1.14 倍（検索部分は最大 4.95 倍）の高速化でした。FPGA 段の設計も 50〜75% 削減できました。",
+        "discussion": "DSA では 512K トークン以上、LServe では 100 万トークン以上になるとインデックス構造と通信量が支配的になるため、GPU のみの実行に切り替えています。つまり、分離が常に有利なわけではありません。また、ユーザーが独自の段階を追加すると設計空間が指数的に増えるため、その場合は MILP として解く必要があります。",
+        "next": [
+          {
+            "title": "Understand and accelerate memory processing pipeline for large language model inference",
+            "reason": "本論文が汎化の対象としている、MPP の概念と手作業による GPU-FPGA デプロイを提案した先行研究です。"
+          },
+          {
+            "title": "Distserve: Disaggregating prefill and decoding for goodput-optimized large language model serving",
+            "reason": "prefill と decode の分離という、粗い粒度の分離推論の代表的な研究です。"
+          },
+          {
+            "title": "KTransformers: Unleashing the full potential of cpu/gpu hybrid inference for moe models",
+            "reason": "アテンションと FFN を CPU と GPU に分けて実行する、異種システムでの分離推論の関連研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Poppins：可逆圧縮でサーバーレス LLM のコールドスタートを高速化する",
+      "original": "Poppins: Why Move So Many Bytes? Accelerating Serverless LLM Cold Starts with Lossless Compression",
+      "url": "https://arxiv.org/abs/2612.15109",
+      "source": "arXiv",
+      "date": "2026-12-09",
+      "authors": [
+        "Tiancheng Hu",
+        "Zijing Xu",
+        "Yilong Luo",
+        "Jin Qin"
+      ],
+      "summary": "LLM の重みは可逆圧縮でサイズを大きく減らせ、GPU 上の展開は I/O 帯域よりはるかに速い、という観察にもとづいたサーバーレス LLM サービングシステム Poppins を提案しています。チェックポイントを圧縮したままストレージ、ホストメモリ、RDMA の各経路で転送し、HBM 上で元の重みに復元します。コールドスタートはサーバーレスのベースラインより平均 1.59 倍（vLLM 比では最大 42.7 倍）速くなり、本番トレースでの SLO 達成率は最大 5.05 倍に向上しました。",
+      "why": "モデルの読み込みが支配的になるサーバーレス LLM 推論のコールドスタートを、転送するバイト数そのものを減らして短縮するアプローチは、マネージド推論基盤を設計するうえで参考になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "可逆圧縮を中心に据えた初のサーバーレス LLM サービングシステム Poppins を提案しています。圧縮したチェックポイントをローカル SSD、ホスト DRAM、サーバー間 RDMA の各階層で読み込み、GPU 上で展開して元の重みに復元します。クラスター全体では、高速なモデル切り替えとモデル読み込みのスケジューラも組み合わせています。",
+        "novelty": "既存のサーバーレス基盤は、固定レイアウトの生テンソルを直接 DMA 転送する前提で作られており、可変長の圧縮データを扱うと I/O パイプラインが止まってしまいます。Poppins は、ページ境界にそろえた split-plane 形式と多階層の読み込みパイプラインによって、圧縮の効果を物理 I/O 帯域の壁を超える読み込み高速化に結びつけています。",
+        "method": "BF16 の重みを指数部と、符号・仮数部の残りビットに分け、エントロピーの低い指数部だけを rANS で圧縮します（BF16 で約 1.48 倍）。両者は 4KiB 境界にそろえた別々の領域に保存します。読み込みでは GDS による 2 つの領域の読み出し、GPU での展開、追加バッファを使わない in-place のビット結合をスライス単位でパイプライン化します。DRAM への圧縮キャッシュ、層単位のパイプライン、NVLink による複数 GPU の帯域集約も使います。モデル切り替え時には、解放された KV キャッシュのページに次のモデルの圧縮重みを先読みし、スケジューラは解析的な遅延モデルにもとづいて対象 GPU と読み込み経路を選びます。",
+        "validation": "H100 40 基のクラスター上で、34 種類の LLM と 2 つの本番トレース（ServeGen、Chatbot Arena）を使って評価しています。コールドスタートはストレージ、ホスト DRAM、RDMA の各経路でそれぞれ平均 1.73 倍、1.65 倍、1.39 倍速く、ローカル SSD からの読み込みでは vLLM 比 10.9〜42.7 倍、ServerlessLLM 比 1.63〜1.80 倍でした。エンドツーエンドでは、TTFT の SLO 達成率が最大 3.41 倍、TPOT の SLO 達成率が最大 5.05 倍、クラスターのスループットが最大 3.79 倍に向上しました。",
+        "discussion": "効果は圧縮率に依存し、BF16 では符号部と仮数部がほぼ圧縮できないため、圧縮率は約 1.48 倍にとどまります。評価は vLLM ベースの実装と H100 クラスターに限られており、ほかの環境でどうなるかは今後の検証が必要です。",
+        "next": [
+          {
+            "title": "ServerlessLLM: Low-latency serverless inference for large language models",
+            "reason": "読み込みに最適化したチェックポイント形式と局所性を考慮した配置を提案した、主要な比較対象です。"
+          },
+          {
+            "title": "ZipServ: Fast and memory-efficient LLM inference with hardware-aware lossless compression",
+            "reason": "LLM 推論にハードウェアを意識した可逆圧縮を使う関連研究です。"
+          },
+          {
+            "title": "PipeSwitch: Fast pipelined context switching for deep learning applications",
+            "reason": "層単位のパイプライン化でモデル切り替えを高速化する手法の原点にあたる研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Lauberhorn：カーネルバイパスを超える、柔軟で超低オーバーヘッドな RPC",
+      "original": "Lauberhorn: Bypassing kernel bypass for flexible, ultra-low-overhead RPC",
+      "url": "https://arxiv.org/abs/2612.14617",
+      "source": "arXiv",
+      "date": "2026-12-09",
+      "authors": [
+        "Pengcheng Xu",
+        "Sven Glinz",
+        "Jasmin Schult",
+        "Zikai Liu"
+      ],
+      "summary": "OS のスケジューラと深く統合したキャッシュコヒーレントなスマート NIC、Lauberhorn を提案しています。ハンドラトランポリンによって RPC のディスパッチを CPU 命令 3 つまで減らし、NIC 側のポリシーでワーカーコアを協調的に再割り当てします。小さなリクエストではカーネルバイパスの約半分のレイテンシとなり、コアの再割り当ては Caladan より 2 倍以上高速でした。",
+      "why": "マイクロサービスやサーバーレスで多い小さな RPC の「データセンター税」を、NIC と OS を一緒に設計して減らすという方向性は、今後のクラウド基盤のハードウェアを考えるうえで示唆があります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "CPU と NIC がキャッシュコヒーレントな接続でメッセージを交換し、OS が NIC にコア割り当ての権限を委ねる RPC システム Lauberhorn を提案しています。RPC のディスパッチを最短で CPU 命令 3 つにまで減らしつつ、レイテンシに敏感なアプリケーションを同じマシンに同居させられます。",
+        "novelty": "従来のカーネルバイパスはコアを固定して柔軟性を犠牲にしており、Shenango や Caladan のような研究はスケジューリング専用のコアを使っていました。Lauberhorn は専用コアなしで、NIC 内でリクエスト経路の中に置いたポリシーエンジンが、キューの状態をリアルタイムに見ながらコアを再割り当てします。",
+        "method": "核となるのは Lauberhorn Coherent Transport（LCT）です。NIC 上に置いた 2 本のキャッシュラインをダブルバッファとして交互に使い、ロード命令 1 つで、要求の受け取り、スケジューラへの準備完了の通知、安全な協調的切り替え点の明示をまとめて行います。メッセージの先頭ワードに処理開始アドレスを入れるハンドラトランポリンで、アプリケーションのハンドラへ直接ジャンプします。コアの回収は DESCHED トランポリンによる協調的な yield で行い、アドレスのエイリアスによってプロセス間の分離をハードウェアで保証します。",
+        "validation": "ETH チューリッヒの Enzian（ThunderX-1 CPU と FPGA の研究用プラットフォーム）上の試作機で、DPDK と Caladan と比べています。104B のエコー RPC では、CPU 時間が DPDK 比 2.25 倍、Caladan 比 8.22 倍少なく、p99 レイテンシは 3.438μs で両者より低い値でした。コアの起床では中央値で 2.39 倍、コアの回収では 2.59 倍、Caladan より高速でした。memcached や Raft も動作しています。",
+        "discussion": "LCT は同期型で、キャッシュライン単位でやり取りするため、大きなリクエストではラウンドトリップが増え、レイテンシとスループットが DPDK や Caladan に劣ります。試作機は 4 コアしか管理できない FPGA 実装で、ソフトウェア TCP では優先度逆転によるパケット破棄も起きています。",
+        "next": [
+          {
+            "title": "Caladan: Mitigating Interference at Microsecond Timescales",
+            "reason": "主要な比較対象である、専用コアによるマイクロ秒単位のコア再割り当てシステムです。"
+          },
+          {
+            "title": "Rethinking Programmed I/O for Fast Devices, Cheap Cores, and Coherent Interconnects",
+            "reason": "Lauberhorn のデータプレーン（LCT）の土台になった、コヒーレント接続上のメッセージ交換方式の研究です。"
+          },
+          {
+            "title": "Wave: Offloading Resource Management to SmartNIC Cores",
+            "reason": "スマート NIC にスケジューリングをオフロードする関連研究で、PCIe DMA 型の限界と比べられます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "サーバーレスにおける最適化ベースのワークフロー配置のための確率的選択とメモリ考慮型分解",
+      "original": "Stochastic selection and memory-aware decomposition for optimization-based workflow placement in serverless computing",
+      "url": "https://arxiv.org/abs/2612.15144",
+      "source": "arXiv",
+      "date": "2026-12-09",
+      "authors": [
+        "Moritz Heinlein",
+        "Joshua Adamek",
+        "Natalie Carl",
+        "Trever Schirmer"
+      ],
+      "summary": "エッジ・フォグ・クラウドの階層構造でサーバーレスワークフローの配置を混合整数非線形計画（MINLP）として解く既存の枠組みを拡張し、リクエストの振り分けを確率的なルーティングに緩和する方法を提案しています。メモリ容量を考慮した制約と正規化も加えています。シミュレーションでは待ち時間が約 20% 減り、集中型の解との差はほぼなくなりました。",
+      "why": "マルチリージョンやエッジにまたがる FaaS ワークフローの配置を、コスト、レイテンシ、リソースの詰まりのバランスで最適化する考え方は、分散アーキテクチャの設計に応用できます。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "階層型のサーバーレス基盤でワークフローの関数をどのノードに置くかを決める配置問題について、既存の分解型 MINLP 手法を拡張した研究です。リクエストを固定のデプロイ先に送るのではなく、確率的に複数のデプロイ先へ振り分ける方式と、メモリを考慮した制約を導入しています。",
+        "novelty": "既存手法は固定の選択ポリシーとヒューリスティックな利用率ペナルティを使っていたため、リソースが詰まって待ち時間が不必要に長くなっていました。本研究は、選択変数を確率に緩和し、地域内のユーザーが全員同じデプロイ先を使うという制約を需要保存の制約に置き換えて、分解したままでも柔軟な振り分けを可能にしています。",
+        "method": "選択変数 H を [0,1] の振り分け確率に緩和し、下位の部分問題では、上位が割り当てた需要をデプロイ先ごとに保存するという制約と、外部からの需要を固定の疑似リーフとして扱う方法を導入しています。関数のメモリ要求を満たすデバイスがないノードへの配置を禁じる適格性制約を加えています。さらに、上位の階層がメモリ負荷を過小評価しないよう、利用率を容量の ℓ2 ノルムで正規化しています（命題 1 で下界を導出）。",
+        "validation": "2 階層・40 デバイス（うち 20 がユーザーリーフ）のシミュレーションで、Gurobi を使って評価しています。12 通りの比較のうち 11 で確率的ポリシーのほうがコストが低く（最大 5%）、その差はほぼ待ち時間の約 20% 削減によるものでした。4 階層・4,000 デバイスでは、確率的ポリシーによるコスト削減が 9.5% に広がりました。8 デバイスの構成では、提案手法と集中型の解との差は -0.8% でした。",
+        "discussion": "確率的な振り分けでは部分問題が難しくなるため、求解時間が決定的ポリシーより長くなります（4 階層で 1.19 秒から 17.99 秒）。また、命題 1 の正規化は、すべての関数が地域内のすべてのデバイスを使え、負荷を連続的に分散できる場合にしか厳密には成り立ちません。",
+        "next": [
+          {
+            "title": "XFaaS: Hyperscale and Low Cost Serverless Functions at Meta",
+            "reason": "実運用のサーバーレス基盤で採用されているヒューリスティックな配置手法の代表例です。"
+          },
+          {
+            "title": "Function placement approaches in serverless computing: a survey",
+            "reason": "機械学習ベース、ヒューリスティック、モデルベースという配置手法の分類と全体像をつかめます。"
+          },
+          {
+            "title": "Costless: optimizing cost of serverless computing through function fusion and placement",
+            "reason": "関数の融合と配置によってサーバーレスのコストを最適化する、モデルベースの先行研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "PQ-DNS over QUIC：実証的分析",
+      "original": "PQ-DNS over QUIC: An Empirical Analysis",
+      "url": "https://arxiv.org/abs/2612.18118",
+      "source": "arXiv",
+      "date": "2026-12-11",
+      "authors": [
+        "Fokke Heikamp",
+        "Syed W. Shah",
+        "Je Sen Teh",
+        "Zubair Baig"
+      ],
+      "summary": "NIST が選定したポスト量子署名アルゴリズムを DNSSEC に採用するとメッセージサイズの上限が問題になり、TCP へのフォールバックで名前解決が遅くなるおそれがあります。暗号化 DNS への移行という流れも踏まえ、本論文はポスト量子 DNSSEC を DNS over QUIC で扱った場合を実証的に分析しています。",
+      "why": "ポスト量子暗号への移行が DNS の性能や QUIC の使い方に与える影響は、DNS 基盤を運用するうえで今後の検討課題になります。"
+    }
+  ]
+}

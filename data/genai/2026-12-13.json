@@ -1,0 +1,359 @@
+{
+  "date": "2026-12-13",
+  "model": "claude-opus-5-5",
+  "overview": "OpenAIが新フラッグシップモデルGPT-6.3 Astraを発表し、GoogleはNano Banana 3の検索への搭載やGoogle AI Ultraプランをサードパーティのコーディングエージェントで使えるようにするなど、モデルと提供経路の拡充が続きました。MozillaによるGPT-6 Cyberを使ったFirefoxのバグ発見やCodexを使った脆弱性対応など、セキュリティ分野でのエージェント活用事例も目立ちます。論文では、2.74Tパラメータのオープンウェイトモデル MiniMax-M4 と、そのハーネスでのトークン効率化を扱う MiniMax Code が公開されたほか、エージェントの改善が未知の入力にも通用するかを測るRSI-Examや、ベンチマーク主導の事後学習の得失を検証したZGCM-1.5など、『スコアが本当の実力を表しているか』を問う研究が増えています。",
+  "news": [
+    {
+      "title": "GPT-6.3 Astra を発表",
+      "original": "Introducing GPT‑6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source": "OpenAI News",
+      "date": "2026-12-11",
+      "authors": [],
+      "summary": "OpenAIが新しいフラッグシップモデル GPT-6.3 Astra を発表しました。最も難しい作業に向けたモデルと位置付けられています。",
+      "impact": "OpenAIの最上位モデルを使っている開発者は、難度の高いタスクで切り替えを検討する候補になります。"
+    },
+    {
+      "title": "Google検索で Nano Banana 3 による画像の作成・編集が可能に",
+      "original": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "source": "Google AI Blog",
+      "date": "2026-12-08",
+      "authors": [],
+      "summary": "Googleは、同社で最も優れた画像モデルとする Nano Banana 3 を使い、Google検索の中で画像を作成・編集できるようにしました。段階的な精密編集や透過背景の生成に対応します。",
+      "impact": "透過背景付きの素材作成や段階的な画像修正を、検索の画面から手軽に試せるようになります。"
+    },
+    {
+      "title": "Google AI Ultra プランを対応コーディングエージェントで利用可能に",
+      "original": "Try your Google AI Ultra plan in eligible coding agents",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "source": "Google AI Blog",
+      "date": "2026-12-09",
+      "authors": [],
+      "summary": "Google AI Ultra プランで、Gemini 4 を Amp、Vercel の fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi といったコーディングエージェントから利用できるようになりました。",
+      "impact": "Ultra契約者は、普段使っているサードパーティ製コーディングエージェントからGemini 4を使えるようになります。"
+    },
+    {
+      "title": "MozillaがGPT-6 Cyberで146件のFirefoxバグを発見",
+      "original": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "source": "OpenAI News",
+      "date": "2026-12-11",
+      "authors": [],
+      "summary": "Mozillaは、約3週間のGPT-6 Cyberを使ったテストでFirefoxのバグを146件見つけたと報告しました。発見内容はブラウザエンジニアが評価し、修正はユーザーに届く前にレビューされます。",
+      "impact": "大規模コードベースのバグ探索にAIを使う際も、人間による評価・レビュー工程を組み込む運用の参考になります。"
+    },
+    {
+      "title": "Codexで重大な脆弱性への対応を組織的に拡大",
+      "original": "Scaling a coordinated response to critical vulnerabilities",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "source": "OpenAI News",
+      "date": "2026-12-08",
+      "authors": [],
+      "summary": "OpenAIは、Codexを使って脆弱性対応を調整し、自社のソフトウェア製品全体のリスクを評価し、パッチ公開前に防御策をテストしている方法を紹介しました。",
+      "impact": "脆弱性情報のトリアージや影響範囲の調査にコーディングエージェントを組み込む際の事例になります。"
+    },
+    {
+      "title": "SynthID Detectorを更新、Verify AI APIを提供開始",
+      "original": "New updates to SynthID Detector",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "source": "Google AI Blog",
+      "date": "2026-12-10",
+      "authors": [],
+      "summary": "GoogleはSynthID Detectorを更新し、C2PAのContent Credentialsを確認できるようにしました。あわせてVerify AI APIの提供を開始しました。",
+      "impact": "AI生成コンテンツの検証をAPI経由で自社サービスに組み込む選択肢が増えます。"
+    },
+    {
+      "title": "AIによる分子構造の再構成：CryoAnalysisBench",
+      "original": "Reconstructing molecular structures with AI",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "source": "OpenAI News",
+      "date": "2026-12-10",
+      "authors": [],
+      "summary": "OpenAIとLigo Biosciencesは、クライオ電子顕微鏡の100タスクでAIを評価するCryoAnalysisBenchを構築しました。GPT-6.2 Astraは、比較的単純な一部の分子構造で専門家と同等の結果を示しました。",
+      "impact": "科学分野の専門タスクでLLMがどこまで使えるかを見極めるうえでの評価事例になります。"
+    },
+    {
+      "title": "AIはどれだけ水と電力を使うのか",
+      "original": "How much water and electricity does AI use?",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "source": "OpenAI News",
+      "date": "2026-12-09",
+      "authors": [],
+      "summary": "OpenAIは、ChatGPTとCodexへの問い合わせに応答する際のエネルギー、水、排出量を推計した新しい研究を公開しました。結果に加えて手法や限界も示しています。",
+      "impact": "AI利用の環境負荷を社内で説明・試算する際の参照資料として使えます。"
+    },
+    {
+      "title": "PerplexityがCodexとDaybreakでAI検索を開発・保護",
+      "original": "Perplexity builds and secures AI search with Codex and Daybreak",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "source": "OpenAI News",
+      "date": "2026-12-08",
+      "authors": [],
+      "summary": "Perplexityでは、ユーザーがGPT-6 AstraとGPT-6 Solで複雑なタスクをこなし、エンジニアはCodexとDaybreakでソフトウェアを開発している事例が紹介されました。",
+      "impact": "検索サービスの開発と製品機能の両方でOpenAIのモデルとツールを使い分ける構成の参考になります。"
+    },
+    {
+      "title": "マツダとOpenAI、Astraで自動車設計を見直す",
+      "original": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "source": "OpenAI News",
+      "date": "2026-12-09",
+      "authors": [],
+      "summary": "マツダとOpenAIは、自動車設計にAIエージェントを使う取り組みを進めています。シミュレーションを用いて衝突部品の試験や空力の改善を行い、今後の研究にも生かすとしています。",
+      "impact": "シミュレーションと組み合わせたエージェント活用が、製造業の設計業務にも広がっている例です。"
+    },
+    {
+      "title": "OpenAIとMoonshot、暴力関連の被害防止に向け早期介入を導入",
+      "original": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "source": "OpenAI News",
+      "date": "2026-12-09",
+      "authors": [],
+      "summary": "OpenAIとMoonshotは、チャット内の警告や一時的なアカウント停止によってChatGPTの安全策を強化し、暴力に関連する被害の防止を図ります。",
+      "impact": "対話型AIサービスを運営する側にとって、段階的な介入による安全対策の設計例になります。"
+    },
+    {
+      "title": "エージェントのメモリは答えを見つけられるか：recall-eval の紹介",
+      "original": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+      "url": "https://huggingface.co/blog/recall-eval",
+      "source": "Hugging Face Blog",
+      "date": "2026-12-09",
+      "authors": [],
+      "summary": "Hugging Face Blogで recall-eval が紹介されました。タイトルからは、エージェントのメモリが答えを見つけられるかを評価するためのものとみられますが、概要は提供されていません。",
+      "impact": "エージェントに記憶機能を組み込んでいる開発者は、評価手段の候補として詳細を確認する価値があります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "MiniMax-M4：計算資源の制約下でモデルの知能をスケールさせる",
+      "original": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "url": "https://arxiv.org/abs/2612.11484",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-06",
+      "authors": [
+        "MiniMax",
+        "Alan Shen",
+        "An Chen",
+        "Aonian Li"
+      ],
+      "summary": "総パラメータ2.74T・トークンあたり66Bアクティブ・100万トークンのコンテキストを持つ、ネイティブマルチモーダルなオープンウェイトMoEモデルです。疎なアテンションMSA2とKVキャッシュをSSDへ退避するMFlashKV、複数の専門家モデルを1つに蒸留するMOPDなどを導入し、長期のコーディングやエージェントタスクで競争力のある性能と高い推論効率を示しました。",
+      "why": "ハードウェアとモデルの協調設計でHBM容量の制約を緩和し、多様なアクセラレータで大規模モデルを効率よく動かす具体的な設計が示されているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "MiniMax-M4は、総パラメータ2.74T、トークンあたり66Bアクティブ、100万トークンのコンテキストを持つ、ネイティブマルチモーダルなオープンウェイトのMoEモデルです。モデル・システム・ハードウェアの協調設計により、学習と推論の両方で計算効率を高めることを狙っています。",
+        "novelty": "前身のMSAを改良したMSA2とMFlashKVにより、実行時のKVキャッシュをレイテンシを損なわずにSSDへ退避でき、HBM容量の小さいハードウェアでも長いエージェント軌跡を扱いやすくしています。事後学習では28個のドメイン特化RLエキスパートを複数クラスタで並列に学習し、マルチティーチャーのオンポリシー蒸留（MOPD）で1つのモデルに統合する「スケールアウトしてからスケールイン」する戦略をとっています。",
+        "method": "MSA2は、128個のクエリヘッドで1つのKVベクトルを共有するMQA、16トークン単位の細粒度ブロック疎アテンション（上位128ブロックを選択）、インデックス用キーを4分の1に圧縮するマルチヘッドインデクサ、2層前でブロック選択を計算するルックアヘッドを組み合わせています。16トークン×256次元の8ビットKVブロックはSSDの4KiBページに一致するよう設計されています。学習にはMuonオプティマイザを用い、100万トークン段階以降はFP4/FP8の量子化を考慮した学習を行います。中間学習はコンテキストを192K、100万トークンへと段階的に拡張し、その後SFTとRLへ進みます。",
+        "validation": "MSA2のアテンションカーネルは、MSA比でBF16順伝播3.98倍、逆伝播1.54倍、FP8プリフィル4.48倍、FP8デコード8.00倍のスループットを示し、比較した実装の中で最も高い値でした。Ascend 950DT上では、ユーザーあたり100tpsの条件でチップあたり1,589tpsに達し、GB300上の同等モデルに並びGB200のベースラインを上回ったと報告しています。エージェント系の6つの主要ベンチマークでオープンウェイトモデルの最高水準を示したとしています。",
+        "discussion": "中間学習とRLの計算量は事前学習のそれぞれ20%と21%で、RLの計算量を増やしても性能向上に飽和の兆候は見られず、今後さらに計算量を投じることで向上が続くと見込んでいます。",
+        "next": [
+          {
+            "title": "DeepSeek-V4: towards highly efficient million-token context intelligence",
+            "reason": "MSA2の設計やアテンションカーネルの比較対象として繰り返し参照されている、100万トークン級の効率的アーキテクチャです。"
+          },
+          {
+            "title": "The MiniMax-M2 series: mini activations unleashing max real-world intelligence",
+            "reason": "M4が引き継いだMTPモジュールなど、前世代の設計を理解するために役立ちます。"
+          },
+          {
+            "title": "On-policy distillation of language models: learning from self-generated mistakes",
+            "reason": "M4の事後学習の中核であるオンポリシー蒸留の基礎となる研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "RSI-Exam 1.0：実行可能な研究タスクで再帰的自己改善を評価する",
+      "original": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+      "url": "https://arxiv.org/abs/2612.12838",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-07",
+      "authors": [
+        "Xinyu Ye",
+        "Kaiwen Xiong",
+        "Haoqin Tu",
+        "Siwei Han"
+      ],
+      "summary": "LLMエージェントが既存の手法を改善し、その改善が未知の入力でも通用するかを測るベンチマークで、6分野80タスク（公開35・非公開45）から成ります。エージェントは最大12時間、見える入力で自己チェックしながら手法を改善し、別の検証器が隠れた入力で一度だけ実行して採点します。19のモデル・ハーネスの組み合わせのうち最高はGPT-6.2 AstraとCodexの48.7点（100点満点）でした。",
+      "why": "エージェントが観測できる指標だけを上げて汎化しない問題を、隠れた入力での再実行という設計で正面から測っているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "すでに動作する研究手法をエージェントが改善し、その改善が見たことのない入力でも維持されるかを測るベンチマーク RSI-Exam 1.0 を提案しています。50機関の130人以上の分野専門家が自身の研究から提供した、6分野80タスクで構成されます。",
+        "novelty": "既存の研究エージェント向けベンチマークの多くは機械学習・AI開発に限られるか、採点結果を実行中にエージェントへ返していました。本研究は6つの研究分野に広げ、最終成果物を隠れた入力で一度だけ再実行して採点し、そのスコアをエージェントに返しません。さらに、開始時の手法を0、実測した参照解を60、根拠のある上限を100とする共通尺度でタスク間の比較を可能にしています。",
+        "method": "各タスクは指示、動作する初期実装、可視データと自己チェック、検証器が持つ隠しデータから成り、Harborフレームワーク上のコンテナで実行されます。エージェントは最大12時間、変更の提案・編集・実行・可視データでの確認・保存を繰り返し、提出するバージョンを自ら選びます。タスクは同分野の査読、自動チェック、不正提出による検証器のテスト、全システムのロールアウト監査という4段階のレビューを経て採用され、報酬ハッキングへの頑健性を確保しています。",
+        "validation": "19のモデル・ハーネスの組み合わせで1,520回のロールアウトを評価し、最高はGPT-6.2 Astra（Codex）の48.7点、次いでClaude Fable 5.2（47.2点）、Claude Opus 5.5（45.5点）でした。すべてのシステムで可視入力から隠れた入力へのスコア低下（8.1%〜20.4%）が見られ、低下が最も小さかったのはClaudeの3モデルでした。公開・非公開タスク間の順位相関はρ=0.99で、最強の提出物を出発点にしても最強のシステムは55%のタスクで改善できた一方、弱いシステムでは5%にとどまりました。",
+        "discussion": "最高スコアでも50点未満で、どのシステムも多くのタスクで上限から遠い状態です。低スコアのロールアウトの多くは、長時間動いても改善が小さいか、可視データでの改善が隠れた入力に移らないものでした。",
+        "next": [
+          {
+            "title": "MLE-bench: evaluating machine learning agents on machine learning engineering",
+            "reason": "仕様からタスクを完了できるかを測る、先行する代表的な研究エージェント評価です。"
+          },
+          {
+            "title": "Frontier-Eng: benchmarking self-evolving agents on real-world engineering tasks with generative optimization",
+            "reason": "実行中にランキングスコアを返す設計の比較対象として挙げられており、評価設計の違いを理解できます。"
+          },
+          {
+            "title": "Recursive Self-Improvement in AI: from bounded self-refinement to autonomous research loops",
+            "reason": "本研究が位置付ける再帰的自己改善（RSI）の全体像を把握するのに役立ちます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "ZGCM-1.5-27B：事後学習におけるベンチマーク最適化の利点と限界を完全オープンで検証",
+      "original": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+      "url": "https://arxiv.org/abs/2612.09708",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-05",
+      "authors": [
+        "ZGCM Team",
+        "Haoxiang Guan",
+        "Jiyan He",
+        "Yifei Shen"
+      ],
+      "summary": "公開ベンチマークで能力の不足を診断し、汚染を除いた新規タスクで事後学習する「benchmaxxing」を、Qwen3.8-27Bから作ったZGCM-1.5-27Bで検証しました。失敗を実行可能な新タスク・環境に変換して検証済みの成功軌跡を集める手法で、分布内評価ではより大きなモデルを上回り、分布外でもGLM-5.2に匹敵しました。一方で、推論の長期化やツール呼び出しの冗長化など、スコアと使い勝手のトレードオフも報告しています。",
+      "why": "ベンチマークスコアの向上が実務での有用性にどこまでつながるかを、重み・データ・環境を公開したうえで検証しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "公開ベンチマークで見つかった失敗をもとに新しい学習タスクを作って事後学習する手法を、Qwen3.8-27Bから作ったZGCM-1.5-27Bで実践し、その効果と限界を7つの知見として整理した研究です。モデルの重み、学習データ、実行環境、インフラのコードを公開しています。",
+        "novelty": "ベンチマーク主導の事後学習を、汚染チェック済みの新規タスクに限定したうえで、分布内の向上だけでなく分布外への転移やユーザー体験への影響まで系統的に調べています。ドメイン専門モデル、ドメイン混合モデル、汎用データを加えた完全版を比較するアブレーションで、専門化と多ドメイン学習の得失を切り分けています。",
+        "method": "Environment–Task RSIと呼ぶ反復手法で、ベンチマークでの失敗を分析して原子的な能力要件に分解し、実質的に異なる新タスクと実行環境を作成し、品質検証と汚染チェックを行ってから成功軌跡を収集します。軌跡は、教師モデルからの直接蒸留、手続き的スキルを与えた教師蒸留、スキルを与えた自己蒸留の3通りで集め、スキル指示は学習入力と推論時からは除きます。ベンチマークごとのデータを統合し、元のチェックポイントから一括でSFTします。",
+        "validation": "16の対象評価設定すべてでベースモデルを上回り、DeepSWEは42.20から57.50、Terminal-Bench 2.1は70.79から83.15、GDPval-AA v2は1427から1602 Eloに向上しました。分布外ではALE、OfficeQA-Pro V2、HLE、SWE-bench Proで向上した一方、TerminalWorldで4.99ポイント、BankerToolBenchで4.00ポイント低下しました。学習は3.23倍、MXFP4推論は3.16倍高速化しています。",
+        "discussion": "FrontierFinanceではルーブリック得点の向上と引き換えに平均ツール呼び出しが2倍以上に増え、一部の分布外タスクでは推論の長期化や繰り返しのツール呼び出しで結果を出す前にコンテキストを使い切る例がありました。転移はタスクが要求する操作が学習内容と一致する場合に強く、同じドメイン内でも一様ではないと結論付けています。",
+        "next": [
+          {
+            "title": "TerminalWorld: Benchmarking agents on real-world terminal tasks",
+            "reason": "Terminal-Benchでの向上が転移しなかった分布外評価であり、転移の限界を理解する手がかりになります。"
+          },
+          {
+            "title": "On-policy distillation of language models: learning from self-generated mistakes",
+            "reason": "本研究の教師蒸留・自己蒸留の比較を考えるうえで基礎となる蒸留手法です。"
+          },
+          {
+            "title": "Do NOT think that much for 2+3=? On the overthinking of long reasoning models",
+            "reason": "本研究が指摘する推論の長期化によるユーザー体験の悪化と関連する、過剰思考の研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MiniMax Code：エージェント効率のためのハーネス設計",
+      "original": "MiniMax Code: Harness Engineering for Agent Efficiency",
+      "url": "https://arxiv.org/abs/2612.13801",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-07",
+      "authors": [
+        "MiniMax Code",
+        "Bowen Mao",
+        "Canyu Cai",
+        "Chenhao Zhang"
+      ],
+      "summary": "同じM4チェックポイントを8つのコーディングハーネスで230タスク走らせると、上位のスコアは近いのにタスクあたりのトークンコストは約3倍の差があることを示しました。トークン・人間の注意・再利用可能な能力の3層で効率を設計したMiniMax Codeは、Claude Codeと同等の品質を57%少ないトークンで達成し、MITライセンスで公開されています。",
+      "why": "モデルではなくハーネス側の工夫でコストが大きく変わることを、同一モデルでの比較という形で定量的に示しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "コーディングエージェントのハーネスを「モデルの薄いラッパー」ではなく効率を左右する要素と捉え、トークン・人間の注意・再利用可能な能力という3つの希少資源に対する効率を設計したMiniMax Codeを提案しています。端末クライアント、ヘッドレスCLI、ランタイムをMITライセンスで公開しています。",
+        "novelty": "品質が劣化しないことを条件（非劣性の品質ゲート）として、受け入れられた作業量を消費資源で割った全体効率を定式化し、機械のトークンだけでなく人間の監督コストやチームでの再利用まで分母に含めています。同一モデルを複数ハーネスで比較し、ハーネス設計がコストに与える影響を切り出した点が特徴です。",
+        "method": "トークン層では、プロンプト・ツール・カタログをコンパクション単位で固定するPrefix Freeze、ツール定義を必要時に読み込むTool Search、JavaScriptでツール呼び出しをまとめ大きな中間出力をサンドボックス内に留めるプログラム的ツール呼び出し（PTC）、ブラウザ・画面操作用の簡潔な表現、非同期コンパクションとメモリを組み合わせます。注意層では、人間との単一スレッドを持つコーディネーター（M4）がタスクセッションを配分し、作業を安価なFlash系モデルに任せます。レバレッジ層では、スキル、プラグイン、Mini Appsとしてワークフローを再利用可能にします。",
+        "validation": "M4で8つのハーネスを230タスクで比較し、MiniMax CodeはClaude Codeと比べてスコア差0.59ポイントでトークンを57.1%削減（タスクあたり20.7M対48.2M）し、より少ないトークンでより高いスコアのハーネスはないパレートフロンティア上に位置しました。PTCの有効化で社内コーディングベンチマークのトークンが23%、GDPvalで44%減り、162個のMCPツールでTool Searchにより入力が46.4%減りました。111タスクの実験では、M4コーディネーターとFlash系ワーカーの組み合わせが、M4同士の組み合わせに比べAPI価格換算のコストを55%〜77%削減しました。",
+        "discussion": "著者自身、3層の実証の成熟度は均一ではないと述べており、トークン層は対照実験で示した一方、注意層とレバレッジ層はプロトコルや損益分岐の見積もりが中心です。モデルが変わるたびにハーネスの閾値を再調整する必要があることも作業原則として挙げています。",
+        "next": [
+          {
+            "title": "Measuring the impact of early-2025 AI on experienced open-source developer productivity",
+            "reason": "AIツールが人間の作業時間をかえって増やしうることを示し、注意効率を重視する動機となった研究です。"
+          },
+          {
+            "title": "MemGPT: towards LLMs as operating systems",
+            "reason": "MiniMax Codeのコンパクションとメモリ設計の基礎となったページング型コンテキスト管理の研究です。"
+          },
+          {
+            "title": "Prompt cache: modular attention reuse for low-latency inference",
+            "reason": "Prefix Freezeが前提とするプレフィックスキャッシュの仕組みを理解するのに役立ちます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Coding2Anything：コードを生成と制御のインターフェースとして捉えるサーベイ",
+      "original": "Coding2Anything",
+      "url": "https://arxiv.org/abs/2612.11844",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-05",
+      "authors": [
+        "Ke Wang",
+        "Jingtong Tan",
+        "Chengyu Shen",
+        "Zhen Hao Wong"
+      ],
+      "summary": "コーディングエージェントがソフトウェア開発を超え、メディア制作、インタラクティブな世界構築、物理制御へと広がっている状況を、コードを生成と制御のインターフェースとする共通の枠組みで整理したサーベイです。7つのドメインの代表的なシステム・手法・ベンチマークを、コードが何を制御し、どう実行され、どう評価されるかという観点で分析しています。実行の成功とタスクの完了を区別し、修正を重ねても要件が保たれるかを検討しています。",
+      "why": "CAD、証明、映像、ロボットなどに広がるコード生成エージェントを横断的に比較・評価する視点を提供しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "コーディングエージェントが専用のプログラムを書き、既存のドメインツール（証明支援系、ジオメトリカーネル、シミュレータなど）で実行し、結果に応じて修正することでドメイン固有のタスクをこなす流れを、Coding2Anythingという共通の枠組みで整理したサーベイです。コードで何が可能になるか、エージェントがそれをどう実現するか、コーディングの寄与をどう測るか、の3つの問いを軸にしています。",
+        "novelty": "既存サーベイがコード生成、エージェントのハーネス、GUI操作、CADなど個別領域を扱うのに対し、7ドメインを横断して、プログラムが表す要件、実行器が提供する操作、結果を受け入れる根拠までを一貫して分析しています。32本の代表的なサーベイと比較し、編集を経た要件の保持や再利用・転移を分析の軸に含めた点を位置付けとして示しています。",
+        "method": "プログラムの役割を、成果物そのもの（Leanの証明など）、ドメインエンジンが構築する成果物の仕様（パラメトリックCADなど）、既存コンポーネントの連携（ソルバーの出力を可視化ツールに渡すなど）に分けて整理します。計画を依存関係の有向グラフとして捉え、タスク理解・計画、コード表現と抽象化、実行と検証、修正のそれぞれで代表的な手法を比較します。ブラケットの穴間隔変更のような具体例で、変更後も厚さや外形寸法などの既存要件が保たれるかを検討しています。",
+        "validation": "2021〜2026年の7ドメインにわたる92件（システム・手法39件、ベンチマーク53件）をタイムラインに整理し、別途129件のベンチマーク台帳を作成しています。実験的な性能比較ではなく、公開された証拠に照らして「コードはエージェントが完了できるタスクを広げうる」「編集可能なプログラムは修正を重ねた際の性能を高めうる」「コーディングの利点はタスクと実行系に依存する」という3つの主張を検討しています。",
+        "discussion": "プログラムが実行できたことはタスクの達成を意味せず、成果物の受け入れ、修正を経た要件の保持、再利用による効果はそれぞれ別の検証が必要だと指摘しています。コーディングの寄与を見極めるには、モデル・タスク・利用可能な操作・予算をそろえて行動インターフェースだけを変える比較が必要だとしています。",
+        "next": [
+          {
+            "title": "SWE-agent: Agent-Computer interfaces enable automated software engineering",
+            "reason": "ハーネス（エージェントとコンピュータのインターフェース）が性能を左右するという本サーベイの論点の出発点となる研究です。"
+          },
+          {
+            "title": "Code as policies: Language model programs for embodied control",
+            "reason": "生成したPythonコードで知覚と行動のプリミティブを組み合わせる、物理制御分野の代表例です。"
+          },
+          {
+            "title": "Executable code actions elicit better LLM agents",
+            "reason": "実行可能なコードをエージェントの行動表現とする利点を示した研究で、コードをインターフェースとする考え方の基礎になります。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "DejaVuBench：エージェントは超長期の経験から学べるか",
+      "original": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+      "url": "https://arxiv.org/abs/2612.10884",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-06",
+      "authors": [
+        "Dongyang Fan",
+        "Alex Gronskiy",
+        "JP Vasseur",
+        "Besmira Nushi"
+      ],
+      "summary": "データサイエンス、金融・APIワークフロー、運用チケット処理、アルゴリズム最適化、ソフトウェア開発の6つの超長期タスク群でエージェントのメモリを大規模に調べたベンチマークです。1回の実行で600万〜3,500万トークンを処理する関連タスクの連続学習と、同じタスクの反復による自己改善を、9つのモデルでインコンテキスト学習と外部メモリを比較して評価しました。評価したメモリ機構は長期のタスク列に対して信頼性が低く、成功率のばらつきが大きいという結果でした。",
+      "why": "エージェントに記憶機能を持たせる実装が、長期運用で期待どおりに働かない可能性を示しているためです。"
+    },
+    {
+      "title": "Spec2Repo：振る舞い仕様からのソフトウェア生成でコーディングエージェントを評価",
+      "original": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
+      "url": "https://arxiv.org/abs/2612.13254",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-08",
+      "authors": [
+        "Chuan Xiao",
+        "Zhengbo Jiao",
+        "Yiming Cheng",
+        "Juanxi Tian"
+      ],
+      "summary": "自然言語の振る舞い仕様と空のワークスペースから、設計判断をすべてエージェントに任せてリポジトリ全体を生成させるベンチマークです。5つのプログラミング言語の150タスクで構成され、合計16,597件のテストケースで正しさを検証します。既存のリポジトリ単位の評価がモジュール構成や関数シグネチャを入力に含めていた点を改めています。",
+      "why": "ゼロからソフトウェアを作らせる用途でのコーディングエージェントの実力を、設計の自由度を残したまま測れるためです。"
+    },
+    {
+      "title": "コーディングエージェントは検索エンジンを構築できるか",
+      "original": "Can Coding Agents Build Search Engines?",
+      "url": "https://arxiv.org/abs/2612.16984",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-09",
+      "authors": [
+        "Jianlyu Chen",
+        "Bingyu Yan",
+        "Haoran Jin",
+        "Niklas Muennighoff"
+      ],
+      "summary": "検索エンジンの開発と最適化におけるコーディングエージェントの能力を評価する初のベンチマークとして、Search-Engine Benchを提案しています。検索パイプラインの構築・最適化、基盤モデルの学習、RAGシステムの開発など、現代の検索スタックにわたる47タスクから成り、公開の検証データでの開発と非公開の評価クエリでの評価を分離しています。代表的なプロプライエタリおよびオープンウェイトのLLMを広く使われるハーネスと組み合わせて評価しています。",
+      "why": "RAGを含む検索システムの開発をエージェントにどこまで任せられるかを、実務に近いタスクで測る試みだからです。"
+    }
+  ]
+}
