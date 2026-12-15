@@ -2,9 +2,8 @@
 // category は docs/<category>/ と data/<category>/ のディレクトリ名になる。
 // 新しいホストを追加した場合は、Claude Code のクラウド環境の「許可するドメイン」にも追加すること。
 
-const arxiv = query =>
-  `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(query)}` +
-  '&sortBy=submittedDate&sortOrder=descending&max_results=100'
+// arXiv の検索条件。収集期間（直近 8 日）の絞り込みは collect.mjs が付け足す
+const arxiv = query => query
 
 export const FIELDS = [
   {
@@ -19,7 +18,7 @@ export const FIELDS = [
     papers: [
       {
         name: 'arXiv',
-        url: arxiv(
+        arxiv: arxiv(
           '(abs:"Amazon Web Services" OR abs:AWS OR abs:serverless OR abs:"cloud-native") AND (cat:cs.DC OR cat:cs.NI OR cat:cs.SE)',
         ),
       },
@@ -35,7 +34,7 @@ export const FIELDS = [
     papers: [
       {
         name: 'arXiv',
-        url: arxiv(
+        arxiv: arxiv(
           '(abs:PLC OR abs:"programmable logic controller" OR abs:"IEC 61131" OR abs:"IEC 61499" OR abs:"industrial automation" OR abs:"factory automation" OR abs:"OPC UA" OR abs:"digital twin" OR abs:"industrial control") AND (cat:eess.SY OR cat:cs.RO OR cat:cs.SE OR cat:cs.AI)',
         ),
       },
@@ -61,6 +60,6 @@ export const FIELDS = [
       { name: 'Martin Fowler', url: 'https://martinfowler.com/feed.atom' },
       { name: 'Publickey', url: 'https://www.publickey1.jp/atom.xml' },
     ],
-    papers: [{ name: 'arXiv', url: arxiv('cat:cs.SE') }],
+    papers: [{ name: 'arXiv', arxiv: arxiv('cat:cs.SE') }],
   },
 ]

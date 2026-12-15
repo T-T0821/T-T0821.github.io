@@ -2,7 +2,11 @@
 // 分野別（AWS / PLC・装置設計 / 生成AI / 開発手法）の最新ニュースと論文を収集し、
 // Claude で重要なものを選んで日本語で要約し、docs/<category>/YYYY-MM-DD.md に出力する。
 //
-// 使い方: node scripts/news/collect.mjs [category ...]   （省略時は全分野）
+// 使い方: node scripts/news/collect.mjs [category ...]   （省略時は全分野。ログイン済みの claude CLI が必要）
+//         node scripts/news/collect.mjs --collect [category ...]
+//           収集だけして .digest/<DATE>/<category>.task.md（要約の依頼）を書き出す
+//         node scripts/news/collect.mjs --apply [category ...]
+//           .digest/<DATE>/<category>.summary.json（Claude が書いた要約）からページを作る
 //         node scripts/news/collect.mjs --render-only [category ...]
 //           保存済みの data/*.json から Markdown だけを作り直す（収集・要約はしない）
 // 任意の環境変数:
@@ -14,10 +18,12 @@ import fs from 'node:fs'
 import { digestTaxonomy, taxonomyLines } from '../lib/taxonomy.mjs'
 import path from 'node:path'
 import {
-  ROOT, MODEL, DATE, log, safe, fetchText, fetchJson, parseFeed, toPlain, ask, extractJson,
-  sanitize, yamlStr, readRecentData, writeOutputs,
+  ROOT, MODEL, DATE, NOW, MODE, AUTHOR_MODEL, log, safe, fetchText, fetchJson, parseFeed, toPlain, ask, extractJson,
+  sanitize, yamlStr, readRecentData, writeOutputs, writeWork, readWork,
 } from '../lib/common.mjs'
-import { summarizeOchiai, renderOchiai } from '../lib/ochiai.mjs'
+import {
+  summarizeOchiai, renderOchiai, normalizeOchiai, OCHIAI_SYSTEM, OCHIAI_GUIDE, OCHIAI_JSON,
+} from '../lib/ochiai.mjs'
 import { FIELDS } from './fields.mjs'
 
 // 毎週日曜に実行する週刊ダイジェスト。直近 1 週間（取りこぼし防止に 1 日の余裕を持たせる）を対象にする
@@ -33,8 +39,8 @@ const MAX_PAPERS = 8 // 1 号あたりに載せる論文の最大数
 // 1 件ごとに本文を読ませるため、Max プランの使用量を見ながら調整する
 const OCHIAI_PER_FIELD = Number(process.env.OCHIAI_PER_FIELD ?? 5)
 
-const now = Date.now()
-const within = (date, ms) => date && !Number.isNaN(date.getTime()) && now - date.getTime() <= ms
+// DIGEST_DATE で過去の号を作るときは、その日の 9:00 JST を基準に遡る（それより新しいものも除く）
+const within = (date, ms) => date && !Number.isNaN(date.getTime()) && NOW - date.getTime() <= ms && date.getTime() <= NOW
 
 async function collectNews(field) {
   const lists = await Promise.all(
@@ -49,8 +55,18 @@ async function collectNews(field) {
   return lists.flat().sort((a, b) => b.date - a.date)
 }
 
+// 検索条件に提出日の範囲を付けて、収集期間の論文だけを新しい順に取る
+function arxivUrl(query) {
+  const stamp = ms => new Date(ms).toISOString().slice(0, 16).replace(/[-T:]/g, '')
+  const range = `submittedDate:[${stamp(NOW - PAPER_WINDOW_DAYS * 86400 * 1000)} TO ${stamp(NOW)}]`
+  return (
+    `https://export.arxiv.org/api/query?search_query=${encodeURIComponent(`(${query}) AND ${range}`)}` +
+    '&sortBy=submittedDate&sortOrder=descending&max_results=100'
+  )
+}
+
 async function fromArxiv(source) {
-  return parseFeed(await fetchText(source.url)).map(p => ({
+  return parseFeed(await fetchText(arxivUrl(source.arxiv))).map(p => ({
     ...p,
     url: p.url.replace(/v\d+$/, '').replace('http://', 'https://'),
     authors: p.authors.slice(0, 4),
@@ -133,21 +149,25 @@ ${papers.map((x, i) => line('p', i, x)).join('\n\n') || '(候補なし)'}
 }`
 }
 
+/** Claude が返した JSON の id（n0, p3 …）を候補に結びつける */
+function pickResult(json, news, papers) {
+  const pick = (list, prefix, src) =>
+    (Array.isArray(list) ? list : [])
+      .map(x => ({ ...x, item: src[Number(String(x.id).replace(prefix, ''))] }))
+      .filter(x => x.item && x.summary)
+  return {
+    overview: String(json.overview || ''),
+    news: pick(json.news, 'n', news),
+    papers: pick(json.papers, 'p', papers),
+  }
+}
+
 async function summarize(field, news, papers) {
   const prompt = buildPrompt(field, news, papers)
   let lastErr
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const json = extractJson(await ask(prompt, SYSTEM))
-      const pick = (list, prefix, src) =>
-        (Array.isArray(list) ? list : [])
-          .map(x => ({ ...x, item: src[Number(String(x.id).replace(prefix, ''))] }))
-          .filter(x => x.item && x.summary)
-      return {
-        overview: String(json.overview || ''),
-        news: pick(json.news, 'n', news),
-        papers: pick(json.papers, 'p', papers),
-      }
+      return pickResult(extractJson(await ask(prompt, SYSTEM)), news, papers)
     } catch (e) {
       lastErr = e
       log(`${field.label}: 要約の解析に失敗（${attempt} 回目）: ${e.message}`)
@@ -237,7 +257,7 @@ function render(field, data) {
   return lines.join('\n')
 }
 
-async function runField(field) {
+async function collectCandidates(field) {
   const seen = new Set()
   for (const { data } of readRecentData(path.join(ROOT, 'data', field.category), DEDUPE_DAYS)) {
     for (const x of [...(data.news || []), ...(data.papers || [])]) seen.add(x.url)
@@ -245,7 +265,29 @@ async function runField(field) {
   const news = (await collectNews(field)).filter(x => !seen.has(x.url)).slice(0, MAX_NEWS_CANDIDATES)
   const papers = (await collectPapers(field)).filter(x => !seen.has(x.url)).slice(0, MAX_PAPER_CANDIDATES)
   log(`${field.label}: 候補 ニュース ${news.length} 件 / 論文 ${papers.length} 件`)
+  return { news, papers }
+}
+
+function saveField(field, result, model) {
+  const data = {
+    date: DATE,
+    model,
+    overview: result.overview,
+    news: result.news.map(x => toItem(x, 'impact')),
+    papers: result.papers.map(x => toItem(x, 'why')),
+  }
+  writeOutputs(field.category, render(field, data), data)
+}
+
+async function runField(field) {
+  const { news, papers } = await collectCandidates(field)
   if (!news.length && !papers.length) return log(`${field.label}: 新しい候補がないためスキップ`)
+
+  if (MODE === 'collect') {
+    writeWork(`${field.category}.input.json`, { date: DATE, category: field.category, news, papers })
+    writeWork(`${field.category}.task.md`, taskMarkdown(field, news, papers))
+    return
+  }
 
   const result = await summarize(field, news, papers)
   if (!result.news.length && !result.papers.length) return log(`${field.label}: 選ばれた項目がないためスキップ`)
@@ -264,15 +306,68 @@ async function runField(field) {
       log(`${field.label}: 落合フォーマット失敗: ${p.item.title}: ${e.message}`)
     }
   }
+  saveField(field, result, MODEL)
+}
 
-  const data = {
-    date: DATE,
-    model: MODEL,
-    overview: result.overview,
-    news: result.news.map(x => toItem(x, 'impact')),
-    papers: result.papers.map(x => toItem(x, 'why')),
+// ---------- 要約の依頼（collect）と取り込み（apply） ----------
+// 定期実行では claude CLI を使わず、実行中の Claude 自身がこの依頼ファイルを読んで要約を書く。
+function taskMarkdown(field, news, papers) {
+  const summaryFile = `.digest/${DATE}/${field.category}.summary.json`
+  return `# 要約の依頼: 週刊${field.label}（${DATE}）
+
+この依頼を読んだ Claude が要約を書き、\`${summaryFile}\` に保存してください。
+書き終えたら \`npm run digest:apply\` でページになります。
+
+## 書き手としての指針
+
+${SYSTEM}
+
+## 依頼
+
+${buildPrompt(field, news, papers)}
+
+## 落合フォーマット（選んだ論文のうち上位 ${OCHIAI_PER_FIELD} 件）
+
+上の JSON の papers のうち、先頭（重要度の高い順）から最大 ${OCHIAI_PER_FIELD} 件には \`ochiai\` を加えてください。
+論文の本文は \`npm run digest:paper -- <arXiv の URL>\` で取得できます（標準出力に本文テキストが出ます。
+何も出なければ本文は取得できないので、アブストラクトだけを根拠にして \`basis\` を \`"abstract"\` にします）。
+本文を根拠にした場合は \`basis\` を \`"fulltext"\` にします。
+
+<ochiai_guidelines>
+${OCHIAI_SYSTEM}
+
+${OCHIAI_GUIDE}
+</ochiai_guidelines>
+
+papers の 1 件はこの形になります:
+
+\`\`\`json
+{ "id": "p0", "title_ja": "…", "summary": "…", "why": "…",
+  "ochiai": { "basis": "fulltext", ${OCHIAI_JSON.replace(/^\{\s*/, '').replace(/\s*\}$/, '').replace(/\n\s*/g, ' ')} } }
+\`\`\`
+
+保存するファイルは JSON として正しい形にしてください（\`node -e "JSON.parse(require('fs').readFileSync('${summaryFile}','utf8'))"\` で確認できます）。
+`
+}
+
+function applyField(field) {
+  const input = readWork(`${field.category}.input.json`)
+  if (!input) return log(`${field.label}: ${DATE} の候補データがないためスキップ`)
+  const json = readWork(`${field.category}.summary.json`)
+  if (!json) throw new Error(`.digest/${DATE}/${field.category}.summary.json がありません（要約が書かれていません）`)
+  const revive = list => list.map(x => ({ ...x, date: x.date ? new Date(x.date) : null }))
+  const result = pickResult(json, revive(input.news), revive(input.papers))
+  if (!result.news.length && !result.papers.length) return log(`${field.label}: 選ばれた項目がないためスキップ`)
+  for (const p of result.papers) {
+    if (!p.ochiai) continue
+    try {
+      p.ochiai = normalizeOchiai(p.ochiai, p.ochiai.basis)
+    } catch (e) {
+      log(`${field.label}: 落合フォーマットを無視: ${p.item.title}: ${e.message}`)
+      delete p.ochiai
+    }
   }
-  writeOutputs(field.category, render(field, data), data)
+  saveField(field, result, AUTHOR_MODEL)
 }
 
 // 保存済みの data/<category>/<DATE>.json から Markdown だけを作り直す（表示形式を変えたとき用）
@@ -289,11 +384,12 @@ async function main() {
   const only = args.filter(a => !a.startsWith('--'))
   const targets = only.length ? FIELDS.filter(f => only.includes(f.category)) : FIELDS
   if (args.includes('--render-only')) return targets.forEach(rerenderField)
-  log(`分野別ダイジェスト / モデル: ${MODEL} / 対象: ${targets.map(f => f.category).join(', ')}`)
+  log(`分野別ダイジェスト / ${MODE === 'cli' ? `モデル: ${MODEL}` : MODE} / 対象: ${targets.map(f => f.category).join(', ')}`)
   let failed = 0
   for (const field of targets) {
     try {
-      await runField(field)
+      if (MODE === 'apply') applyField(field)
+      else await runField(field)
     } catch (e) {
       failed++
       log(`${field.label}: 失敗: ${e.message}`)

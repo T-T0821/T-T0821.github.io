@@ -13,6 +13,10 @@
     "digest:trending": "NODE_USE_ENV_PROXY=1 node scripts/trending/collect.mjs",
     "digest:news": "NODE_USE_ENV_PROXY=1 node scripts/news/collect.mjs",
     "digest": "npm run digest:trending; npm run digest:news",
+    "digest:pending": "node scripts/digest/pending.mjs",
+    "digest:collect": "NODE_USE_ENV_PROXY=1 node scripts/trending/collect.mjs --collect; NODE_USE_ENV_PROXY=1 node scripts/news/collect.mjs --collect",
+    "digest:apply": "node scripts/trending/collect.mjs --apply; node scripts/news/collect.mjs --apply",
+    "digest:paper": "NODE_USE_ENV_PROXY=1 node scripts/digest/paper.mjs",
     "conf:due": "node scripts/conferences/due.mjs",
     "conf:ochiai": "NODE_USE_ENV_PROXY=1 node scripts/conferences/ochiai.mjs",
     "conf:render": "node scripts/conferences/render.mjs"
