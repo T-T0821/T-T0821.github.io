@@ -2,6 +2,7 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 import { defineTeekConfig } from 'vitepress-theme-teek/config'
 import { RssPlugin } from 'vitepress-plugin-rss'
 import { teekJaPatch } from './teek-ja-patch'
+import { AtomFeed } from './atom-feed'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -229,27 +230,38 @@ const teekConfig = defineTeekConfig({
   },
 })
 
-// RSS フィード（/feed.rss）。日付のある記事（週刊ダイジェストと国際会議の各回）を新しい順に載せる
+// RSS フィード（/feed.rss）と Atom フィード（/atom.xml）。
+// 日付のある記事（週刊ダイジェストと国際会議の各回）を新しい順に載せる
+const RSS_FILE = 'feed.rss'
+const ATOM_FILE = 'atom.xml'
 const rss = RssPlugin({
   title: 'AI Tech Blog',
   description: '注目の OSS と各分野のニュース・論文を AI が毎週日本語でまとめる技術ダイジェスト',
   baseUrl: SITE_URL,
   language: 'ja-JP',
   copyright: 'Copyright (c) 2026 AI Tech Blog',
-  filename: 'feed.rss',
+  filename: RSS_FILE,
+  // RSS に自分自身の URL（atom:link rel="self"）を書く
+  feedLinks: { rss: `${SITE_URL}/${RSS_FILE}`, atom: `${SITE_URL}/${ATOM_FILE}` },
   limit: 50,
   icon: true,
   ariaLabel: 'RSS',
   renderHTML: false,
   filter: post => !!post.frontmatter.categories && post.frontmatter.article !== false,
 } as any)
+const atom = AtomFeed({ siteUrl: SITE_URL, rssFile: RSS_FILE, atomFile: ATOM_FILE })
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   extends: teekConfig,
   // teekJaPatch: Teek のソースに直接書かれた中国語を日本語にする
-  vite: { plugins: [teekJaPatch(), rss] },
-  head: [['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }]],
+  vite: { plugins: [teekJaPatch(), rss, atom] },
+  head: [
+    ['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }],
+    // フィードリーダーなどがサイトの URL だけでフィードを見つけられるようにする
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'AI Tech Blog (RSS)', href: `/${RSS_FILE}` }],
+    ['link', { rel: 'alternate', type: 'application/atom+xml', title: 'AI Tech Blog (Atom)', href: `/${ATOM_FILE}` }],
+  ],
   base: '/',
   lang: 'ja-JP',
   title: 'AI Tech Blog',
@@ -271,7 +283,8 @@ export default defineConfig({
           { text: '📅 アーカイブ', link: '/archives' },
           { text: '📂 カテゴリ', link: '/categories' },
           { text: '🏷️ タグ', link: '/tags' },
-          { text: '📡 RSS', link: '/feed.rss', target: '_blank' },
+          { text: '📡 RSS', link: `/${RSS_FILE}`, target: '_blank' },
+          { text: '📡 Atom', link: `/${ATOM_FILE}`, target: '_blank' },
         ],
       },
       { text: '💻 個人開発', link: '/works', activeMatch: '^/works' },
