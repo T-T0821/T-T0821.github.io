@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-20",
+  "model": "claude-opus-5-5",
+  "overview": "今週のトレンドは、AI エージェントを前提にしたツールが大半を占めました。音声と画面操作でデスクトップを動かすエージェント（Freefall、Opensky）が急伸し、Claude Code や Codex に Skill／プラグインとして組み込んで動画や SNS 投稿をコードから作るツール（HyperFrames、Popost、Explainer Video、Cinetic）も目立ちます。もう一つの流れは、既存ツールを Rust や C で作り直して軽さと速さを追うプロジェクト（RSCode、rustyfiles、TailRemote）です。ほかに、検証済みコンパイラーまで含む形式検証言語 Rattle、AI エージェントを使った公開セキュリティレビュー、データブローカーへの削除請求の自動化など、信頼性やプライバシーに関わる取り組みも上位に入りました。",
+  "repos": [
+    {
+      "fullName": "walidboulanouar/freefall",
+      "rank": 1,
+      "trendshiftId": 415914,
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "language": "Python",
+      "stars": 33610,
+      "starsGained": 33634,
+      "createdAt": "2026-12-15T00:03:35Z",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "license": "MIT",
+      "summary": "**一言で:** 話しかけるとエージェントが画面上を操作してくれる、音声と画面を使うデスクトップエージェントです。\n\n**解決する課題:** 声で指示するだけで画面上のクリックなどの操作を任せられるようにします。OpenAI、Anthropic、Google Gemini、OpenRouter、ローカルで動くモデルのどれでも使え、特定ベンダーのモデルに縛られません。\n\n**技術的なポイント:**\n- 画面と音声をストリーミングし、ユーザーが話し終える前から動き始めます。素早い判断は高速な判定用モデルに任せ、大きなモデルは計画だけを担う構成です。\n- 頭脳部分は Python で書かれています。Mac は macOS 14 以降の Apple シリコンに対応し（Intel Mac は非対応）、Windows（未署名の MSI）と Linux（AppImage）はプレビュー版です。\n- 画面上でどこを操作するかを示すだけで実際にはクリックしないドライラン、キーもネットワークも不要な Demo モデル、Ollama を使う Local モードを用意しています。\n- API キーはログインキーチェーンに保存されます。オンボーディングでは、何をどこに送るかを明示します。\n- `readiness.json` と `make doctor` で、不足している権限や設定を確認できます。\n\n**使いどころ:** 好きなモデルやローカルモデルで、音声によるデスクトップ操作を試したい macOS ユーザーに向きます。ドライランや Demo モードを使えば、キーなしで挙動を確かめられます。\n\n**始め方:**\n```bash\ncurl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh\n```"
+    },
+    {
+      "fullName": "anthropics/rattle",
+      "rank": 2,
+      "trendshiftId": 422432,
+      "description": "",
+      "language": "Rust",
+      "stars": 20348,
+      "starsGained": 20518,
+      "createdAt": "2026-12-17T15:10:54Z",
+      "url": "https://github.com/anthropics/rattle",
+      "license": "Apache-2.0",
+      "summary": "**一言で:** 実行ファイルのバイト列までエンドツーエンドで検証できる、Rust に似た依存型プログラミング言語です（研究プレビュー）。\n\n**解決する課題:** 高性能な汎用プログラムを、強い正しさの保証と比較的小さな信頼基盤のもとで開発できるようにします。LLM がコードの大半を書く時代に向け、より賢いモデルがより複雑な実装の証明を機械化するのを助けられる設計を目指しています。\n\n**技術的なポイント:**\n- 関数に `requires`／`ensures` 契約を付けます。契約と証明は、同梱の依存型理論・証明支援系 AnTT で書きます。\n- コンパイラーの中間表現 MIR は形式意味論を完全に定義しています。契約は MIR 上の証明責務に変換され、各バックエンドは x86 Linux 実行ファイルへの変換で意味が保たれることを証明しなければなりません。ソースから MIR へのフロントエンドは信頼対象です。\n- デバッグビルドは Rust の 10 倍速、インクリメンタルビルドでは編集からバイナリまで 100ms 未満を目標にしています。LLVM O3 に匹敵する、完全に検証済みでセルフホストの O3 バックエンドを持ちます。\n- x86 プロセッサーと Linux プロセスの形式モデル（Lean と AnTT）も含みます。モデル上で Linux が起動するほか、検証済み zlib、検証済みレイトレーサー、AnTT に翻訳した Mathlib などのデモがあります。\n- セキュリティ監査を受けておらず、既知の穴もあります。メンテナンスもコントリビューションの受け付けもしておらず、本番用途には使わないよう明記されています。\n\n**使いどころ:** 形式検証やシステムプログラミングの研究者が、検証済みコンパイルや契約ベースの証明を試すための研究用です。2 つのエージェント Skill を AI モデルに渡し、証明作業を手伝わせる使い方も案内されています。"
+    },
+    {
+      "fullName": "LewisOrton/tailremote",
+      "rank": 3,
+      "trendshiftId": 400914,
+      "description": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ultra-low-latency, butter smooth, over Tailscale & LAN.",
+      "language": "C",
+      "stars": 11710,
+      "starsGained": 10069,
+      "createdAt": "2026-12-02T11:33:28Z",
+      "url": "https://github.com/LewisOrton/tailremote",
+      "license": "AGPL-3.0",
+      "homepage": "https://tailremote.com",
+      "summary": "**一言で:** Tailscale や LAN 越しに、ブラウザーから低遅延で操作できる、0.5MB ほどのネイティブなリモートデスクトップホストです。\n\n**解決する課題:** 既存のリモートデスクトップは、100MB 級の Electron クライアントやクラウドアカウント、第三者のリレーを必要とします。TailRemote は、ブラウザーの WebRTC によるハードウェア HEVC デコードと、Tailscale の WireGuard トンネルを使って、専用ビューアーなしの P2P 接続を実現します。\n\n**技術的なポイント:**\n- Google の `libwebrtc` に代えて、C11 で書いた独自の小さな WebRTC スタック `TailRTC` を使っています。\n- 画面は ScreenCaptureKit／DXGI／Hyprland で取り込み、VideoToolbox／NVENC／AMF／QuickSync／VA-API でハードウェア HEVC/H.264 エンコードします。最大 120fps で配信でき、Electron や Qt は使っていません。\n- ホストは macOS（Apple シリコン）、Windows 10/11（x64）、Omarchy（Arch Linux・Hyprland）に対応します。ビューアーは任意のブラウザーで、QR コードからも接続できます。\n- Tailscale 以外に、LAN／VPN モード（Headscale、NetBird、ZeroTier、独自の WireGuard）も選べます。エージェント向けの CLI と `SKILL.md` も用意されています。\n- HDR、4:4:4、ゲームパッドのストリーミングには対応していません。Tailscale か LAN/VPN が前提なので、IT に詳しくない相手へのその場のサポートには向かないと README 自身が比較表で示しています。ライセンスは AGPL-3.0 です。\n\n**使いどころ:** Tailscale などで結ばれた自分の端末同士で、iPad やスマートフォン、別の PC のブラウザーから自宅や職場のマシンを軽快に操作したい場合に向きます。"
+    },
+    {
+      "fullName": "rokartur/rscode",
+      "rank": 4,
+      "trendshiftId": 392906,
+      "description": "Visual Studio Code, rebuilt in Rust",
+      "language": "Rust",
+      "stars": 13785,
+      "starsGained": 9116,
+      "createdAt": "2026-11-25T10:08:13Z",
+      "url": "https://github.com/rokartur/rscode",
+      "license": "Apache-2.0",
+      "homepage": "https://rscode.app",
+      "summary": "**一言で:** Visual Studio Code を Rust で作り直したエディターで、VS Code の設定、ショートカット、拡張機能をそのまま使えます。\n\n**解決する課題:** VS Code の使い勝手と拡張機能のエコシステムを保ったまま、Electron ではないネイティブアプリとして動かすことを目指しています。macOS、Linux、Windows に対応します。\n\n**技術的なポイント:**\n- VS Code 1.151.0 を基準に、移植対象の 442 パーツのうち 416 が上流と 1:1 で一致するとしています。一致の基準は、上流のテストか VS Code との名前付きチェックに通ることです。\n- 拡張ホストは、手を加えていない VS Code 拡張機能を動かします。拡張機能のギャラリーには Open VSX を使います。\n- AI 機能、Microsoft のサービス、テレメトリー、リモート／トンネル機能は意図的に外しています。Electron のプロセス、IPC、DOM 層はネイティブアプリで置き換えています。\n- 日本語を含む 16 の言語パックを UI に適用できます。\n- 開発に使った Claude Code、Codex、Antigravity のログ（149,399 回のモデル呼び出し）から、推定コストを OpenRouter の定価で約 1 万 726 ドルと公開しています。\n\n**使いどころ:** VS Code の拡張機能や設定を活かしつつ、テレメトリーや AI 機能のないネイティブ実装のエディターを試したい開発者に向きます。残っている未対応部分は README の一覧で確認できます。"
+    },
+    {
+      "fullName": "PopostAI/popost",
+      "rank": 8,
+      "trendshiftId": 366281,
+      "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Code. Free to run locally.",
+      "language": "HTML",
+      "stars": 6064,
+      "starsGained": 5881,
+      "createdAt": "2026-11-19T07:20:33Z",
+      "url": "https://github.com/PopostAI/popost",
+      "homepage": "https://popost.ai",
+      "summary": "**一言で:** SNS で話題になった動画や画像投稿のリンクから、AI エージェントで編集可能なリメイク作品を作るツール／Skill です。\n\n**解決する課題:** 参考にしたい投稿のリンクと、自分のテーマや素材を渡すだけで、エージェントが参考投稿を分析して自分版を作ります。完成したメディアと、続けて編集できるプロジェクトの両方が手に入ります。\n\n**技術的なポイント:**\n- Instagram、TikTok、YouTube、X、Threads、LinkedIn、Reddit、小紅書、抖音などのリンクに対応しています。\n- Codex や Claude Code など 20 以上のエージェントで使える Skill として提供されます。200 以上のテンプレートを同梱しています。\n- 「Post to code」を掲げ、投稿の各要素をコードとして編集できます。Popost の画像投稿・動画エディターで、テキストやレイヤー、タイムラインを手で直すこともできます。\n- npm パッケージとして配布され、バックグラウンドで自動更新されます（`POPOST_NO_AUTO_UPDATE=1` で無効化）。Node.js は ^20.19 か 22.12 以降が必要で、ライセンスは不明です。\n\n**使いどころ:** SNS 向けの短尺動画やカルーセル投稿を、参考にしたい投稿の構成やスタイルを下敷きにして手早く作りたい場合に向きます。\n\n**始め方:**\n```bash\nnpm install -g popost && popost install\n```"
+    },
+    {
+      "fullName": "heygen-com/hyperframes",
+      "rank": 9,
+      "trendshiftId": 26131,
+      "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "language": "TypeScript",
+      "stars": 110562,
+      "starsGained": 8585,
+      "createdAt": "2026-03-10T01:51:06Z",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "license": "Apache-2.0",
+      "homepage": "https://hyperframes.studio",
+      "summary": "**一言で:** HTML、CSS、JavaScript から決定論的に MP4 動画をレンダリングする、HeyGen 製のオープンソース AI 動画エディター兼フレームワークです。\n\n**解決する課題:** 動画を説明文から作る、自分の映像を編集する、既存の動画をリメイクする、のいずれでもフレーム単位で修正できるプロジェクトを作ります。「タイトルを大きく」「カットを速く」のような指示で、該当箇所だけを変えられます。\n\n**技術的なポイント:**\n- 中核は Apache 2.0 のフレームワークで、HTML、CSS、JS、メディア、シーク可能なアニメーションを決定論的な MP4 に変換します。React は不要です。\n- CLI、Claude Code、Codex、Cursor などの Skill、ホスト型ワークフローのレンダリングエンジンとして使えます。\n- ブラウザー版とデスクトップ版の HyperFrames Studio に加え、Claude、ChatGPT、Grok 向けのコネクター（ベータ）もあります。\n- Studio には無料プランと月 25 ドルの Pro プランがあります。Node.js 22.19 以上が必要です。\n\n**使いどころ:** コーディングエージェントからプログラム的に動画を生成・編集したい場合や、Web 技術で動画テンプレートを組みたい場合に向きます。\n\n**始め方:**\n```bash\nnpx skills add heygen-com/hyperframes\n```"
+    },
+    {
+      "fullName": "gary23w/f-ck_data_brokers",
+      "rank": 11,
+      "trendshiftId": 380888,
+      "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "language": "Python",
+      "stars": 10857,
+      "starsGained": 4724,
+      "createdAt": "2026-11-26T17:53:07Z",
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "license": "MIT",
+      "homepage": "https://agent.garrettstimpson.ca/remove",
+      "summary": "**一言で:** データブローカーへのオプトアウトと削除請求を、本人に代わって作成・送信する Python スクリプトです。\n\n**解決する課題:** 氏名や住所、電話番号などを勝手に集めて売るデータブローカーは数百社あり、一社ずつ削除を求めるのは大変です。このツールは、登録されたブローカーの一覧を取得し、居住地の法律を引用した削除請求の書面を作り、送信から追跡までを助けます。\n\n**技術的なポイント:**\n- 依存ライブラリのない Python 1 ファイルで、Python 3.8 以上で動きます。個人情報は手元の PC に残ります。\n- 書面は 20 件ずつ作ります。作った書面は `send.html` からメールソフトで送るか、Gmail、Yahoo、iCloud、任意の SMTP（Proton Mail Bridge を含む）から直接送れます。\n- ブローカーからの返信を貼り付けると、どんな言い逃れかを判定して返信文を作ります。返事のない相手への催促や、苦情の申し立て先も案内します。\n- 保存するパスワードは、Windows 資格情報マネージャー、macOS キーチェーン、Linux の Secret Service に格納します。メニュー操作に加え、各機能はサブコマンドとしても使えます。\n- 書面を送るのは利用者自身で、その責任も利用者にあるとポリシーに明記されています。\n\n**使いどころ:** 自分の個人情報をデータブローカーから消したい個人が、有料サービスを使わずに削除請求をまとめて送り、その後の対応を追う用途に向きます。\n\n**始め方:**\n```bash\npip install fuck-data-brokers\nfuck-data-brokers\n```"
+    },
+    {
+      "fullName": "saadkamal/opensky",
+      "rank": 14,
+      "trendshiftId": 415832,
+      "description": "An experimental open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text. I built Opensky with GPT-6.3 Astra in Codex.",
+      "language": "JavaScript",
+      "stars": 6153,
+      "starsGained": 6136,
+      "createdAt": "2026-12-14T22:23:08Z",
+      "url": "https://github.com/saadkamal/opensky",
+      "license": "MIT",
+      "homepage": "https://saadkamal.github.io/opensky/",
+      "summary": "**一言で:** 音声かテキストで指示すると、アプリを開き、クリックやスクロール、入力までこなす、macOS・Windows・Linux 向けの実験的なデスクトップ AI エージェントです。\n\n**解決する課題:** OpenAI Skydive のようなデスクトップ操作エージェントを、オープンソースで、使う AI を選べる形で提供します。ChatGPT へのサインイン、各社の API キー、完全ローカル実行から選べます。\n\n**技術的なポイント:**\n- 接続先は 4 種類から選べます。ChatGPT のプラン、OpenAI／Google／OpenRouter／DeepSeek などの API キー、約 1.9GB をダウンロードして使うローカル実行（Mac・Windows）、Ollama や LM Studio、vLLM など OpenAI 互換 API のサーバーです。\n- Mac と Windows では音声機能が標準で入っています。既定では音声の文字起こしを手元の PC で行い、誰に音声が届くかは設定画面で確認できます。\n- Mac 版と Windows 版は署名済みで、Mac 版は Apple の公証も受けています。1 日 1 回 GitHub から更新を取得し、アプリ終了時にインストールします。\n- Linux は X11（`xdotool`）、Omarchy／Hyprland、GNOME on Wayland に対応し、niri と Sway は機能を絞った実験モードです。\n\n**使いどころ:** アカウントや API キーなしの「Decide later」で基本操作を試し、その後に手持ちの ChatGPT プランやローカルモデルで声によるデスクトップ操作を使いたい場合に向きます。"
+    },
+    {
+      "fullName": "shanraisshan/claude-code-best-practice",
+      "rank": 16,
+      "trendshiftId": 20530,
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "language": "HTML",
+      "stars": 74068,
+      "starsGained": 4215,
+      "createdAt": "2025-10-31T14:15:28Z",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "license": "MIT",
+      "homepage": "https://linkedin.com/in/shanraisshan",
+      "summary": "**一言で:** Claude Code の機能とベストプラクティス、実装例をまとめたリファレンス集です。\n\n**解決する課題:** 「バイブコーディングからエージェントによるエンジニアリングへ」を掲げ、Claude Code の多くの機能について、公式ドキュメント、ベストプラクティス、実装例へのリンクを一か所に整理しています。\n\n**技術的なポイント:**\n- Subagents、Commands、Skills、Hooks、MCP Servers、Plugins、Settings、Memory、Status Line などの機能ごとに、置き場所（`.claude/agents/<name>.md` など）とベストプラクティス・実装例へのリンクを表にまとめています。\n- Ultrareview、Eval Builder、Channels など新しい機能やベータ版の機能を「Hot」として別に紹介しています。\n- リポジトリ自体に `.claude/` 設定や `CLAUDE.md`、オーケストレーションワークフローの実例を含めています。\n\n**使いどころ:** Claude Code をチームで本格的に使い始める際に、機能の全体像をつかみ、設定やエージェント構成の参考例を探す場面に向きます。"
+    },
+    {
+      "fullName": "gelenmedya/rustyfiles",
+      "rank": 17,
+      "trendshiftId": 346358,
+      "description": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
+      "language": "Rust",
+      "stars": 15746,
+      "starsGained": 6738,
+      "createdAt": "2026-11-07T19:58:59Z",
+      "url": "https://github.com/gelenmedya/rustyfiles",
+      "license": "MIT",
+      "homepage": "https://rustyfiles.com",
+      "summary": "**一言で:** タブ、2 画面表示、フォルダーのように開けるアーカイブ、Space キーでのプレビューを備えた、Rust 製で固まらないファイルマネージャーです。\n\n**解決する課題:** 一覧表示、アイコン、サムネイル、コンテキストメニュー、コピーをすべてウィンドウのスレッドの外で処理します。そのため、遅いネットワーク共有や 10 万ファイルのフォルダーでも UI が固まりません。Windows のエクスプローラーや macOS の Finder の代わりを狙っています。\n\n**技術的なポイント:**\n- Rust でゼロから書かれています。README では、10 万ファイルのフォルダーを 0.1 秒で開き（エクスプローラーは 1.15 秒）、小さなファイル 1 万個のコピーはエクスプローラーの 17 倍速いとしています。\n- 独自のコピーエンジンと独自の RAR エンジン `rarchive` を持ち、RAR は公式 UnRAR の 10 倍速いとしています。インスタント検索用の名前インデックス、一括リネーム、元に戻す機能も備えています。\n- 対応 OS は Windows 11（x64・ARM64）と macOS 26（ベータ）です。アカウントも広告もなく、何も外部に送信しません。\n- コード署名証明書はまだ取得待ちで、Defender などが誤検知する場合があると注意書きがあります。入手は公式の Releases、rustyfiles.com、Scoop バケット、SourceForge ミラーに限るよう呼びかけています。\n\n**使いどころ:** 大量のファイルやネットワーク共有を日常的に扱い、エクスプローラーの遅さや固まりに困っている Windows ユーザーに向きます。"
+    },
+    {
+      "fullName": "shrincsnet/shrincs.review",
+      "rank": 19,
+      "trendshiftId": 413740,
+      "description": "",
+      "language": "TypeScript",
+      "stars": 31,
+      "starsGained": 18,
+      "createdAt": "2026-12-10T08:03:00Z",
+      "url": "https://github.com/shrincsnet/shrincs.review",
+      "license": "MIT",
+      "summary": "**一言で:** Bitcoin 向けに提案されているハッシュベース署名方式 SHRINCS とその実装ライブラリを対象にした、AI エージェント活用型の公開・独立セキュリティレビューです。\n\n**解決する課題:** コントリビューターは AI エージェントに範囲を絞ったレビュータスクを担当させます。見つかった問題と独立したピアレビューは公開のプルリクエストで提出し、shrincs.review で整理します。外部リポジトリには Issue も PR も送らず、確認済みの指摘を公開サイトとミラーフォークに載せるだけにして、判断はメンテナーに委ねます。\n\n**技術的なポイント:**\n- 監査対象のライブラリと仕様はコミット単位で固定（ピン留め）し、指摘はそのコミットに照らして検証します。\n- 独立レビュアーが確認した「確認済みの指摘」と「未レビューの主張」を明確に分けて公開します。却下した主張や成果のなかった調査も残し、同じ行き止まりを繰り返さないようにしています。\n- MCP サーバーで、レビューの知識ベースと SHRINCSNET テストネットにエージェントから接続できます。\n- 構成は、検証用チェッカー、Astro 製の静的サイト、Rust 製の Task/MCP API などです。ローカルでの検証には Bun 1.4 以上を使います。\n\n**使いどころ:** SHRINCS の実装者やメンテナーが確認済みの指摘を参照する場面、または AI エージェントを使って暗号ライブラリのレビューに参加したい人に向きます。\n\n**始め方:**\n```sh\nbun install --frozen-lockfile\nbun run validate\n```"
+    },
+    {
+      "fullName": "doorlessai/explainer-video",
+      "rank": 20,
+      "trendshiftId": 400548,
+      "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+      "language": "HTML",
+      "stars": 3931,
+      "starsGained": 3516,
+      "createdAt": "2026-12-06T11:32:02Z",
+      "url": "https://github.com/doorlessai/explainer-video",
+      "license": "MIT",
+      "homepage": "https://doorlessai.github.io/explainer-video/",
+      "summary": "**一言で:** 人気 YouTube 解説チャンネルの映像スタイルを Three.js と Canvas のコードで再現し、1080p の MP4 をローカルで作るエージェント向け Skill です。\n\n**解決する課題:** AI 動画モデルでは文字や数値が崩れやすく、1 本あたりの生成費用もかかります。一方、Remotion や Manim でゼロから組むと手間がかかります。この Skill は、決定論的なテンプレートから選ぶだけで、文字のくっきりした解説動画を AI 動画の生成費用なしで作れるようにします。\n\n**技術的なポイント:**\n- 決定論的な Three.js、WebGL、Canvas のテンプレートを 132 個収録しています。Vox、Kurzgesagt、3Blue1Brown などに着想を得た 100 以上のスタイルと、SaaS の 3D ローンチ映像や CLI デモ、ショート動画向けの 32 個です。\n- 1 つのプロンプトからスタイルを選び、ナレーション、字幕、効果音付きの 1080p MP4 までを出力します。\n- 要素の重なりを自動でチェックする機能があります。\n- Claude Code、Codex、Google Antigravity、Cursor で使えます。\n\n**使いどころ:** 製品紹介や技術解説の動画を、生成 AI 動画の費用や文字崩れを避けつつ、コードで再現性高く作りたい場合に向きます。"
+    },
+    {
+      "fullName": "openai/plugins",
+      "rank": 21,
+      "trendshiftId": 27064,
+      "description": "OpenAI Plugins",
+      "language": "JavaScript",
+      "stars": 12256,
+      "starsGained": 3531,
+      "createdAt": "2026-03-04T21:52:32Z",
+      "url": "https://github.com/openai/plugins",
+      "summary": "**一言で:** OpenAI が厳選した Codex プラグインの例をまとめたリポジトリです。\n\n**解決する課題:** Codex プラグインをどう構成するかについて、実際に動く例を示します。\n\n**技術的なポイント:**\n- 各プラグインは `plugins/<name>/` に置き、`.codex-plugin/plugin.json` マニフェストが必須です。`skills/`、`.app.json`、`.mcp.json`、`agents/`、`commands/`、`hooks.json` などは任意で加えられます。\n- 既定のマーケットプレイスは `.agents/plugins/marketplace.json` にあり、API キーでログインする利用者向けには `.agents/plugins/api_marketplace.json` が別に用意されています。\n- 例として、Figma、Notion、iOS／macOS アプリ開発、Web アプリ開発、Expo、Netlify、Remotion、Google Slides 向けのプラグインがあります。\n\n**使いどころ:** Codex 向けに自作のプラグインやマーケットプレイスを作る際の雛形・参考実装として使えます。"
+    },
+    {
+      "fullName": "Leonxlnx/cinetic",
+      "rank": 23,
+      "trendshiftId": 282488,
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "language": "TypeScript",
+      "stars": 5202,
+      "starsGained": 3402,
+      "createdAt": "2026-09-28T22:57:22Z",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "license": "MIT",
+      "summary": "**一言で:** コーディングエージェントに製品ローンチ映像やモーションデザインを作らせる Skill で、完成した映像と、それを修正するためのコードの両方が得られます。\n\n**解決する課題:** ローンチ、機能デモ、製品アップデート、解説の指示を渡すと、エージェントが台本作り、アートワークのアニメーション、音楽に合わせた編集、書き出しのチェックまで進めます。完成品だけでなく編集可能なソースが残るので、後から一語だけ変えるといった修正ができます。\n\n**技術的なポイント:**\n- スタンドアロンの Skill（`cinetic-studio`）のほか、Codex と Claude Code のプラグインとして配布されています。プラグインには Cinetic 2 の Remotion キットも含まれます。\n- 同梱のローカルツールは Python 3.10 以上と FFmpeg（libx264・ffprobe）を使います。8 種類の合成エフェクト、文字とモーションのガイド、ペースのレビュー、書き出しのチェックを提供します。\n- 既定の出力は 1920×1080・60fps です。参考映像がある場合は、タイミングや動きを比較しながら独自のアートワークを作れます。\n- ライセンスは MIT です。Studio のサウンドカタログにある音源は個別のライセンスに従います。\n\n**使いどころ:** プロダクトのローンチ映像や機能紹介の短い動画を、エージェントに作らせつつ、コードとして管理・修正したいチームに向きます。\n\n**始め方:**\n```sh\nnpx skills add Leonxlnx/cinetic --skill cinetic-studio\n```"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "stablyai/orca",
+      "starsGained": 17035,
+      "coveredOn": "2026-11-29"
+    },
+    {
+      "fullName": "BitterSecurity/Decepticon",
+      "starsGained": 8812,
+      "coveredOn": "2026-12-13"
+    },
+    {
+      "fullName": "ccch1mneyyy/dsh-Go",
+      "starsGained": 13690,
+      "coveredOn": "2026-12-13"
+    },
+    {
+      "fullName": "Ray-lea/Argus",
+      "starsGained": 9614,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "wrong-nebula/sculta",
+      "starsGained": 9731,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "mattpocock/skills",
+      "starsGained": 6723,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "BaaRai/ARTEX",
+      "starsGained": 6558,
+      "coveredOn": "2026-11-22"
+    },
+    {
+      "fullName": "Koimsurai/Arke",
+      "starsGained": 7205,
+      "coveredOn": "2026-12-13"
+    }
+  ]
+}

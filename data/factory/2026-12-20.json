@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-20",
+  "model": "claude-opus-5-5",
+  "overview": "今週は、AIを製造現場の運用に組み込む動きが目立ちました。オムロン デジタルは装置異常の初動対応を支援する「作業支援HMI」を、富士通はロボット協調制御を支えるフィジカルAI向けOSを発表しました。三菱電機のISO/IEC 42001認証取得や、組み込みソフトを狙うAI攻撃への対策も取り上げられ、AIの管理とセキュリティへの関心も高まっています。論文では、PLCプログラムに仕込まれたロジックボムの検出や、LLMが生成するStructured Textの状態保持能力の評価など、IEC 61131-3の制御コードを対象とする研究が相次ぎました。",
+  "news": [
+    {
+      "title": "オムロン デジタル、装置異常の初動対応をAIとWnn技術で支援する「作業支援HMI」を提供開始",
+      "original": "装置異常の初動対応をAIとWnn技術で支援、オムロンデジタルが「作業支援HMI」",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/17/news052.html",
+      "source": "MONOist",
+      "date": "2026-12-17",
+      "authors": [],
+      "summary": "オムロン デジタルは、日本語入力システム「Wnn」の自然言語処理技術とAIを活用したソフトウェアサービス「作業支援HMI」を2026年12月21日に提供開始します。装置に異常が起きたときの初動対応を支援し、技能継承に役立てることを狙っています。",
+      "impact": "装置トラブル時の対応が熟練者頼みになっている現場では、HMIからの初動支援を検討する材料になります。"
+    },
+    {
+      "title": "富士通のフィジカルAI向けOSが始動、ロボット協調制御を支える4つの強みを公開",
+      "original": "富士通のフィジカルAI向けOSが始動──ロボット協調制御を支える4つの強みを公開",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news062.html",
+      "source": "MONOist",
+      "date": "2026-12-17",
+      "authors": [],
+      "summary": "富士通は技術戦略説明会「Fujitsu Technology Update 2026」で、最新の技術ロードマップと研究開発の成果を公開しました。その中で、ロボットの協調制御を支えるフィジカルAI向けOSの始動が示されました。",
+      "impact": "複数ロボットの協調制御を担う基盤ソフトの選択肢として、今後の具体的な仕様や提供形態を追う価値があります。"
+    },
+    {
+      "title": "ルネサス、PLMベンダーのArasを22.5億ドルで買収、「Renesas 365」拡大へ",
+      "original": "ルネサスがPLMベンダーのArasを22.5億ドルで買収、「Renesas 365」拡大に向け",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news082.html",
+      "source": "MONOist",
+      "date": "2026-12-18",
+      "authors": [],
+      "summary": "ルネサス エレクトロニクスは、PLMソフトウェアベンダーの米Arasを22億5000万米ドル（約3645億円）で買収すると発表しました。買収は2027年上期中に完了する予定で、「Renesas 365」の拡大に向けた取り組みと位置付けられています。",
+      "impact": "Aras製PLMを使っている、または導入を検討している設計部門は、今後の製品戦略の変化に注意が必要です。"
+    },
+    {
+      "title": "「ハードのおまけ」がAI攻撃の標的に、製造業は自社ソフトをどう守るべきか",
+      "original": "“ハードのおまけ”がAI攻撃の標的になる、製造業は自社ソフトをどう守るべきか",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/17/news039.html",
+      "source": "MONOist",
+      "date": "2026-12-16",
+      "authors": [],
+      "summary": "AIの進化によって、製造業の製品に組み込まれたソフトウェアが短時間で解析・悪用される危険性が高まっています。タレスの担当者に、「Sentinel Envelope Plus」による保護策とソフトウェアの収益化戦略を聞いたインタビューです。",
+      "impact": "装置や機器に組み込むソフトウェアの解析・改ざん対策を、設計段階から考える必要性を示しています。"
+    },
+    {
+      "title": "三菱電機はなぜAIマネジメントの国際規格「ISO/IEC 42001」の認証を取得したのか",
+      "original": "三菱電機はなぜAIマネジメントの国際規格「ISO/IEC 42001」認証を取得したのか",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news063.html",
+      "source": "MONOist",
+      "date": "2026-12-17",
+      "authors": [],
+      "summary": "三菱電機は2026年10月、グループのAI活用を支える「AIエージェント基盤」について、AIマネジメントシステムの国際規格「ISO/IEC 42001」の認証を取得しました。製造業の中でも先行して取り組んだ狙いと、取得にあたっての工夫を取材しています。",
+      "impact": "社内でAIエージェントの活用を進める製造業にとって、AIの管理体制づくりの参考事例になります。"
+    },
+    {
+      "title": "3D CAD不要、Excel上で3Dモデルを閲覧・計測できる「pronoらくらく3D」",
+      "original": "3D CAD不要、Excelで3Dモデルの閲覧／計測が可能に",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news028.html",
+      "source": "MONOist",
+      "date": "2026-12-18",
+      "authors": [],
+      "summary": "プロノハーツは、STEP形式の3DモデルをExcel上で閲覧・計測できるアドイン「pronoらくらく3D」を2027年1月8日に発売します。Excelの部品表と3Dモデルが連動し、計測値と寸法線入りの画像を同じExcelブックに記録できます。",
+      "impact": "3D CADを持たない製造・調達・品質部門などと3Dデータを共有する手段として使えます。"
+    },
+    {
+      "title": "京大と三菱電機、遠隔自動運転の通信遅延問題を確率制御理論で解決し実証",
+      "original": "遠隔自動運転の通信遅延問題を確率制御理論で解決、京大と三菱電機が実証",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/17/news045.html",
+      "source": "MONOist",
+      "date": "2026-12-16",
+      "authors": [],
+      "summary": "京都大学の細江陽平准教授らの研究グループと三菱電機は、無線通信を介して遠隔地から高精度かつ安全に自動運転を行う遠隔型自動運転システムを構築しました。三菱電機モビリティ姫路工場の赤穂試験場で、同システムの実証に成功したと発表しています。",
+      "impact": "無線越しの遠隔制御で通信遅延をどう扱うかという課題に対し、確率制御理論を適用した実証例として参考になります。"
+    },
+    {
+      "title": "JEITA、2030年のデジタル市場を12.1兆ドルと予測、AI投資は「5年スパンで注視」",
+      "original": "JEITA、2030年デジタル市場12.1兆ドル予測も AI投資は「5年スパンで注視」",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news057.html",
+      "source": "MONOist",
+      "date": "2026-12-17",
+      "authors": [],
+      "summary": "JEITAは記者会見で、フィジカルAI、業界横断のデータ連携、AI投資の持続性とルールづくりについて説明しました。世界生産見通しを刷新した「デジタル経済調査レポート」も初めて公表しています。",
+      "impact": "フィジカルAIやデータ連携への投資を計画する際に、業界団体としての市場見通しを参照できます。"
+    },
+    {
+      "title": "皮膚に貼るだけで筋肉の硬さを連続測定、東大らがソフトロボットセンサを開発",
+      "original": "皮膚に貼るだけで筋肉の硬さを連続測定、東大らがソフトロボットセンサを開発",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news042.html",
+      "source": "MONOist",
+      "date": "2026-12-18",
+      "authors": [],
+      "summary": "東京大学やソウル大学などの国際共同研究グループは、肌や食品に貼るだけで自ら縮んで硬さを測る「ソフトロボットセンサ」を開発しました。無線回路と組み合わせることで、筋肉の硬さの変化をスマートフォンでリアルタイムに確認できます。",
+      "impact": "柔らかい対象の硬さを測るセンシングの新しいアプローチとして、ソフトロボティクスの研究者にとって参考になります。"
+    },
+    {
+      "title": "「AIチップの未来は製造技術から」トルンプ、レーザーで次世代半導体を切り開く",
+      "original": "「AIチップの未来は製造技術から」 トルンプがレーザーで切り開く次世代半導体",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news050.html",
+      "source": "MONOist",
+      "date": "2026-12-17",
+      "authors": [],
+      "summary": "独トルンプは、次世代半導体向けに開発しているレーザー加工技術の現状を説明しました。半導体分野を最大の成長領域と位置付け、M&Aも視野に入れて投資を拡大する方針を示し、先端パッケージング向けの最新技術2つを紹介しています。",
+      "impact": "先端パッケージング向けの装置や工程の設計に関わるエンジニアにとって、レーザー加工の動向を知る材料になります。"
+    },
+    {
+      "title": "日本3DプリンターがHPのFDM方式3Dプリンタの取り扱いを始めた理由",
+      "original": "日本3DプリンターがHPのFDM方式3Dプリンタを取り扱い開始したワケ",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news053.html",
+      "source": "MONOist",
+      "date": "2026-12-18",
+      "authors": [],
+      "summary": "日本3DプリンターがHPの産業用高温フィラメント3Dプリンタ「HP Industrial Filament 3D Printer 600HT」の取り扱いを始めた背景を語る連載記事です。",
+      "impact": "治具や試作部品に高温対応のFDM機を使うことを検討する際の参考になります。"
+    },
+    {
+      "title": "ニデック製品技術研究所、航空宇宙向け品質規格「AS9100」の認証を取得",
+      "original": "ニデック、航空宇宙向け品質規格取得 製品技術研究所でモーターなど試作",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/18/news068.html",
+      "source": "MONOist",
+      "date": "2026-12-18",
+      "authors": [],
+      "summary": "ニデックの製品技術研究所は、航空宇宙産業向け品質マネジメントシステムの国際規格「AS9100」の認証を取得しました。認証範囲は航空宇宙産業向けモーターおよびドライバの設計開発と試作製造で、グローバル市場への参入と事業拡大を目指します。",
+      "impact": "航空宇宙向けにモーターやドライバの調達先を探す際の選択肢が広がります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "PLC-TGV：トリガー誘導型テスト生成と記号的検証によるPLCロジックボムの検出",
+      "original": "PLC-TGV: Detecting PLC Logic Bombs with Trigger-Guided Test Generation and Symbolic Verification",
+      "url": "https://arxiv.org/abs/2612.25903",
+      "source": "arXiv",
+      "date": "2026-12-16",
+      "authors": [
+        "Ang Jia",
+        "Shun Wang",
+        "Yaxin Duan",
+        "Zhilei Ren"
+      ],
+      "summary": "PLCプログラムに仕込まれ、特定の条件で物理プロセスを妨害する「ロジックボム」を検出する手法PLC-TGVを提案しています。安全要件から依存関係を逆向きにたどってトリガーが発動するタイミングを推定し、複数スキャンにわたるテストを生成します。違反が見つからない場合は記号的検証で反例を探すか、安全性を証明します。998タスクでF1スコア98.08%（PLC-Defuserは28.86%、ESBMC-LLBは94.56%）を達成し、平均解析時間は1タスクあたり0.85秒でした。",
+      "why": "IEC 61131-3のStructured Textを対象に、発動までのスキャン数が長いトリガーも短時間で検出でき、制御プログラムの改ざん対策に直結するためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "PLCの制御プログラムに埋め込まれたロジックボムを検出するPLC-TGVを提案しています。トリガーを狙ってテストを生成する仕組みと記号的検証を組み合わせます。違反は独立した再実行で再現できたときだけ警告し、安全だと判定するのは検証器が証明できたときだけです。",
+        "novelty": "既存手法のPLC-DefuserやESBMC-LLBは、32,767スキャン後に発動するような遅延の長いトリガーを検出できませんでした。PLC-TGVはカウンタの更新式と比較定数から、トリガーが発動するまでのスキャン数を見積もり、その前後を重点的にテストします。警告にも「安全」の判定にも再現可能な証拠を求める点も特徴です。",
+        "method": "まず1スキャン分の制御フローグラフを作り、安全要件に出てくる変数からデータ依存と制御依存を逆向きにたどります。関係するカウンタの初期値c0、1スキャンあたりの変化量d、比較定数Nから、必要なスキャン数を⌈(N−c0)/d⌉と推定し、テストを生成します。テストで違反が見つからなければ、1スキャン分の状態遷移モデルを作り、Intrepidを使った後ろ向き到達可能性解析で反例を探すか、不動点に達して安全を証明します。どちらの段階で見つかった違反も、別の実行器で再実行して確かめます。",
+        "validation": "公開ベンチマーク（PLC-Defuser、ESBMC-LLB）と、カウンタで発動するロジックボムのデータセットを合わせた998タスクで評価しました。F1スコアは98.08%（PLC-Defuser 28.86%、ESBMC-LLB 94.56%）、平均解析時間は1タスクあたり0.85秒（同48.35秒、5.52秒）でした。遅延の長い攻撃5件と、カウンタの更新構造を変えた攻撃8件はすべて検出しました。アブレーションでは、テスト生成だけの場合はF1が74.00%、記号的検証だけの場合は平均58.421秒かかりました。",
+        "discussion": "偽陰性14件のうち12件は、注入された悪性コードが実際には発動し得ないケースで、残り2件は与えられた安全要件の範囲外の挙動でした。検出能力が、与える安全要件の網羅性に依存する点が限界として挙げられています。",
+        "next": [
+          {
+            "title": "Detecting Ladder Logic Bombs in IEC 61131-3 PLC Programs using ESBMC-PLC+: A Formal Verification Approach with Trigger Synthesis",
+            "reason": "比較対象のESBMC-LLBの原論文で、形式検証によってトリガー入力を合成するアプローチを理解できます。"
+          },
+          {
+            "title": "PLC-Defuser: Detecting hidden Ladder Logic Bombs in PLCs via Control Flow Graph and model checking",
+            "reason": "制御フローグラフとモデル検査を組み合わせた、もう一つの比較手法です。"
+          },
+          {
+            "title": "ICSQuartz: Scan Cycle-Aware and Vendor-Agnostic Fuzzing for Industrial Control Systems",
+            "reason": "スキャンサイクルを考慮したファジングという、テスト側からの別のアプローチを知ることができます。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "状態を持たない組み合わせを超えて：周期制御コード生成におけるインターフェース適合と状態保持の切り分け",
+      "original": "Beyond Stateless Composition: Disentangling Interface Compliance and Stateful Transfer in Cyclic Control Code Generation",
+      "url": "https://arxiv.org/abs/2612.24976",
+      "source": "arXiv",
+      "date": "2026-12-15",
+      "authors": [
+        "Wei Zhang",
+        "Jian Yang",
+        "Mu Li",
+        "Yuanbo Wang"
+      ],
+      "summary": "PLCのStructured Textを対象に、29のモデル・事後学習・サービング構成を、1,150タスク、743,687スキャンで評価したベンチマーク研究です。厳格な関数ブロック名の照合をやめてエントリー名を合わせるだけで、GLM-5.3-FP8の状態保持タスクのスコアは47.3%から97.3%に上がりました。7Bモデルの事後学習では、未知のプリミティブの組み合わせで91.0%に達した一方、状態を伴う異常復帰タスクでは2.8%にとどまりました。",
+      "why": "LLMによるPLCコード生成の評価で、スキャンをまたいだ状態保持が見落とされやすいことを定量的に示しており、生成コードの導入を考える現場に直接関わるためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "10msの周期スキャンで動くPLCの制御コードを生成するLLMを評価するため、2層構成のベンチマークを作りました。プリミティブの組み合わせ（第I層、1,000タスク）と、状態遷移・異常復帰（第II層、150タスク）を分け、二つの「測定上の錯覚」を明らかにしています。",
+        "novelty": "既存のベンチマークは複数の失敗要因を一つの合格率にまとめていました。本研究は、関数ブロック名の不一致によるコンパイル失敗と、制御ロジックそのものの誤りを切り分けます。さらに、タスク数で単純に平均すると状態保持能力の差が隠れて順位が逆転することを、その境界となる混合比（84.9%）まで含めて示しました。",
+        "method": "生成されたコードはネイティブにコンパイルし、修正の再試行やLLMによる採点を行わずに、毎スキャンの出力を正解と照合します。同じ予測を、固定の関数ブロック名を求める厳格な契約と、宣言された唯一のブロックを呼び出すエントリー束縛の契約の両方で採点します。事後学習では、Qwen2.5-7B-Instructを9,003例で全パラメータSFTしたPLC-SFTを起点に、実行報酬によるGRPO（PLC-RL）、参照コードを使った自己蒸留（PLC-OPD）、両者の併用（PLC-RL-OPD）を同じ条件で比較しました。",
+        "validation": "29構成×1,150タスクで計33,350件を評価しました。エントリー束縛にすると、第II層でGLM-5.3-FP8は47.3%から97.3%に、Kimi-K2.7-Codeは0.7%から74.0%に上がりました。PLC-RLは第I層で66.8%から91.0%に上がった一方、第II層は2.8%にとどまりました。タスク数での単純平均では、PLC-RL（79.5%）がQwen3.8-27B（77.5%）を上回ってしまいますが、第II層では82.6%対2.8%の差があります。",
+        "discussion": "失敗の原因は、スキャンの終わりで状態変数を無条件にリセットすることや、ロックアウト状態から早く抜けてしまうことでした。事後学習の比較はシード1つ・128更新に限られ、多段の状態機械を学ばせるカリキュラムや、より大きなモデルで差が縮まるかは今後の課題です。著者らは、生成コードを形式検証やHILシミュレーション、技術者によるレビューなしにPLCへ書き込むべきではないとしています。",
+        "next": [
+          {
+            "title": "Compilation is not correctness: Scan-by-scan evaluation of LLM-generated PLC programs",
+            "reason": "スキャンごとに実行して照合する評価方法の先行研究です。"
+          },
+          {
+            "title": "PLCWorld: Benchmarking LLM-generated PLC programs in closed-loop plant simulation",
+            "reason": "仮想プラントとの閉ループシミュレーションで生成コードを評価する、相補的なベンチマークです。"
+          },
+          {
+            "title": "LLM4PLC: Harnessing large language models for verifiable programming of PLCs in industrial control systems",
+            "reason": "コンパイラやモデル検査器による修正ループを組み合わせたPLCコード生成の代表的な先行研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Embodied-AD：ロボットによる視点取得を通じた産業用異常検知",
+      "original": "Embodied-AD: Industrial Anomaly Detection through Robotic View Acquisition",
+      "url": "https://arxiv.org/abs/2612.24290",
+      "source": "arXiv",
+      "date": "2026-12-15",
+      "authors": [
+        "Xi Jiang",
+        "Zesheng Yang",
+        "Bingzhang Hu",
+        "Feng Zheng"
+      ],
+      "summary": "7自由度アームの手首カメラがコンベア環境で製品を観察する、40カテゴリのシミュレーションベンチマークRoboIAD-40と、異常検知フレームワークEmbodied-ADを提案しています。3D Gaussianテンプレートから同じ姿勢の正常参照画像をレンダリングし、2Dの特徴再構成型の検出器を条件付けます。受動モードはRoboIAD-40で物体AUROC 0.899を達成し、能動モードは約3分の1の視点数で0.919に達しました。",
+      "why": "固定カメラを前提とした外観検査を、ロボットが視点を選びながら行う検査へ広げるもので、検査セルの設計に関わる研究だからです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "ロボットが手首カメラで視点を選びながら製品の欠陥を検出する「身体性のある産業用異常検知」という設定を提案しています。SAPIEN上に、コンベア、Franka Panda、照明を備えたベンチマークRoboIAD-40（1,352個体、64,896画像）を構築しました。視点が与えられる受動モードと、視点を自ら選ぶ能動モードの両方を持つEmbodied-AD（EAD）を開発しています。",
+        "novelty": "既存のデータセットは、固定カメラで撮影したものか、孤立した物体を周回撮影したもので、次にどこを見るかを決める問題は扱っていませんでした。EADは、3Dによる視点の整合と、2D特徴による微小な外観欠陥への感度を組み合わせます。さらに、同じ個体の異常の証拠に基づいて次の視点を選びます。",
+        "method": "カテゴリごとに4個の正常個体から3DGSテンプレートを作り、推定したクエリ姿勢で正常参照画像をレンダリングします。DINOv2特徴を再構成するデコーダに、同じ位置のトークン同士をゲート付きで融合する形で参照を注入し、再構成との差を異常の証拠とします。能動モードでは、正常データから到達可能な被覆視点集合と、視点ごとのスコア較正統計を事前に求めておきます。移動量の少ない順に視点を巡回したあと、最も疑わしい視点の周辺を最大2視点追加で観察し、その中央値で判定します。",
+        "validation": "公開されている4つのマルチビューベンチマークでは、受動モードのマクロ平均が画像AUROC 0.929、画素AP 0.478で、次点のSplatPose+（0.844／0.351）を上回りました。RoboIAD-40のオフライン設定では物体AUROC 0.899、画素AP 0.530でした。オンライン設定では、能動モードが15.1視点で物体AUROC 0.919を達成し、モデル化した所要時間は48視点の26.6秒から10.9秒に短縮されました。アブレーションでは、姿勢に応じたスコア較正を外すと物体AUROCが0.788に下がりました。",
+        "discussion": "閉ループ評価は、カメラ距離と照明を固定した静的なシミュレーションに限られています。今後の課題として、実機での検証、複数の物体が流れる動的なコンベアへの対応、視点・距離・照明の同時制御、VLAモデルとの統合が挙げられています。",
+        "next": [
+          {
+            "title": "Towards Active Real-to-Twin Inspection: A New Paradigm for Zero-Shot Anomaly Detection",
+            "reason": "CADデジタルツインと照合して検査する近い研究で、固定視点で検査する場合との違いを比較できます。"
+          },
+          {
+            "title": "Dinomaly: The Less Is More Philosophy in Multi-Class Unsupervised Anomaly Detection",
+            "reason": "EADの基盤である特徴再構成型の異常検知の元になった手法です。"
+          },
+          {
+            "title": "RAD: A Realistic Multi-View Benchmark for Pose-Agnostic Anomaly Detection",
+            "reason": "ロボットが保持して撮影した実画像によるマルチビュー異常検知ベンチマークで、評価にも使われています。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Metamorphysics：Real2Sim2RealロボティクスのためのGPU物理エンジン",
+      "original": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
+      "url": "https://arxiv.org/abs/2612.29337",
+      "source": "arXiv",
+      "date": "2026-12-17",
+      "authors": [
+        "Erwin Coumans",
+        "Eric Heiden",
+        "Stan Birchfield"
+      ],
+      "summary": "Bullet 4とTiny Differentiable Simulatorの多関節動力学を組み合わせたGPU物理エンジンMMPを提案しています。較正したデジタルツインを実機と並行して動かし、予測と観測のずれを検出します。シミュレーションで再現した遮蔽条件下では、能動的に視点を選ぶことで並進誤差の中央値を21.9mmから1.08mmに減らしました。物理演算とPPOを一つのCUDAグラフにまとめることで、学習スループットは既存の構成より10倍以上に向上しています。",
+      "why": "組立セルのデジタルツインを使った方策の事前確認や実機との差異の監視を、大規模なGPU並列計算と組み合わせて示しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "実環境からシミュレーションへのモデル化、シミュレーションでの方策学習、実機への転移を一つのGPU物理エンジンMetamorphysics（MMP）で扱います。AgileX PiperアームとNIST Task Board 1のセルについて較正済みのデジタルツインを実機と並行して動かし、方策の事前プレビュー、視点選択、差異のログ記録に使っています。",
+        "novelty": "学習済みの世界モデルの代わりに、明示的な幾何と物理エンジンを学習ベースの知覚・制御と組み合わせ、学習後もシミュレータを運用中に使い続ける点が特徴です。また、訓練中に接触形状やソルバーを段階的に切り替える「物理カリキュラム」を導入し、シミュレーションの忠実度と計算コストを可変にしています。",
+        "method": "ツインは、接触、カメラ、ドライブの測定で較正します。姿勢推定にはArUco、SAM 3、FoundationPoseと深度画像への位置合わせを使います。接触はサブステップ化したソフトPGSに投機的接触とDivide and Truncateを応用した補正を組み合わせ、薄い形状の貫通を防ぎます。固定構造のロボットは動力学をCUDAコードに事前コンパイルし、物理ステップとCUDA/CUTLASSで実装したPPOを単一のCUDAグラフに収めています。",
+        "validation": "シミュレーションで再現した遮蔽条件では、部品を視野に動かすことで中央値誤差を21.9mm・10.8°から1.08mm・2.81°に改善しました。セルのスナップショットから4,096本の並列ロールアウトを実行し、実機での0.5倍速の開環再生では、プレビューで予測された持ち替えが再現されました。RTX 5090 1台での学習時間の短縮率は、Go2で15.0倍（MuJoCo Warp＋PyTorch PPO比）、Dexリフティングで20.3倍、Wuji Hand 2で10.2倍（いずれもIsaac Lab＋PyTorch PPO比）でした。物理カリキュラムにより、学習ループの時間はMicroDuckで35.4%、Wuji Hand 2で11.1%短縮されました。",
+        "discussion": "実機で、ライブの姿勢推定を使った試行では力の上限に達して停止しました。カメラの視認率の低さ、トレイの滑り、カメラ間のずれといった不一致が記録されましたが、それぞれの影響は切り分けられていません。物理カリキュラムの結果は条件ごとにシード1つで、RoboSimStudioとの連携もプロトタイプの段階にとどまり、実機での利点はまだ確立していません。",
+        "next": [
+          {
+            "title": "AssembleNIST: one policy for all NIST board assemblies in MuJoCo",
+            "reason": "組立方策の学習と、エンジン間の転移評価に使われているベンチマークです。"
+          },
+          {
+            "title": "Divide and truncate: a penetration and inversion free framework for coupled multi-physics systems",
+            "reason": "貫通を防ぐ補正の元になった手法です。"
+          },
+          {
+            "title": "RoboSimStudio: an interactive toolkit for rapid real2sim of robot manipulation tasks",
+            "reason": "観測に基づいてシミュレーションモデルを調整するツールで、MMPとの連携が試作されています。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Explicit Intelligence：実時間・閉ループのCode-as-Policiesをロボット導入規模へ拡張する",
+      "original": "Explicit Intelligence: Scaling Real-Time and Closed-Loop Code-as-Policies for Robot Deployments",
+      "url": "https://arxiv.org/abs/2612.26639",
+      "source": "arXiv",
+      "date": "2026-12-16",
+      "authors": [
+        "Jianfei Guo",
+        "Yufeng Jin",
+        "Weiran Liao",
+        "Qian Wang"
+      ],
+      "summary": "ロボットの作業を、共通の原子スキルライブラリから組み立てた事前コンパイル済みのパラメトリックなコード方策による入れ子ステートチャートとして表現する手法です。コーディングエージェントが物理的に整合させたデジタルツイン上でステートチャートを反復改善し、そのまま実機に展開します。実機の移動マニピュレータは、棚からのピック＆プレースを1時間あたり240回、合間の計画時間1秒未満で連続して自律実行しました。",
+      "why": "LLMを実行時に推論させず、解釈可能なコードとステートチャートで復帰分岐まで含めて設計する考え方が、FAの状態機械設計と相性がよいためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "単一のピック＆プレースから数時間に及ぶ作業までを、ひとつの入れ子ステートチャートとして表現する「explicit intelligence」を提案しています。各状態は解釈可能なパラメトリックなコード方策で、real2sim2realのデジタルツインで検証した後、そのまま実機に展開します。",
+        "novelty": "学習型の方策のようにシナリオごとにデモと再学習を必要とせず、LLMエージェントのように実行のたびに推論コストを払うこともありません。一つのプログラムが目標領域全体をカバーし、失敗からの復帰分岐を同じステートチャートに追加していきます。デジタルツインは、指令から関節までの経路全体を実機と整合させています。",
+        "method": "各状態には、入力、開始条件、維持条件、完了条件、結果を定めたノード契約を与えます。スキル（例：PickAndPlaceOne）は、開口部の幾何から8つのフェーズの経由点を閉形式で計算し、ベースの位置、IK、干渉回避、時間最適の速度プロファイルまで動作全体を一度に計画します。内側のループでは、推定誤差の範囲内で成功するまでツイン上で反復し、実行中は0.1秒ごとに残りの経由点を更新します。外側のループでは、視覚モニタが逸脱を報告してステートチャートが復帰分岐に入ります。人は数枚の写真や一文でエージェントを導きます。",
+        "validation": "実機で、21通りの目標をコードを変更せずに一つのプログラムで処理しました。1回15秒のピック＆プレースを1時間あたり240回実行し、動作全体の計画時間は中央値0.4秒でした。誤差モデルでは、閉ループでの精緻化により、約4倍の知覚誤差まで耐えられると見積もっています。手の写真と文章で教えた場合、5セッション中5回成功し、使用トークンは約40kでした。文章だけでは2回、指示なしでは0回でした。キッチンのツインでは、19サブタスク（約580状態）のテーブルセッティングを9.7分で完了しました。",
+        "discussion": "この手法は状態推定に依存しており、任意の非剛体物体や非常に細かい操作はまだカバーできていません。状態推定が及ばない状態には学習したスキルを入れられる設計になっていますが、本論文では評価していません。",
+        "next": [
+          {
+            "title": "Code as policies: Language model programs for embodied control",
+            "reason": "本研究が拡張しているCode-as-Policiesの原典です。"
+          },
+          {
+            "title": "Reconciling reality through simulation: A real-to-sim-to-real approach for robust manipulation",
+            "reason": "本研究が基盤とするreal2sim2realの考え方を示した先行研究です。"
+          },
+          {
+            "title": "Embodied Turing machines: Stateful code for robot recursive self-improvement",
+            "reason": "エージェントがオフラインでロボットのコードを自己改善する、近いアプローチの研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Narcissus：任意の動画・任意のロボットに対応する、Sim-to-Realのためのreal-to-simフレームワーク",
+      "original": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+      "url": "https://arxiv.org/abs/2612.26114",
+      "source": "arXiv",
+      "date": "2026-12-16",
+      "authors": [
+        "Jin Cao",
+        "Wenkun He",
+        "Shixun Huang",
+        "Haonan Ge"
+      ],
+      "summary": "見た目が説得力のあるreal-to-simの再生ができても、制御器が実機で動くとは限らないという問題意識から、オープンソースのフレームワークNarcissusを提案しています。一般的なロボット動画と既知のロボット形状からデジタルツインを構築し、エージェントがハードウェア特有の癖を含む条件で練習してから実機に展開します。実機のログはツインの改善に使います。",
+      "why": "デジタルツインを見た目の再現ではなく、Sim-to-Realの改善サイクルに組み込む視点を示しているためです。"
+    },
+    {
+      "title": "化学工学の研究・教育・アウトリーチのためのデジタルツイン",
+      "original": "Digital Twins for Chemical Engineering Research, Education, and Outreach",
+      "url": "https://arxiv.org/abs/2612.27644",
+      "source": "arXiv",
+      "date": "2026-12-16",
+      "authors": [
+        "Victor M. Zavala",
+        "Angan Mukherjee",
+        "Joseph C. Flory"
+      ],
+      "summary": "デジタルツインとは何か、化学工学の研究・教育・アウトリーチにどう役立つかを論じた展望論文です。デジタルツインを、フライトシミュレータのように物理システムの挙動を没入的に体験でき、オフラインでもオンラインデータと接続しても使える仮想レプリカと捉えています。構成要素として、データ、物理、意思決定、可視化、推論の5つを挙げています。",
+      "why": "プロセス産業でデジタルツインを構成する要素を整理する際の枠組みとして参考になるためです。"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-20",
+  "model": "claude-opus-5-5",
+  "overview": "今週はデータベースのマルチリージョン対応が目立ち、Aurora DSQL が 3 リージョンすべてで読み書きできる構成に対応し、DynamoDB はデータの入った既存テーブルをマルチリージョン強整合性のグローバルテーブルへ変換できるようになりました。IAM まわりでは、組織をまたぐアクセス委任（CODA）や IAM Identity Center の複数外部 IdP 対応など、複数組織・複数 IdP を前提にした運用を楽にする機能が追加されました。あわせて Security Hub のコア機能の無料化やコストデータの早期配信など、セキュリティとコスト管理の基盤もそろって強化されています。",
+  "news": [
+    {
+      "title": "Aurora DSQL が 3 リージョンすべてをアクティブにするマルチリージョンクラスタピアリングに対応",
+      "original": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
+      "source": "AWS What's New",
+      "date": "2026-12-18",
+      "authors": [],
+      "summary": "Aurora DSQL で、ピアリングした 3 リージョンのそれぞれがエンドポイントとデータの完全なコピーを持ち、すべてのリージョンから強整合性のある 1 つのデータベースに読み書きできるようになりました。これまでのマルチリージョンクラスタは 2 つのピアリージョンと、暗号化されたトランザクションログを保存するだけでエンドポイントもデータアクセスも持たないウィットネスリージョンで構成されていました。",
+      "impact": "3 リージョンにまたがって利用者がいるアプリケーションで、どのリージョンからも強整合性のある読み書きができる構成を組めます。"
+    },
+    {
+      "title": "DynamoDB のマルチリージョン強整合性グローバルテーブルが、データの入った既存の単一リージョンテーブルからの変換に対応",
+      "original": "Amazon DynamoDB global tables with multi-Region strong consistency now support converting single-Region tables with data",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/dynamodb-mrsc-convert-tables-data/",
+      "source": "AWS What's New",
+      "date": "2026-12-14",
+      "authors": [],
+      "summary": "データの入った既存の単一リージョンテーブルを、マルチリージョン強整合性（MRSC）のグローバルテーブルに変換できるようになりました。DynamoDB は元のテーブルで読み書きを受け付けたまま、既存データを新しいレプリカにコピーします。",
+      "impact": "置き換え用テーブルの作成、データ移行パイプラインの構築、アプリケーションのトラフィック切り替えをせずに、既存アプリケーションへ MRSC を導入できます。"
+    },
+    {
+      "title": "AWS Security Hub のコア機能が追加料金なしで利用可能に",
+      "original": "AWS Security Hub now includes core capabilities at no additional charge",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost/",
+      "source": "AWS What's New",
+      "date": "2026-12-16",
+      "authors": [],
+      "summary": "Security Hub のコア機能が追加料金なしで提供されるようになり、Security Hub を使うのに Essentials プランが必須ではなくなりました。コア機能では、有効にしている Amazon GuardDuty、Amazon Inspector、AWS Security Hub CSPM、Amazon Macie などのセキュリティサービスの検出結果を集約し、1 か所で確認・トリアージ・対応できます。必要になった時点で Essentials プランを追加できます。",
+      "impact": "コストを理由に Security Hub を有効にしていなかったアカウントでも、まずコア機能で検出結果の一元管理を始められます。"
+    },
+    {
+      "title": "IAM が組織をまたぐ委任とアクセスの機能「Cross Organization Delegation and Access（CODA）」を提供開始",
+      "original": "AWS Identity and Access Management launches Cross Organization Delegation and Access",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess/",
+      "source": "AWS What's New",
+      "date": "2026-12-16",
+      "authors": [],
+      "summary": "AWS パートナー、マネージドサービスプロバイダー（MSP）、中央 IT チームが複数の顧客 AWS アカウントを安全に管理するための IAM の新機能 CODA が登場しました。これまではアカウントごとに手作業で IAM ロールを設定する必要がありましたが、CODA ではプロバイダーが一度アクセスを要求し、顧客が共有する範囲と期間を承認します。セットアップ後の監視、セキュリティ、パッチ適用、インシデント対応といった日常業務にも使えます。",
+      "impact": "他組織のアカウントを運用する MSP や中央 IT チームは、アカウントごとのロール設定の手間を減らし、顧客側が承認した範囲と期間でアクセスを管理できます。"
+    },
+    {
+      "title": "IAM Identity Center が複数の外部 ID プロバイダーに対応",
+      "original": "AWS IAM Identity Center now supports multiple external identity providers",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/",
+      "source": "AWS What's New",
+      "date": "2026-12-16",
+      "authors": [],
+      "summary": "1 つの IAM Identity Center インスタンスに、Okta、Microsoft Entra ID、Ping Identity などの SAML 2.0 の外部 IdP を最大 3 つまで接続できるようになりました。各 IdP がそれぞれのユーザーとグループをプロビジョニングし、ユーザーは既存の認証情報でサインインして割り当てられた AWS アカウントやアプリケーションにアクセスできます。これまでは 1 インスタンスにつき外部 IdP は 1 つまででした。",
+      "impact": "ユーザーが複数の IdP に分かれている組織でも、1 つの Identity Center で AWS へのアクセスをまとめて管理できます。"
+    },
+    {
+      "title": "AWS Transit Gateway のポリシーベースルーティングが一般提供開始",
+      "original": "AWS announces general availability of Policy-Based Routing on AWS Transit Gateway",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-transit-gateway-policy-based-routing/",
+      "source": "AWS What's New",
+      "date": "2026-12-14",
+      "authors": [],
+      "summary": "Transit Gateway がポリシーベースルーティング（PBR）に対応し、宛先 IP アドレスだけでなく、送信元・宛先 IP アドレス、ポート、プロトコルを組み合わせて転送先を決められるようになりました。これまではトラフィックの振り分けやワークロードの分離のために、ルーティングのホップを増やすマルチ VPC 構成を組む必要がありました。",
+      "impact": "トラフィックステアリングやワークロード分離のためだけに作っていた VPC やルーティングのホップを減らし、ネットワーク構成を簡素にできる可能性があります。"
+    },
+    {
+      "title": "Amazon RDS で暗号化設定の変更とクロスアカウントのスナップショット復元が簡単に",
+      "original": "Amazon RDS simplifies encryption changes and cross-account snapshot restores",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-simplifies-encryption-changes-cross-account-snapshot-restores/",
+      "source": "AWS What's New",
+      "date": "2026-12-16",
+      "authors": [],
+      "summary": "DB スナップショットからの復元、ポイントインタイム復元、リードレプリカ作成の際に、暗号化されていない DB インスタンスを暗号化したり、暗号化済みインスタンスの AWS KMS キーを変更したりできるようになりました。また、別の AWS アカウントから共有された暗号化済み DB スナップショットから、直接 DB インスタンスを復元できます。これまでストレージ暗号化を有効にできるのはインスタンス作成時だけで、変更するにはスナップショットを取得し、新しいキーでコピーしてから復元する必要がありました。",
+      "impact": "未暗号化の既存 DB の暗号化や KMS キーのローテーション、アカウント間の DB 移行で、スナップショットのコピーといった中間手順を省けます。"
+    },
+    {
+      "title": "AWS Lambda のレイヤーが AWS リソースになり、全レイヤーバージョンにタグベースのアクセス制御が可能に",
+      "original": "AWS Lambda now supports layers with tag-based access control for all layer versions",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-lambda-layers-resource-tags-abac/",
+      "source": "AWS What's New",
+      "date": "2026-12-17",
+      "authors": [],
+      "summary": "Lambda のレイヤーが、レイヤーバージョンの親となる AWS リソースとして扱われるようになりました。レイヤーの作成・参照・更新・削除やタグ付けができ、属性ベースアクセス制御（ABAC）を含む IAM ポリシーで、レイヤーとそのバージョンの権限を管理できます。これまでレイヤーバージョンは共有の名前空間にある独立したリソースで、1 つずつ管理する必要があり、タグやタグベースの制御にも対応していませんでした。",
+      "impact": "プラットフォームチームやセキュリティチームは、共通レイヤーの権限をバージョンごとではなくレイヤー単位でタグを使って管理できます。"
+    },
+    {
+      "title": "Aurora DSQL が PostgreSQL のトリガーに対応",
+      "original": "Amazon Aurora DSQL now supports PostgreSQL triggers",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/",
+      "source": "AWS What's New",
+      "date": "2026-12-18",
+      "authors": [],
+      "summary": "Aurora DSQL で、テーブルやビューへの INSERT・UPDATE・DELETE をきっかけに関数を自動実行する PostgreSQL トリガーが使えるようになりました。操作の前後、行ごと・文ごとの実行、ビューへの INSTEAD OF トリガーに対応し、WHEN 条件、UPDATE OF の列指定、遷移テーブル、トランザクション末尾まで遅延できる制約トリガーも使えます。トリガー関数は PL/pgSQL で書きます。",
+      "impact": "トリガーを使っている既存の PostgreSQL アプリケーションを Aurora DSQL に移しやすくなります。"
+    },
+    {
+      "title": "AWS CloudFormation がスタックエイリアスを導入し、スタックの名前変更が簡単に",
+      "original": "AWS CloudFormation introduces stack alias to simplify stack renaming",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cloudformation-stack-aliases/",
+      "source": "AWS What's New",
+      "date": "2026-12-17",
+      "authors": [],
+      "summary": "CloudFormation にスタックエイリアスが追加され、管理しているリソースに手を加えずに既存スタックへ新しい名前を付けられるようになりました。名前の付与は 1 ステップで済み、何度でも変更できます。エイリアスは、CloudFormation の操作でスタック名の代わりに使えます。",
+      "impact": "命名規則やチーム構成の変更に合わせて、スタックを作り直さずに名前をそろえられます。"
+    },
+    {
+      "title": "AWS Billing and Cost Management がコスト・使用量データを早く届けるオプションを追加",
+      "original": "AWS Billing and Cost Management now delivers your cost and usage data sooner",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference/",
+      "source": "AWS What's New",
+      "date": "2026-12-14",
+      "authors": [],
+      "summary": "Cost Management Preferences ページに新しいオプション「Prioritize timeliness」が追加されました。これを選ぶと、一般的な顧客の場合、コストの 95% が使用から 14 時間以内に AWS Cost and Usage Report と FOCUS エクスポートに反映されます。",
+      "impact": "想定外の支出が積み上がっている最中に気付き、暴走したワークロードのコストが膨らむ前に止めやすくなります。"
+    },
+    {
+      "title": "AWS CodeBuild が Lambda MicroVM のコンピューティングに対応",
+      "original": "AWS CodeBuild now supports Lambda MicroVM compute",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/codebuild-lambda-microvm-support/",
+      "source": "AWS What's New",
+      "date": "2026-12-14",
+      "authors": [],
+      "summary": "CodeBuild で、Lambda MicroVM を使ってソフトウェアをビルド・テストできるようになりました。起動が速く、Docker に対応し、ビルドのタイムアウトは最大 8 時間です。ビルドごとに専用の MicroVM が割り当てられるため分離性が高く、構成によっては最大 32 GB のメモリを使えます。",
+      "impact": "Docker を使うビルドや時間のかかるテストを、起動が速く分離性の高い環境で実行したい CI パイプラインの選択肢になります。"
+    }
+  ],
+  "papers": []
+}
