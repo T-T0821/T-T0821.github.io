@@ -1,0 +1,141 @@
+{
+  "conf": "neurips",
+  "year": 2026,
+  "updated": "2026-12-21",
+  "headline": "投稿3万本超・シドニーほか3都市開催。推論モデルの段階的 RL、学習理論の長年の未解決問題、生物多様性 AI が受賞した回",
+  "summary": "シドニーを主会場に、アトランタとパリのサテライト会場を加えた3都市で開催されました。メイントラックの投稿は30,709本（前年比42%増）、採択は7,899本（25.7%）と過去最大で、改名した Evaluations & Datasets トラックにも3,757本の投稿があり970本が採択されています。最優秀論文はメイントラックの4本で、領域ごとに段階を分けて強化学習する NVIDIA の推論モデル Nemotron-Cascade、1990年代からの実数値関数クラスの学習可能性の問題を解決した理論、表現多様体上の距離で神経表現を比べる類似度指標、専門家が確認すべき観測を選ぶ生物多様性調査の手法が選ばれました。Evaluations & Datasets トラックでは野生動物の移動予測ベンチマーク MoveBench が受賞し、評価方法そのものを問う研究が目立ちました。Test of Time 賞は公平性の基準「Equality of Opportunity」を提案した2016年の論文です。",
+  "stats": {
+    "submissions": 30709,
+    "accepted": 7899,
+    "rate": "25.7%",
+    "note": "メイントラックの数値（口頭発表112本・スポットライト292本を含む）。Evaluations & Datasets トラックは投稿3,757本・採択970本（25.8%）"
+  },
+  "keynotes": [
+    "Tie-Yan Liu",
+    "Barbara Engelhardt",
+    "Satinder Singh",
+    "Cheng Soon Ong",
+    "Shannon Vallor",
+    "José Hernández-Orallo",
+    "Ulrike von Luxburg",
+    "Timothy Gowers",
+    "Claire Monteleoni",
+    "Pelonomi Moiloa",
+    "Ayanna Howard",
+    "Stefanie Jegelka",
+    "Sasha Luccioni"
+  ],
+  "trends": [
+    "推論モデルの強化学習: 数学・コードなど領域ごとに段階を分けて RL を重ねる Nemotron-Cascade が、14B で自分より大きい教師モデルを LiveCodeBench で上回った",
+    "学習理論: 実数値関数クラスの学習可能性の3条件が同値であることを示し、1990年代からの問題を解決。圧縮と予測（近似 MDL）、有限幅ネットワークの訓練中の挙動の理論も入賞",
+    "評価方法の検証: Datasets & Benchmarks トラックが Evaluations & Datasets トラックに改名し、評価の設計選択1つで結論が最大26%反転することを示した研究が次点に",
+    "科学・環境への応用: 野生動物の移動予測（MoveBench）とカメラトラップ・音響による生物多様性調査の2本が受賞",
+    "査読運営: 査読での LLM 利用を原則禁止し、PDF への透かしで違反を検出、架空の引用が2件以上ある論文は不採択とした"
+  ],
+  "implications": [
+    "推論モデルの RL は「1回で全部混ぜる」より段階的に領域を重ねる方が扱いやすいことが示され、中規模モデルでも大規模モデルに迫る学習レシピが公開されつつある",
+    "最高賞の半分が理論と応用科学で、LLM 以外の研究も依然として高く評価されている",
+    "ベンチマークの結論が設計選択に左右されることが示され、モデル評価では条件を変えた再確認が欠かせなくなった",
+    "投稿3万本超で査読者3万人規模となり、LLM による査読や架空引用への対策が学会運営の中心課題になった"
+  ],
+  "awards": [
+    {
+      "award": "Best Paper",
+      "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
+      "authors": "N. Alex Cayco-Gajic, Arthur Pellegrino",
+      "url": "https://arxiv.org/abs/2603.28764"
+    },
+    {
+      "award": "Best Paper",
+      "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+      "authors": "Boxin Wang, Chankyu Lee, Nayeon Lee ほか（NVIDIA）",
+      "url": "https://arxiv.org/abs/2512.13607"
+    },
+    {
+      "award": "Best Paper",
+      "title": "Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale",
+      "authors": "Shashaank Aiyer, Yishay Mansour, Shay Moran, Han Shao, Tom Waknine",
+      "url": "https://arxiv.org/abs/2605.13684"
+    },
+    {
+      "award": "Best Paper",
+      "title": "Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling",
+      "authors": "Timm Haucke, Lauren Harrell, Justin Kay, Mary K. Clapp, Sara Beery",
+      "url": "https://arxiv.org/abs/2609.25657"
+    },
+    {
+      "award": "Best Paper（Evaluations & Datasets）",
+      "title": "MOVEBENCH: A Benchmark for Global-Scale Wildlife Movement Forecasting",
+      "authors": "Justin Kay, Shir Bar, Ellen O. Aikens ほか",
+      "url": "https://arxiv.org/abs/2609.15780"
+    },
+    {
+      "award": "Best Paper Runner-up",
+      "title": "Prediction Under Imperfect Compression: A Theory of Approximate MDL",
+      "authors": "Qian Li, Xinyu Mao, Shang-Hua Teng, Guangxu Yang",
+      "url": "https://arxiv.org/abs/2606.04834"
+    },
+    {
+      "award": "Best Paper Runner-up",
+      "title": "Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks",
+      "authors": "Margalit Glasgow, Joan Bruna",
+      "url": "https://arxiv.org/abs/2605.22010"
+    },
+    {
+      "award": "Best Paper Runner-up（Evaluations & Datasets）",
+      "title": "Are Evaluation Outcomes Artifacts of Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies",
+      "authors": "Nicole Meister, Hannah Cha, Mohammed Alsobay ほか"
+    },
+    {
+      "award": "Best Paper Runner-up（Evaluations & Datasets）",
+      "title": "HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation",
+      "authors": "Jaehwi Song, Suchae Jeong, Byeongguk Jeon, Sungdong Kim, Hyungmok Son, Kimin Lee",
+      "url": "https://arxiv.org/abs/2606.31682"
+    },
+    {
+      "award": "Test of Time",
+      "title": "Equality of Opportunity in Supervised Learning",
+      "authors": "Moritz Hardt, Eric Price, Nathan Srebro",
+      "url": "https://arxiv.org/abs/1610.02413"
+    }
+  ],
+  "featured": [
+    {
+      "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+      "award": "Best Paper",
+      "authors": ["Boxin Wang", "Chankyu Lee", "Nayeon Lee", "Sheng-Chieh Lin", "Wenliang Dai", "Yang Chen", "Yangyi Chen", "Zihan Liu", "Zhuolin Yang", "Mohammad Shoeybi", "Bryan Catanzaro", "Wei Ping"],
+      "url": "https://arxiv.org/abs/2512.13607"
+    },
+    {
+      "title": "Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale",
+      "award": "Best Paper",
+      "authors": ["Shashaank Aiyer", "Yishay Mansour", "Shay Moran", "Han Shao", "Tom Waknine"],
+      "url": "https://arxiv.org/abs/2605.13684"
+    },
+    {
+      "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
+      "award": "Best Paper",
+      "authors": ["N. Alex Cayco-Gajic", "Arthur Pellegrino"],
+      "url": "https://arxiv.org/abs/2603.28764"
+    },
+    {
+      "title": "Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling",
+      "award": "Best Paper",
+      "authors": ["Timm Haucke", "Lauren Harrell", "Justin Kay", "Mary K. Clapp", "Sara Beery"],
+      "url": "https://arxiv.org/abs/2609.25657"
+    }
+  ],
+  "sources": [
+    { "title": "NeurIPS 2026 Best Paper Awards（公式ブログ）", "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" },
+    { "title": "NeurIPS 2026 Test of Time Paper Award（公式ブログ）", "url": "https://blog.neurips.cc/2026/12/12/neurips-2026-test-of-time-paper-award/" },
+    { "title": "Reflections on the NeurIPS 2026 Main Track Review Process（公式ブログ・投稿数と採択数）", "url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/" },
+    { "title": "Reflections on the NeurIPS 2026 Evaluations & Datasets Track（公式ブログ）", "url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/" },
+    { "title": "NeurIPS 2026 Invited Speaker Topics（公式ブログ）", "url": "https://blog.neurips.cc/2026/10/25/neurips-2026-invited-speaker-topics/" },
+    { "title": "NeurIPS 2026（公式サイト・会場）", "url": "https://neurips.cc/Conferences/2026" }
+  ],
+  "unreachable": [
+    "参加者数は公式ページで確認できなかったため省略しています",
+    "Paper Digest の被引用数集計に2026年の回がまだ無いため、注目論文は受賞論文（メイントラックの最優秀論文4本）だけにしています",
+    "次点「Are Evaluation Outcomes Artifacts of Design Choices?」は arXiv で原題が一致する論文を見つけられなかったため URL を付けていません"
+  ]
+}
