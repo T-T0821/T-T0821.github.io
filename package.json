@@ -21,6 +21,8 @@
     "digest:paper": "NODE_USE_ENV_PROXY=1 node scripts/digest/paper.mjs",
     "conf:due": "node scripts/conferences/due.mjs",
     "conf:ochiai": "NODE_USE_ENV_PROXY=1 node scripts/conferences/ochiai.mjs",
+    "conf:ochiai:apply": "node scripts/conferences/ochiai.mjs --apply",
+    "conf:ochiai:cli": "NODE_USE_ENV_PROXY=1 node scripts/conferences/ochiai.mjs --cli",
     "conf:render": "node scripts/conferences/render.mjs"
   }
 }
