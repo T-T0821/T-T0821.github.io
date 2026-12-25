@@ -15,7 +15,10 @@ NeurIPS・ICML・ICLR・AAAI・IJCAI・CVPR・ICCV・ECCV・ACL・EMNLP・KDD・
 ## コマンド
 
 - `npm run conf:due` … やることの一覧。終了コード 3 なら何もしなくてよい（ネットワーク不要）
-- `npm run conf:ochiai` … `featured` のうち落合フォーマットが未作成の論文を、arXiv 本文と claude CLI で作る
+- `npm run conf:ochiai` … `featured` のうち落合フォーマットが未作成の論文について、要約の依頼を
+  `.digest/conferences/<会議>-<年>-<arXiv ID>.task.md` に書き出す（本文は同じ名前の `.fulltext.txt`）。claude CLI は使わない
+- `npm run conf:ochiai:apply` … Claude が書いた `.digest/conferences/*.summary.json` を `data/conferences/<会議>/<年>.json` に取り込む
+- `npm run conf:ochiai:cli` … ログイン済みの claude CLI で一括作成する（手元で実行するとき用）
 - `npm run conf:render` … JSON から Markdown を作り直す
 
 ## 週1回の定期タスクの手順
@@ -27,8 +30,13 @@ NeurIPS・ICML・ICLR・AAAI・IJCAI・CVPR・ICCV・ECCV・ACL・EMNLP・KDD・
 3. 「まとめを作成」: 下の情報源を WebSearch / WebFetch で確認し、`data/conferences/<会議>/<年>.json` を書く。
    受賞発表がまだ公開されていなければ作らずに次週へ回す。
 4. `overviews.json` の該当会議の `summary`・`trends`・`implications` に新しい回を反映する。
-5. `npm run conf:ochiai` → `npm run conf:render` → `npm run docs:build` が通ることを確認して、
-   `data/conferences` と `docs/conferences` をコミットし main に push する。
+5. 落合フォーマット（定期実行の環境では claude CLI にログインしていないので、週刊ダイジェストと同じく要約は実行中の Claude が書く）:
+   1. `npm run conf:ochiai` で依頼ファイルを書き出す。
+   2. `.digest/conferences/` にある `*.task.md` ごとに、指示どおり `*.summary.json` を書く。
+      1 ファイルずつサブエージェントに任せてよい（並列可）。依頼ファイルと本文テキストにある情報だけを根拠にし、記憶や推測で補わない。
+   3. `npm run conf:ochiai:apply` で取り込む。
+6. `npm run conf:render` → `npm run docs:build` が通ることを確認して、
+   `data/conferences` と `docs/conferences` をコミットし main に push する（`.digest/` はコミットしない）。
 
 ### 注目論文の選び方（featured）
 
@@ -65,7 +73,7 @@ NeurIPS・ICML・ICLR・AAAI・IJCAI・CVPR・ICCV・ECCV・ACL・EMNLP・KDD・
   "featured": [{                                            // 注目論文 5本前後（下の「注目論文の選び方」）
     "title": "原題", "award": "Best Paper",                 // 受賞していない論文は award の代わりに "selection"
     "authors": ["..."], "url": "https://arxiv.org/abs/XXXX.XXXXX"
-    // "titleJa"・"why"・"ochiai" は書かなくてよい。npm run conf:ochiai が論文本文から作る
+    // "titleJa"・"why"・"ochiai" は書かなくてよい。conf:ochiai → 要約 → conf:ochiai:apply で作る
   }],
   "sources": [{ "title": "出典名", "url": "https://..." }],
   "unreachable": ["確認できなかった情報と理由"]

@@ -103,35 +103,177 @@
     {
       "title": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
       "award": "Best Paper",
-      "authors": ["Boxin Wang", "Chankyu Lee", "Nayeon Lee", "Sheng-Chieh Lin", "Wenliang Dai", "Yang Chen", "Yangyi Chen", "Zihan Liu", "Zhuolin Yang", "Mohammad Shoeybi", "Bryan Catanzaro", "Wei Ping"],
-      "url": "https://arxiv.org/abs/2512.13607"
+      "authors": [
+        "Boxin Wang",
+        "Chankyu Lee",
+        "Nayeon Lee",
+        "Sheng-Chieh Lin",
+        "Wenliang Dai",
+        "Yang Chen",
+        "Yangyi Chen",
+        "Zihan Liu",
+        "Zhuolin Yang",
+        "Mohammad Shoeybi",
+        "Bryan Catanzaro",
+        "Wei Ping"
+      ],
+      "url": "https://arxiv.org/abs/2512.13607",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "汎用推論モデルを強化学習（RL）で訓練するための手法 Cascade RL を提案し、指示応答モードと深い思考モードの両方で動作するモデル Nemotron-Cascade（8B・14B）を構築した。異なるドメインのプロンプトを混ぜて一度に学習する代わりに、ドメインごとの RL を順番に行う。",
+        "novelty": "汎用推論の RL ではドメインごとに応答長や検証コストが大きく異なり、インフラが複雑になり学習も遅くなるという問題を、ドメイン別の逐次 RL によって工学的な複雑さを下げつつ解決した点が新しい。最初に RLHF を行うと選好の最適化にとどまらず推論能力も高まること、後続のドメイン別 RLVR の段階が先の段階で得た性能をほとんど損なわず、むしろ向上させる場合もあることを示した。",
+        "method": "Qwen3-8B-Base と Qwen3-14B-Base に対し、まず 2 段階の SFT（16K トークンと 32K トークン、主に DeepSeek-R1-0528 と DeepSeek-V3-0324 が生成した応答を使用）を行い、思考モードと非思考モードは各ユーザーターンに付ける /think・/no_think フラグで切り替える。その後、RLHF（報酬モデルによる）→ 指示追従 RL → 数学 RL（ルールベース検証）→ コード RL（実行ベース検証）→ SWE RL の順にドメイン別 RL を行う。RLHF を最初に置くのは、冗長さや繰り返しを減らして 64K の生成予算内での推論を助けるためとしている。RL は GRPO を厳密なオンポリシー更新で用い、KL 項を除いて、グループ正規化アドバンテージとトークン単位の損失を使う REINFORCE 形式にしている。",
+        "validation": "MMLU、MMLU-Pro、GPQA-Diamond、ArenaHard、IFEval、IFBench、AIME 2024/2025、LiveCodeBench（LCB）v5/v6、LCB Pro、SWE-bench Verified（Agentless）、BFCL V3 で評価した。Nemotron-Cascade-14B-Thinking は LCB v6 で SFT 後の 63.1 から 74.6 に、AIME 2025 で 83.3 に達し、LCB 系の各分割で DeepSeek-R1-0528（LCB v6 で 73.3）を上回った。8B モデルも LCB v5 で 59.2 から 74.3 に向上し、671B の DeepSeek-R1-0528 に匹敵したほか、14B モデルは IOI 2025 で銀メダル相当の成績を得たと報告している。",
+        "discussion": "計算資源の制約から、14B では統合モデル（思考・非思考の両モード）を訓練せず、思考モデルだけを訓練している。SWE の評価は簡略化した Agentless 設定で行っており、BFCL V3 などでは一部のベースラインを下回る結果もある。",
+        "next": [
+          {
+            "title": "AceReason-Nemotron (Chen et al., 2025b)",
+            "reason": "数学やコードの推論を強化学習で伸ばす同系統の先行研究で、本研究のドメイン別 RL の背景を理解するのに役立つ。"
+          },
+          {
+            "title": "DeepSeek-R1 (Guo et al., 2025)",
+            "reason": "本研究が SFT データの生成や性能比較に使っている推論モデルで、比較の基準を理解するのに必要。"
+          },
+          {
+            "title": "GRPO (Shao et al., 2024)",
+            "reason": "本研究の RL の基盤となる学習目的 GRPO を提案した文献で、Cascade RL の各段階の学習方法を理解するのに役立つ。"
+          }
+        ]
+      },
+      "titleJa": "Nemotron-Cascade：汎用推論モデルのためのカスケード型強化学習のスケーリング",
+      "why": "ドメインごとに強化学習を順番に行う「Cascade RL」で、指示応答モードと深い思考モードの両方を備えた推論モデル Nemotron-Cascade を構築した研究。14B モデルが SFT の教師である DeepSeek-R1-0528 を LiveCodeBench で上回り、IOI 2025 で銀メダル相当の成績を得たと報告しており、学習レシピとデータレシピも公開するとしている。"
     },
     {
       "title": "Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale",
       "award": "Best Paper",
-      "authors": ["Shashaank Aiyer", "Yishay Mansour", "Shay Moran", "Han Shao", "Tom Waknine"],
-      "url": "https://arxiv.org/abs/2605.13684"
+      "authors": [
+        "Shashaank Aiyer",
+        "Yishay Mansour",
+        "Shay Moran",
+        "Han Shao",
+        "Tom Waknine"
+      ],
+      "url": "https://arxiv.org/abs/2605.13684",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "有界な実数値関数クラスにおいて、一様収束・学習可能性・fat-shattering次元がどのスケールで対応するかを最適な形で特定した研究です。スケールγでの一様収束、γ/2での学習可能性、γより大きい全スケールでのfat-shattering次元の有限性が同値であることを示しました。さらにその応用として、有界な積分確率距離（IPM）の評価可能性に関する二分法を与えています。",
+        "novelty": "従来の Bartlett と Long の結果に残っていた乗法的な因子2のスケールのずれを取り除き、最適スケールでの同値性を得た点が新しいところです。サンプル複雑度もおよそ Õ(d/ε²)（d = fat_γ(F)）となり、Long による Õ(d/ε³) を改善しています。加えて、経験的計量エントロピーをスケールごとに Θ(n)、O(log² n)、O(log n) の3つの領域に分類し、その多くがタイトであることを示しました。",
+        "method": "中心となる技術は、パッキング数を経由せずに経験的ℓ∞被覆数を直接上から抑える補題で、N(F, γ/2+ε, n) ≤ n^{14d log(2R/ε) log n} を与えます。被覆の構成には部分概念クラスの曖昧性解消（Alon ら 2022）を用い、スケールを半分にするごとに被覆サイズが n^{O(d log n)} 倍になる形で議論を進めます。一様収束は対称化と McDiarmid の不等式で経験的エントロピーの評価に帰着させ、学習可能性は Bartlett と Long の議論を応用した被覆ベースの ERM 型の議論から導きます。O(log n) の領域では、Moran と Yehudayoff (2016) を応用した近似サンプル圧縮スキーム（ミニマックスとスパース化、双対クラスの一様収束を利用）を用いています。",
+        "validation": "実験はなく、すべて理論（定理と証明）で示されています。γ* = inf{γ : fat_γ(F) < ∞} として、エントロピーは γ < γ*/2 で Θ(n)、γ*/2 < γ ≤ 2γ* で O(log² n)、γ > 2γ* で O(log n) となり、O(log² n) の領域には Ω(log^{2−o(1)} n) の下界を持つクラスが存在するなどタイト性も示されています。IPM については、全スケールで fat-shattering 次元が有限なら推定可能（したがって強く評価可能）、そうでなければ係数 c < 3 では弱い評価もできず、3-弱評価可能性は常に成り立つという二分法を証明しました。",
+        "discussion": "定理1のサンプル複雑度に残る対数因子の除去、γ* < γ ≤ 2γ* の中間領域でのエントロピーの完全な特徴付け、γ = γ*/2 ちょうどでの振る舞い（いくつかの例のみ）、他のℓ_p距離での fat-shattering と被覆数の最適な関係は未解決とされています。有限領域での弱評価・強評価の定量的なサンプル複雑度、特に強評価可能性が推定可能性と同じサンプル複雑度になるかも未解決の課題として挙げられています。",
+        "next": [
+          {
+            "title": "Prediction, learning, uniform convergence, and scale-sensitive dimensions",
+            "reason": "本論文が因子2のギャップを解消して改善した先行結果であり、学習可能性の議論の土台にもなっているためです。"
+          },
+          {
+            "title": "A theory of PAC learnability of partial concept classes",
+            "reason": "被覆数の直接評価に用いられた部分概念クラスの曖昧性解消の手法の出典であるためです。"
+          },
+          {
+            "title": "A theoretical framework for statistical evaluability of generative models",
+            "reason": "同じ著者らによる生成モデルの統計的評価可能性の枠組みで、本論文のIPMに関する二分法の背景を理解できるためです。"
+          }
+        ]
+      },
+      "titleJa": "スケール感応型シャタリング：最適スケールにおける学習可能性と評価可能性",
+      "why": "有界な実数値関数クラスについて、スケールγでの一様収束、スケールγ/2での不可知学習可能性、γより大きい全スケールでのfat-shattering次元の有限性が同値であることを示し、PAC学習の基本定理のスケール感応版を確立した理論研究です。Anthony と Bartlett が Phil Long に帰した因子2のギャップを解消し、生成モデル評価に関わる積分確率距離（IPM）の評価可能性にも応用している点で注目されます。"
     },
     {
       "title": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
       "award": "Best Paper",
-      "authors": ["N. Alex Cayco-Gajic", "Arthur Pellegrino"],
-      "url": "https://arxiv.org/abs/2603.28764"
+      "authors": [
+        "N. Alex Cayco-Gajic",
+        "Arthur Pellegrino"
+      ],
+      "url": "https://arxiv.org/abs/2603.28764",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "ニューラルネットワークの表現を入力多様体から隠れ層への写像とみなし、その内在的な幾何（引き戻し計量）を比較する類似度指標「metric similarity analysis（MSA）」を提案した。CKA・RSA・CCA・Procrustesなどの既存手法が状態空間での外在的な幾何を比べるのに対し、計算を反映する内在的な幾何を比べる数学的な枠組みを示した。",
+        "novelty": "平面とスイスロールのように状態空間では大きく異なって見えても内在的な幾何が同じ場合（およびその逆）を区別できる点が新しい。比較したSPD行列の距離（AIRM、Hilbert計量、Procrustes、RSA）の中で、スケール不変・有界・内在的のすべてを満たすのはスペクトル比に基づくMSAだけである。さらに、RBFカーネルのCKAが極限では2つの計量の算術平均を積分したものに相当し、異方的な情報を失うことを理論的に示した。",
+        "method": "隠れ層への写像のヤコビアンJから引き戻し計量G(p)=JᵀJを求め、2つの計量の一般化固有値の最大値λ₁と最小値λ_mからスペクトル比距離d_SR=1−√(λ_m/λ₁)を定義する。これはHilbert射影計量の有界で単調な再パラメータ化（d_SR=1−exp(−d_H/2)）であり、擬距離かつスケール不変であることを証明した。MSAはd_SRを入力多様体上で体積正規化して積分したもので、キュバチャまたはモンテカルロで推定する。状態空間の直交回転・局所座標の取り替え・共形変換に対する不変性や推定の安定性を示し、入力に時間を加えた入力-時間多様体で動力学を、Fisher-Rao計量で統計多様体（情報幾何）を比較できるよう拡張している。",
+        "validation": "2次元多様体を分類する1隠れ層tanhネットワークでは、PCAやProcrustesがrichとlazyの学習領域をほぼ同じとみなす一方、MSAはシード間のばらつきより低い類似度を示し、タスク・学習領域・シードの階層的な違いも反映した（CCAやRSAはこの階層を捉えられなかった）。トーラス上の2つの角度入力を記憶する作業記憶タスクでは、MSAがRNNと状態空間モデルをシードをまたいで分け、学習済みと未学習のモデルも区別したが、RSAやDSAには取り違えが見られた。StableDiffusionXLで4つのテキスト埋め込みを双線形補間して作った統計多様体では、拡散の時間とガイダンスの強さに応じて情報幾何が系統的に変わることを示した。本文にはMSAの具体的な数値は示されておらず、結果は図で報告されている。",
+        "discussion": "MSAはネットワークの関数そのものを必要とするため、活性をパラメトリックモデルで当てはめる必要があり、通常は密なサンプリングが要る。また入力多様体が十分に特徴づけられている必要があり、視覚入力のような高次元で未知の多様体には適用が難しく、1次元多様体ではスケールしか存在しないため情報が得られない。今後は学習中の内在的な幾何の変化の追跡、他のSPD類似度への拡張、出力空間と潜在表現の引き戻し計量の比較などが挙げられている。",
+        "next": [
+          {
+            "title": "Similarity of neural network representations revisited",
+            "reason": "本論文が主要な比較対象とし、極限での対応関係を理論的に示したCKAの原論文だから。"
+          },
+          {
+            "title": "Beyond geometry: Comparing the temporal structure of computation in neural circuits with dynamical similarity analysis",
+            "reason": "RNNと状態空間モデルの比較で対比されたDSAを提案した論文で、動力学に基づく比較との違いを理解できるから。"
+          },
+          {
+            "title": "Principles of Riemannian geometry in neural networks",
+            "reason": "MSAの基盤となるニューラルネットワークの引き戻し計量の考え方の出発点だから。"
+          }
+        ]
+      },
+      "titleJa": "リーマン多様体・統計多様体上のニューラル表現に対する幾何を考慮した類似度指標",
+      "why": "CKAやRSAなど既存の表現類似度指標が状態空間での外在的な幾何しか比べていない点を指摘し、リーマン幾何に基づいて表現の内在的な幾何を比べる指標MSAを提案した研究です。rich/lazy学習の区別、RNNと状態空間モデルの比較、拡散モデルの情報幾何の解析に適用し、既存指標では捉えられない違いを示しており、NeurIPS 2026でBest Paperに選ばれています。"
     },
     {
       "title": "Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling",
       "award": "Best Paper",
-      "authors": ["Timm Haucke", "Lauren Harrell", "Justin Kay", "Mary K. Clapp", "Sara Beery"],
-      "url": "https://arxiv.org/abs/2609.25657"
+      "authors": [
+        "Timm Haucke",
+        "Lauren Harrell",
+        "Justin Kay",
+        "Mary K. Clapp",
+        "Sara Beery"
+      ],
+      "url": "https://arxiv.org/abs/2609.25657",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "機械学習分類器のスコアを占有モデル（環境条件のもとで種がどこに生息するかを推定するモデル）に組み込み、専門家がレビューすべきサンプルを下流の生態学的分析に対する期待情報利得で選ぶ手法 ACORN（Active Continuous-Score Occupancy Modeling）を提案した。ML ラベルの誤りが占有推定や共変量との関係を歪めるため大量の人手レビューが行われている現状に対し、レビュー対象の選び方を最適化する。",
+        "novelty": "既存の連続スコア占有モデルはスコアのパラメータと生態学的パラメータを同時に推定するため、スコアモデルの誤指定時にフィードバックループが生じうるが、ACORN はスコアの較正を占有尤度から切り離し、較正から占有への一方向にだけ情報を流す。さらにレビュー方針を、BALD のような予測困難なラベルの選択ではなく、占有確率や係数といった生態学的な推定対象に限定した期待情報利得（Target EIG）で定式化した点が新しい。",
+        "method": "サイトの占有と各反復調査での検出をそれぞれロジスティック回帰でモデル化したベルヌーイ占有モデルを用い、分類器スコアは真の検出・非検出ごとの2つの正規分布で表す。各レビューラウンドでスコアとレビュー済みラベルのみから較正を推定し、スコアを較正事後分布で平均した対数ベイズ因子に変換して未レビュー反復の検出対数オッズに加え、レビュー後は専門家ラベルで置き換える。レビュー対象はベイズ実験計画として、サイト占有確率および占有・検出係数のエントロピー削減の期待値（Target EIG）で選び、エントロピーは事後サンプル上のガウス近似で推定し、仮想ラベルごとに既存サンプルを再重み付けすることで候補ごとの再フィットを避ける。",
+        "validation": "Perch v2 の出力を用いた森林音響データ（上位50種の鳥類）と、SpeciesNet の出力を用いた iWildCam 2022 カメラトラップデータ（上位25種）で、全正解ラベルで当てはめたオラクルとの占有・順位相関・共変量結論の一致度を評価した。レビュー前の平均一致度は、レビュー済みのみのベルヌーイモデルから切り離し型連続スコアモデルへの変更で音響 0.434→0.693、カメラトラップ 0.232→0.623 に向上し、Target EIG は特に低〜中予算で最も速く収束した。4つの閾値すべてを満たすのに必要なレビュー数は1種あたり音響 75件・カメラトラップ 50件で、切り離し型 max-score 方針の 175件・125件より少なく、推定レビュー時間は全件レビュー比で音響 217.0→12.5時間、カメラトラップ 125.4→3.5時間に削減された。",
+        "discussion": "停止基準は収束診断ではなく意思決定問題として扱うべきとし、保守的な閾値はオラクルとの不一致を減らす一方、積極的な閾値は係数や検出に関する結論が安定する前に止まりうるというトレードオフを示した。今後の課題として、複数種や空間にまたがるレビュー労力の配分、分類器のファインチューニングと下流モデルへの証拠提供の間の労力配分、オラクル解への収束保証の理論化を挙げている。",
+        "next": [
+          {
+            "title": "Prediction-powered inference",
+            "reason": "ML 予測と少数の正解ラベルを組み合わせて統計的推論を行う枠組みで、本論文が関連研究として位置づける予測を用いた推論の基礎を押さえられる。"
+          },
+          {
+            "title": "Bayesian active learning for classification and preference learning",
+            "reason": "本論文が比較対象とし、生態学的推論に役立たない難しいラベルを選びがちだと論じる BALD の原典である。"
+          },
+          {
+            "title": "Occupancy models for data with false positive and false negative errors and heterogeneity across sites and surveys",
+            "reason": "偽陽性・偽陰性を含む検出データを扱う占有モデルで、ML ラベルの誤りを占有モデルでどう扱うかの背景を理解できる。"
+          }
+        ]
+      },
+      "titleJa": "AI支援型生物多様性調査のための重点レビュー：能動的連続スコア占有モデリング（ACORN）",
+      "why": "カメラトラップや音響録音の機械学習ラベルを専門家がどれから確認すべきかを、分類精度ではなく下流の生態学的推論への情報利得で選ぶ手法 ACORN を提案した研究です。全件を人手でラベル付けした場合に近い結論を、非重点的なレビューよりはるかに少ない専門家レビューで得られることを示しており、限られたレビュー予算での ML 支援ワークフローの設計指針として注目されます。"
     }
   ],
   "sources": [
-    { "title": "NeurIPS 2026 Best Paper Awards（公式ブログ）", "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" },
-    { "title": "NeurIPS 2026 Test of Time Paper Award（公式ブログ）", "url": "https://blog.neurips.cc/2026/12/12/neurips-2026-test-of-time-paper-award/" },
-    { "title": "Reflections on the NeurIPS 2026 Main Track Review Process（公式ブログ・投稿数と採択数）", "url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/" },
-    { "title": "Reflections on the NeurIPS 2026 Evaluations & Datasets Track（公式ブログ）", "url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/" },
-    { "title": "NeurIPS 2026 Invited Speaker Topics（公式ブログ）", "url": "https://blog.neurips.cc/2026/10/25/neurips-2026-invited-speaker-topics/" },
-    { "title": "NeurIPS 2026（公式サイト・会場）", "url": "https://neurips.cc/Conferences/2026" }
+    {
+      "title": "NeurIPS 2026 Best Paper Awards（公式ブログ）",
+      "url": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
+    },
+    {
+      "title": "NeurIPS 2026 Test of Time Paper Award（公式ブログ）",
+      "url": "https://blog.neurips.cc/2026/12/12/neurips-2026-test-of-time-paper-award/"
+    },
+    {
+      "title": "Reflections on the NeurIPS 2026 Main Track Review Process（公式ブログ・投稿数と採択数）",
+      "url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/"
+    },
+    {
+      "title": "Reflections on the NeurIPS 2026 Evaluations & Datasets Track（公式ブログ）",
+      "url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-evaluations-datasets-track/"
+    },
+    {
+      "title": "NeurIPS 2026 Invited Speaker Topics（公式ブログ）",
+      "url": "https://blog.neurips.cc/2026/10/25/neurips-2026-invited-speaker-topics/"
+    },
+    {
+      "title": "NeurIPS 2026（公式サイト・会場）",
+      "url": "https://neurips.cc/Conferences/2026"
+    }
   ],
   "unreachable": [
     "参加者数は公式ページで確認できなかったため省略しています",
