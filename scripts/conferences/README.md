@@ -18,7 +18,8 @@ NeurIPS・ICML・ICLR・AAAI・IJCAI・CVPR・ICCV・ECCV・ACL・EMNLP・KDD・
 - `npm run conf:ochiai` … `featured` のうち落合フォーマットが未作成の論文について、要約の依頼を
   `.digest/conferences/<会議>-<年>-<arXiv ID>.task.md` に書き出す（本文は同じ名前の `.fulltext.txt`）。claude CLI は使わない
 - `npm run conf:ochiai:apply` … Claude が書いた `.digest/conferences/*.summary.json` を `data/conferences/<会議>/<年>.json` に取り込む
-- `npm run conf:ochiai:cli` … ログイン済みの claude CLI で一括作成する（手元で実行するとき用）
+- `npm run conf:ochiai:cli` … ログイン済みの claude CLI で一括作成する（手元で実行するとき用）。
+  CLI が見つからないかログインしていないときは、collect / apply の手順を案内して終了する
 - `npm run conf:render` … JSON から Markdown を作り直す
 
 ## 週1回の定期タスクの手順

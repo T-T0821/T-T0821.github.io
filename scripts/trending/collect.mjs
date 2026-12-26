@@ -2,8 +2,8 @@
 // 直近 1 週間でスターが急増している OSS を Trendshift から収集し（毎週日曜に実行）、
 // 日本語の技術要約を作成して docs/trending/YYYY-MM-DD.md に出力する。
 //
-// 使い方: node scripts/trending/collect.mjs            収集から要約まで（ログイン済みの claude CLI が必要）
-//         node scripts/trending/collect.mjs --collect  収集だけして .digest/<DATE>/trending.task.md を書き出す
+// 使い方: node scripts/trending/collect.mjs [--collect]  収集だけして .digest/<DATE>/trending.task.md を書き出す（既定）
+//         node scripts/trending/collect.mjs --cli      収集から要約まで（ログイン済みの claude CLI が必要）
 //         node scripts/trending/collect.mjs --apply    .digest/<DATE>/trending.summary.md からページを作る
 //         node scripts/trending/collect.mjs --render-only
 //           保存済みの data/trending/*.json から Markdown だけを作り直す（収集・要約はしない）

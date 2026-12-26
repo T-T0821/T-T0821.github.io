@@ -26,13 +26,12 @@ concurrency:
 jobs:
   # Build job
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          # workflow_run 時も自動コミット後の最新 main をビルドする
+          # 手動実行（workflow_dispatch）をどのブランチから起動しても main を公開する
           ref: main
           fetch-depth: 0 # Not needed if lastUpdated is not enabled
       # - uses: pnpm/action-setup@v4 # Uncomment this block if you're using pnpm

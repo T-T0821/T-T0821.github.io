@@ -1,0 +1,46 @@
+# プルリクエストごとに、テスト・会議ページの生成結果・サイトのビルドを確かめる
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # deploy.yml と同じ条件でビルドする（ページの更新日時に git の履歴を使うため）
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Unit tests
+        run: npm test
+      # docs/conferences/ は data/conferences/ から生成する（手で編集しない）。各回のページ（<会議>/<年>.md）は
+      # 日付に左右されないので、生成し直して差分が出ないことを確かめる。
+      # トップと会議ごとの index.md は「開催予定」「開催前です」の表示が実行日で変わるため比べない。
+      - name: Check generated conference pages
+        run: |
+          npm run conf:render
+          changed=$(git status --porcelain -- docs/conferences ':(exclude)docs/conferences/index.md' ':(exclude,glob)docs/conferences/*/index.md')
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            git --no-pager diff -- docs/conferences ':(exclude)docs/conferences/index.md' ':(exclude,glob)docs/conferences/*/index.md'
+            echo "::error::docs/conferences の各回のページが data/conferences と一致しません。npm run conf:render の結果をコミットしてください"
+            exit 1
+          fi
+      - name: Build site
+        run: npm run docs:build

@@ -10,3 +10,16 @@ updates:
    directory: "/"
    schedule:
      interval: weekly
+ - package-ecosystem: "npm"
+   directory: "/"
+   schedule:
+     interval: weekly
+   groups:
+     # マイナー・パッチ更新は 1 本の PR にまとめる（メジャー更新は個別の PR になる）
+     npm-minor-patch:
+       patterns: ["*"]
+       update-types: ["minor", "patch"]
+ - package-ecosystem: "github-actions"
+   directory: "/"
+   schedule:
+     interval: weekly

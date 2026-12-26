@@ -2,9 +2,10 @@
 // 分野別（AWS / PLC・装置設計 / 生成AI / 開発手法）の最新ニュースと論文を収集し、
 // Claude で重要なものを選んで日本語で要約し、docs/<category>/YYYY-MM-DD.md に出力する。
 //
-// 使い方: node scripts/news/collect.mjs [category ...]   （省略時は全分野。ログイン済みの claude CLI が必要）
-//         node scripts/news/collect.mjs --collect [category ...]
-//           収集だけして .digest/<DATE>/<category>.task.md（要約の依頼）を書き出す
+// 使い方: node scripts/news/collect.mjs [--collect] [category ...]   （category 省略時は全分野）
+//           収集だけして .digest/<DATE>/<category>.task.md（要約の依頼）を書き出す（既定）
+//         node scripts/news/collect.mjs --cli [category ...]
+//           収集から要約まで（ログイン済みの claude CLI が必要）
 //         node scripts/news/collect.mjs --apply [category ...]
 //           .digest/<DATE>/<category>.summary.json（Claude が書いた要約）からページを作る
 //         node scripts/news/collect.mjs --render-only [category ...]
