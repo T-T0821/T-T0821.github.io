@@ -21,13 +21,19 @@ export const DATE = process.env.DIGEST_DATE || todayJst()
 export const NOW = process.env.DIGEST_DATE ? new Date(`${DATE}T00:00:00Z`).getTime() : Date.now()
 
 /**
- * 要約の進め方。
- *   cli     … ログイン済みの claude CLI で要約まで行う（手元で `npm run digest` するとき）
- *   collect … 収集だけして .digest/<DATE>/ に要約の依頼（*.task.md）と候補データを書き出す
- *   apply   … .digest/<DATE>/ の候補データと、Claude が書いた要約（*.summary.*）からページを作る
+ * 要約の進め方。フラグなしは collect（会議まとめの conf:ochiai と同じ）。
+ *   collect … 収集だけして .digest/<DATE>/ に要約の依頼（*.task.md）と候補データを書き出す（既定、--collect）
+ *   apply   … .digest/<DATE>/ の候補データと、Claude が書いた要約（*.summary.*）からページを作る（--apply）
+ *   cli     … ログイン済みの claude CLI で要約まで行う（--cli。手元で `npm run digest:cli` するとき）
  * collect → （定期実行の Claude が要約を書く）→ apply の流れなら claude CLI のログインは不要。
  */
-export const MODE = process.argv.includes('--collect') ? 'collect' : process.argv.includes('--apply') ? 'apply' : 'cli'
+export const MODE = process.argv.includes('--collect')
+  ? 'collect'
+  : process.argv.includes('--apply')
+    ? 'apply'
+    : process.argv.includes('--cli')
+      ? 'cli'
+      : 'collect'
 export const WORK_DIR = path.join(ROOT, '.digest', DATE)
 export const workPath = name => path.join(WORK_DIR, name)
 
@@ -112,7 +118,23 @@ export function parseFeed(xml) {
   })
 }
 
-/** Claude Code CLI で 1 回だけ応答させる（ツールは無効）。ログイン済みの claude CLI が必要 */
+// claude CLI が未ログインのときの出力（例: "Not logged in · Please run /login" / "Invalid API key · Please run /login"）
+const NOT_SIGNED_IN = /please run \/login|not logged in|invalid api key|oauth token (has )?expired/i
+
+/**
+ * claude CLI が使えないときは、1 件ずつ失敗を記録して続けても意味がないので、理由と代わりの手順を出して終了する。
+ * （呼び出し側は要約ごとに例外を握りつぶしてログに出すだけなので、reject ではなくここで止める）
+ */
+function exitCliUnavailable(reason) {
+  console.error(
+    `::error::${reason}。--cli（npm run *:cli）での要約にはログイン済みの claude CLI が必要です。` +
+      'CLI なしで進めるときは collect（フラグなし / --collect）→ Claude が要約を書く → --apply の流れを使ってください' +
+      '（scripts/digest/README.md・scripts/conferences/README.md）',
+  )
+  process.exit(1)
+}
+
+/** Claude Code CLI で 1 回だけ応答させる（ツールは無効）。ログイン済みの claude CLI が必要（--cli のときだけ呼ばれる） */
 export function ask(prompt, system) {
   return new Promise((resolve, reject) => {
     const args = ['-p', '--model', MODEL, '--output-format', 'text', '--tools', '', '--no-session-persistence']
@@ -123,14 +145,21 @@ export function ask(prompt, system) {
     const timer = setTimeout(() => child.kill('SIGTERM'), 10 * 60 * 1000)
     child.stdout.on('data', d => (out += d))
     child.stderr.on('data', d => (err += d))
+    // CLI がプロンプトを読む前に終了したときの EPIPE などで落ちないようにする（結果は close で判定する）
+    child.stdin.on('error', () => {})
     child.on('error', e => {
       clearTimeout(timer)
+      if (e.code === 'ENOENT') exitCliUnavailable('claude CLI が見つかりません')
       reject(e)
     })
     child.on('close', code => {
       clearTimeout(timer)
       const text = out.trim()
-      if (code !== 0 || !text) reject(new Error(`claude CLI 失敗 (exit ${code}): ${err.trim().slice(0, 500)}`))
+      // 終了コード 0 でエラー文だけが返った場合に要約として使わないよう、短い応答もあわせて見る
+      if ((code !== 0 || text.length < 300) && NOT_SIGNED_IN.test(`${out}\n${err}`)) {
+        exitCliUnavailable('claude CLI にログインしていません')
+      }
+      if (code !== 0 || !text) reject(new Error(`claude CLI 失敗 (exit ${code}): ${(err.trim() || text).slice(0, 500)}`))
       else resolve(text)
     })
     child.stdin.end(prompt)

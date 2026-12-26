@@ -8,10 +8,15 @@
 | 進め方 | コマンド | 要約を書くのは |
 |---|---|---|
 | 定期実行（標準） | `digest:collect` → Claude が要約を書く → `digest:apply` | 定期実行のセッションの Claude 自身 |
-| 手元で一括 | `npm run digest` | ログイン済みの `claude` CLI |
+| 手元で一括 | `npm run digest:cli` | ログイン済みの `claude` CLI |
 
 定期実行の環境では `claude` CLI にログインしていないため（2026-12-06 号と 12-13 号はこれで公開できなかった）、
 定期実行は収集と描画だけをスクリプトに任せ、要約はセッションの Claude が依頼ファイルを読んで書きます。
+
+スクリプトはフラグなしで実行すると collect（収集と依頼ファイルの書き出しだけ）になり、`claude` CLI は使いません
+（会議まとめの `conf:ochiai` と同じ）。CLI で要約まで行うのは `--cli` を付けたとき（`npm run digest:cli`、
+分野ごとなら `digest:trending:cli` / `digest:news:cli`）だけです。`--cli` で CLI が見つからないかログインしていないときは、
+1 件ずつ失敗を続けずに、collect / apply の手順を案内して終了します。
 
 ## コマンド
 
