@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0 # deploy.yml と同じ条件でビルドする（ページの更新日時に git の履歴を使うため）
       - name: Setup Node
