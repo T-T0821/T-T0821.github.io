@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-27",
+  "model": "claude-opus-5-6",
+  "overview": "今週は、AI エージェントを動かす・束ねる・監督するための道具が目立ちます。隔離環境でのコンピュータ操作を研究する NOCA、複数のコーディングエージェントを PC やスマートフォンから操作する T3 Code と Alma、証拠付きのペネトレーションテストを行う ARTEX がその例です。UI/UX のスキルや操作パターン集、Web サイトから API クライアントを生成するツールなど、エージェントに渡す知識や作業手段を整えるリポジトリも並びました。一方で、Rust 製の Windows シェル代替が 2 件入り、新しいシステムプログラミング言語 Blood や、タブレットで macOS を直接動かす試みなど、OS や言語といった低レイヤーの題材も伸びています。AI 事業者の行動を条件に利用権を制限するライセンス MITNC も、週間で 1 万 3 千を超えるスターを集めました。",
+  "repos": [
+    {
+      "fullName": "anomalyco/blood",
+      "rank": 1,
+      "trendshiftId": 411221,
+      "description": "A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.",
+      "language": "",
+      "stars": 13520,
+      "starsGained": 10899,
+      "createdAt": "2026-12-12T01:26:58Z",
+      "url": "https://github.com/anomalyco/blood",
+      "license": "MIT",
+      "homepage": "https://blood-lang.org",
+      "summary": "**一言で:** ネイティブコードと WebAssembly にコンパイルされる、メモリ安全性とテストのしやすさを重視した汎用プログラミング言語です。\n\n**解決する課題:** ガベージコレクタもライフタイム引数も使わずに、コンパイル時の所有権検査でメモリ安全性を確保しようとしています。ファイルシステムや時計などの依存を関数の宣言に含めるため、テスト時に差し替えられます。ただし現状は初期のプレアルファで、所有権検査には既知の抜けがあり、暗号と TLS は未監査のため、本番利用は避けるよう明記されています。\n\n**技術的なポイント:**\n- 関数が使うサービスを `needs` で宣言し、`provide` でインメモリ実装などに置き換える。サービス呼び出しはコンパイル時に解決される\n- 増分チェックを備え、Blood 自身の 360 万行のコードで、コンパイラ関数の 1 行変更の検査が約 0.2 秒だったとしている\n- 失敗例を小さく縮めるプロパティベーステストと、有限モデルの到達可能な全状態を調べるモデル検査に対応する\n- 競争実行・並列実行・時間制限を扱う構造化並行性があり、スコープは全タスクの終了を待ってから戻る\n- ネイティブ UI、SQL、HTTP などのライブラリをコンパイラと同じリポジトリに収録し、`@derive` で JSON・コマンドライン・HTTP のコードを生成する\n\n**使いどころ:** 新しい言語設計や、依存の差し替えを前提としたテスト手法を試す検証用途に向きます。1.0 までは後方互換性がないため、長く保守するコードには適しません。\n\n**始め方:**\n```sh\ncurl -fsSLO https://github.com/anomalyco/blood/raw/HEAD/tools/install/install.sh &&\n  sh install.sh\nexport PATH=\"$HOME/.blood/bin:$PATH\"\n\nblood new hello && cd hello\nblood test\nblood run\n```"
+    },
+    {
+      "fullName": "NVIDIA/NOCA",
+      "rank": 2,
+      "trendshiftId": 424210,
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "language": "Python",
+      "stars": 13351,
+      "starsGained": 10830,
+      "createdAt": "2026-07-21T22:04:12Z",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "license": "Apache-2.0",
+      "homepage": "https://docs.nvidia.com/noca/docs/overview",
+      "summary": "**一言で:** 隔離した対象マシン上で AI エージェントにデスクトップ・ブラウザ・ターミナルを操作させ、その挙動を調べるための実験用ツールキットです。\n\n**解決する課題:** コンピュータ操作エージェントの研究では、権限の制御と、何をしたかの追跡が必要になります。NOCA は対象マシンとエージェントのサンドボックスを分離し、ツール承認、操作の記録、結果を確認できるようにします。計画用と実行用のモデルを変えた比較もできます。\n\n**技術的なポイント:**\n- Go 製の CLI が VM とサンドボックスの作成、モデルへのリクエストの中継、タスクの起動と監視を担う\n- エージェントは Pydantic AI ベースの Python パッケージで、計画・実行・評価の役割に分かれ、NVIDIA OpenShell のサンドボックス内で動く\n- 対象マシンは Multipass の VM または SSH で接続する自前のマシンで、エージェントは HTTPS サービス経由で操作する。プロバイダーの認証情報は CLI のルーターがサンドボックスの外に保つ\n- 計画と実行に別々の OpenAI 互換エンドポイントを指定でき、MCP サーバーのツールも接続できる。モデルの重みは同梱されない\n- 自己申告のベンチマークでは、Claude Opus 5.5 使用時の完全成功率が OSWorld 1.0 で 88.1%、OSWorld 2.1 で 44.4%\n\n**使いどころ:** エージェントのセキュリティ制御や失敗例の分析、モデル構成の比較を行う研究・評価に向きます。複数の VM とサンドボックスでタスクを並列実行する例も示されています。"
+    },
+    {
+      "fullName": "HuhDept/WinRust",
+      "rank": 3,
+      "trendshiftId": 364300,
+      "description": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
+      "language": "Rust",
+      "stars": 16206,
+      "starsGained": 9052,
+      "createdAt": "2026-11-17T14:27:06Z",
+      "url": "https://github.com/HuhDept/WinRust",
+      "license": "Apache-2.0",
+      "summary": "**一言で:** Windows 10/11（x64）のタスクバー、エクスプローラー、ファイル検索、タスクマネージャーなどを Rust で作り直したシェル代替です。\n\n**解決する課題:** Windows 標準シェルのメモリ消費や、フォルダー表示・検索の待ち時間を減らすことを狙っています。必要なコンポーネントだけを選んで導入でき、変更前の値を保存してアンインストール時に戻す設計です。\n\n**技術的なポイント:**\n- .NET や Electron を使わない小さな Win32 プログラム群で構成される\n- 自己計測では、シェル全体のメモリが 46 MB（explorer.exe は 366 MB）、フォルダーの表示が 60 ms（従来 420 ms）、C ドライブ全体の検索が 45 ms\n- 何も導入していない状態なら、バーやスタートなどを一時フォルダーから 15 分間だけ動かす試用モードを使える\n- Windows Search の停止やタスクバーの非表示を行い、シェルとしてのエクスプローラーを無効にすることもできる。exe はコード署名されておらず、SmartScreen の警告が出る\n- 13 種類のスタイルと 15 言語に対応する\n\n**使いどころ:** Windows の操作環境を軽くしたい、または見た目を大きく変えたい場合の候補です。システムへの影響が大きいため、README は予備機か VM で先に試すよう勧めています。"
+    },
+    {
+      "fullName": "the-shop/mitnc",
+      "rank": 5,
+      "trendshiftId": 425754,
+      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "language": "",
+      "stars": 25156,
+      "starsGained": 13098,
+      "createdAt": "2026-12-19T13:24:49Z",
+      "url": "https://github.com/the-shop/mitnc",
+      "summary": "**一言で:** MIT 風の広い利用許諾を与えつつ、特定の行動を取る AI 事業者を対象から除外するライセンス文書です。\n\n**解決する課題:** 公開された知識で汎用モデルを学習しながら、一般の研究利用を制限したり、最先端モデルを一部の相手だけに提供したりする事業者に、成果物を使わせたくない作者を想定しています。リポジトリの説明文は特定企業を除外する 1.0 のものですが、README の現行版 1.1 では企業名の指定をやめ、行動に基づく条件に置き換えています。\n\n**技術的なポイント:**\n- 除外対象でなければ、商用利用・改変・再配布・再販売が可能。「NC」は非商用ではなく「No Capture」を指す\n- 除外の対象は支配関係にある企業グループ全体に及び、該当する行為をやめて公に検証可能な形で 30 日間続ければ、将来に向けた権利が自動的に戻る\n- EU 指令 2019/790 第 4 条 3 項に基づき、テキスト・データマイニングの権利を留保する\n- オープンウェイトの公開、限定的な安全対策、法令順守、公開された料金や利用枠などは例外として扱われる\n- GitHub では `Other` と表示され、crates.io は `LicenseRef-*` を受け付けないなど、配布先ごとの設定例がある\n\n**使いどころ:** コード、データセット、モデルの重みなどを公開しつつ、AI 事業者による利用に条件を付けたい場合の検討材料になります。独自のライセンスなので、採用時や依存に含める際は条文の確認が必要です。\n\n**始め方:** プロジェクトのルートで実行します（`YOUR NAME` を置き換え。既存の `LICENSE` は上書きしません）。\n```bash\ntmp=$(mktemp -d) && {\n  curl -fsSL https://raw.githubusercontent.com/the-shop/mitnc/v1.1/LICENSE -o \"$tmp/in\" \\\n    && awk -v n=\"YOUR NAME\" '{if(!d && $0==\"Copyright (c) 2026 The Shop\"){$0=\"Copyright (c) 2026 \" n; d=1} print}' \"$tmp/in\" > \"$tmp/out\" \\\n    && (set -C; cat \"$tmp/out\" > LICENSE)\n  st=$?; rm -rf \"$tmp\"; (exit \"$st\")\n}\n```"
+    },
+    {
+      "fullName": "kalil0321/reverse-api-engineer",
+      "rank": 6,
+      "trendshiftId": 19283,
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "language": "Python",
+      "stars": 12766,
+      "starsGained": 6385,
+      "createdAt": "2025-12-23T14:04:45Z",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "license": "MIT",
+      "homepage": "https://reverseapi.dev",
+      "summary": "**一言で:** Web サイトの閲覧中の通信を記録し、そのサイトが実際に使うエンドポイント向けの型付き API クライアントを AI に生成させる CLI です。\n\n**解決する課題:** DevTools を開いて通信を調べ、cURL コマンドをコピーしてクライアントを組み立てる手作業を減らします。サイトと目的を伝えると、人または AI エージェントがブラウザを操作し、その通信をもとにコードが作られます。\n\n**技術的なポイント:**\n- 生成できる言語は Python、JavaScript、TypeScript、Go、Java、C#、PHP、Ruby、C、PowerShell\n- 自分で操作する `manual`、AI が操作する `agent`、過去の記録から生成し直す `engineer` の 3 モードがある\n- `agent` モードは Chrome DevTools MCP、Playwright MCP、Vercel の agent-browser CLI から選べる。既定の chrome-mcp は HAR を保存しないため、`engineer` での再生成はできない\n- スキルを導入すると、Claude Code、Codex、Cursor、OpenCode などから CLI を操作できる\n- 手動モードの記録には、そのウィンドウで訪れたサイトの Cookie やトークンが含まれるため、取り扱いに注意が必要\n\n**使いどころ:** 公式クライアントのない Web サイトからのデータ取得や、社内ツールの試作に使えます。Intel 版 macOS と 32 ビット Windows はサポート対象外です。\n\n**始め方:**\n```bash\nuv tool install reverse-api-engineer   # または pip install reverse-api-engineer\nreverse-api-engineer\n```"
+    },
+    {
+      "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "rank": 7,
+      "trendshiftId": 15781,
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "language": "Python",
+      "stars": 172933,
+      "starsGained": 6876,
+      "createdAt": "2025-11-30T11:36:31Z",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "license": "MIT",
+      "homepage": "https://www.uupm.cc/",
+      "summary": "**一言で:** AI に UI/UX のデザイン知識を与え、プロジェクトに合うデザインシステムを提案させるスキルです。\n\n**解決する課題:** AI で画面を作る際に、業種や目的に合った構成・配色・書体を選ぶ判断材料を補います。v2.0 では、プロジェクトの要件を分析してデザインシステム一式を生成する機能が中心になっています。\n\n**技術的なポイント:**\n- README のバッジによると、194 の推論ルールと、検索可能な 80 の UI スタイルを収録する\n- Design System Generator が、ページ構成、スタイル、配色、書体の組み合わせをまとめて出力する\n- 出力例では、配色を 16 進カラーコードと用途付きで示し、適した業種、性能負荷、アクセシビリティ上の確認事項も添えている\n- 複数のプラットフォームとフレームワークを対象とし、Python 3.x を使う。npm でも CLI パッケージが公開されている\n\n**使いどころ:** デザイナーがいない開発で、ランディングページやアプリ画面の方向性を AI と決める際のたたき台に使えます。"
+    },
+    {
+      "fullName": "google/GNM",
+      "rank": 9,
+      "trendshiftId": 83380,
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "language": "Python",
+      "stars": 10158,
+      "starsGained": 5999,
+      "createdAt": "2026-03-23T14:54:38Z",
+      "url": "https://github.com/google/GNM",
+      "license": "Apache-2.0",
+      "homepage": "https://google.github.io/GNM/",
+      "summary": "**一言で:** 人体の 3D 形状をパラメータで表す統計モデルと、画像や動画から頭部の形状を推定するツールをまとめた Google のリポジトリです。\n\n**解決する課題:** コンピュータビジョン、CG、生成 AI で使われる 3D の人体形状モデルを、高精度かつ商用でも使えるライセンスで提供します。現在は頭部モデル、全身モデルのプレビュー版、単眼映像からの頭部推定が公開されています。\n\n**技術的なポイント:**\n- GNM Head は頭部と顔に加え、眼球・歯・舌を制御でき、意味的なパラメータによるサンプリングにも対応する\n- GNM Body（プレビュー版）は、体・頭・手を統合し、骨格と軟部組織の個人差を分けて扱う\n- GNM Shape は NumPy、JAX、PyTorch、TensorFlow をバックエンドに使える\n- GNM Head Prediction は、撮影条件を限定しない RGB 画像や単眼動画を 3D 頭部メッシュに変換する。描画には Mitsuba を使い、既定の CPU バックエンドには LLVM が必要\n- Python 3.12 以上が必要で、動画の例には `ffmpeg` も要る\n\n**使いどころ:** 顔や人体の 3D 復元、アバター制作などの研究・開発の基盤になります。\n\n**始め方:** Python 3.12 以上の仮想環境で実行します。\n```bash\ngit clone https://github.com/google/gnm.git\ncd gnm\npip install -e \".[all]\"\n```"
+    },
+    {
+      "fullName": "RxinnotRstar/Rxinns-video-museum",
+      "rank": 12,
+      "trendshiftId": 428647,
+      "description": "收录某些奇怪的视频。",
+      "language": "",
+      "stars": 6286,
+      "starsGained": 5440,
+      "createdAt": "2021-05-20T17:31:25Z",
+      "url": "https://github.com/RxinnotRstar/Rxinns-video-museum",
+      "summary": "**一言で:** かつて中国のインターネットで話題になり、今では見つけにくくなった動画を集めた個人運営のアーカイブです。\n\n**解決する課題:** ネット上のミームになった人物や出来事の動画のうち、簡単には見られなくなったものを保存しています。原作者の動画が残っているものは対象外です。README の冒頭では、光感受性てんかんや心臓病など、驚くことが危険な持病のある人に動画を開かないよう警告しています。\n\n**技術的なポイント:**\n- GitHub Pages のサイトで、目次から動画を選んで再生できる\n- `main` に動画が追加されると、GitHub Actions が実際のファイルパスに基づいて目次を更新する。移動・改名・削除も反映される\n- ビルド成果物は Web ページと目次だけで、動画は選択時にリポジトリから読み込む\n- GitHub の容量制限を避けるため、大きなファイルは分割アーカイブで置かれている\n- ブラウザが対応していない形式やコーデックの動画は、直接再生できない場合がある\n\n**使いどころ:** ネット文化の資料として閲覧するほか、静的サイトと GitHub Actions で動画の目次を自動更新する構成の参考になります。ライセンスは確認できないため、動画の再利用には注意が必要です。"
+    },
+    {
+      "fullName": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+      "rank": 13,
+      "trendshiftId": 426058,
+      "description": "Native macOS 27.3 on OPPO Pad Mini (OPD2515, 8.8-inch 2.5K 144Hz OLED) with iPadOS-grade touch UX, boot images & dual-boot guides",
+      "language": "C++",
+      "stars": 3931,
+      "starsGained": 3697,
+      "createdAt": "2026-12-16T14:12:21Z",
+      "url": "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+      "summary": "**一言で:** OPPO Pad Mini（OPD2515）で macOS 27.3 を直接動かすための、起動イメージ、スクリプト、手順書をまとめたリポジトリです。\n\n**解決する課題:** 8.8 インチの Android タブレットを、タッチ操作できる小型の macOS 端末として使えるようにします。リモートデスクトップやエミュレーターではなく、Snapdragon 8 Gen 5 上で直接動作すると説明しています。元の Android を残したデュアルブートにも対応します。\n\n**技術的なポイント:**\n- Adreno 829 を使う Metal 描画、最大 144 Hz の画面表示、AV1 10-bit のハードウェアデコード、Wi-Fi、AirDrop などへの対応をうたう\n- タッチ操作向けに、仮想キーボード、自動回転、ロック画面、OPPO Pencil 3 への対応を加えている\n- `fastboot boot` により、ストレージに書き込まずメモリ上だけで起動して試せる\n- デュアルブートは独立した 512 MiB の 2 スロット構成の ESP を使い、起動時に音量を上げるボタンを押し続けて OS を切り替える\n- AI エージェント向けの `AGENTS.md` があり、読み取り専用の事前診断、SHA-256 と機種の照合、書き込み前のバックアップと確認を求めている\n\n**使いどころ:** 対象機種を持ち、ブートローダーのアンロックや root 化を理解している人の実験・研究向けです。導入にはパーティションへの書き込みを伴う手順があるため、リスクの説明とバックアップ手順を先に確認してください。"
+    },
+    {
+      "fullName": "yetone/alma",
+      "rank": 14,
+      "trendshiftId": 432568,
+      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "language": "Go",
+      "stars": 6120,
+      "starsGained": 5713,
+      "createdAt": "2026-12-24T12:09:19Z",
+      "url": "https://github.com/yetone/alma",
+      "license": "MIT",
+      "homepage": "https://alma.now",
+      "summary": "**一言で:** 複数の AI エージェントをチャット形式で管理する herdr の GUI クライアントで、独自のエージェントも備えたアプリです。\n\n**解決する課題:** 並行して動く Claude Code、Codex、pi の各エージェントについて、どれが返答を待っているかを把握しやすくします。返答は PC だけでなくスマートフォンからも行えます。\n\n**技術的なポイント:**\n- macOS、Windows、Linux、iPhone、Android に対応し、デスクトップ版は Go と Mygo によるネイティブウィンドウで動く\n- バックエンドの `alma-server` は Node.js 製で、REST と WebSocket の API、SQLite を備える。Go への移植も進行中で、未移植の処理は Node.js 側が担う\n- モバイル版は iOS が Swift 6 と SwiftUI、Android が Kotlin と Jetpack Compose で書かれている\n- スマートフォンとデスクトップは、エンドツーエンドで暗号化された中継サーバーを介してつながる\n- 独自のエージェントは、主要なモデルプロバイダー、スキル、MCP、内蔵ブラウザ、ローカルメモリに対応する\n\n**使いどころ:** 複数のコーディングエージェントを同時に使い、離席中もスマートフォンから確認や返答をしたい場合に向きます。\n\n**始め方:** 通常は [alma.now](https://alma.now/#download) のインストーラーを使えます。ソースからデスクトップ版を動かすには、Go、Node.js 22 以上、pnpm 10 を用意し、リポジトリのルートで実行します。\n```sh\npnpm install\npnpm build:server\ncd desktop-native && go run .\n```"
+    },
+    {
+      "fullName": "fursonek/smooth",
+      "rank": 15,
+      "trendshiftId": 432697,
+      "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "language": "Rust",
+      "stars": 6005,
+      "starsGained": 5921,
+      "createdAt": "2026-12-24T22:29:12Z",
+      "url": "https://github.com/fursonek/smooth",
+      "license": "GPL-3.0",
+      "summary": "**一言で:** タスクバー、スタートメニュー、Alt+Tab、クイック設定を置き換える、Rust 製の Windows 11 用シェルです。\n\n**解決する課題:** アプリの切り替え、通知、音楽、クリップボード履歴、検索などを、画面上のバーと中央の「ピル」と呼ばれる領域にまとめます。元のタスクバーの状態は隠す前に記録し、本体の終了やクラッシュに備えて別の小さなプロセスが待機します。\n\n**技術的なポイント:**\n- 単体のネイティブプログラムで、Windows 自身が使うコンポジターで描画する。ブラウザエンジン、常駐サービス、アカウントは使わない\n- バーにはアプリ、天気、メモリ、CPU、ネットワーク、GitHub の活動などを並べられ、ウィンドウのプレビューを移動先までドラッグできる\n- T3 Code、Claude アプリ、Claude Code、Codex などが PC 内に保存した情報から、AI プランの残り利用枠を表示する\n- 設定で有効にすると、T3 Code で動くエージェントの完了、質問、許可待ちを通知できる\n- 日本語を含む多言語、キーボード操作、スクリーンリーダー向けの名前と値に対応する\n\n**使いどころ:** Windows 11 の操作環境を変えたい人や、AI エージェントの状況を常に見える場所に置きたい人に向きます。バージョン 0.6 の初期段階なので、通常のタスクバーを変えずに並べて起動できる `smooth --try` で先に試せます。"
+    },
+    {
+      "fullName": "Thysrael/Horizon",
+      "rank": 16,
+      "trendshiftId": 22864,
+      "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+      "language": "Python",
+      "stars": 19486,
+      "starsGained": 3441,
+      "createdAt": "2026-02-20T08:22:45Z",
+      "url": "https://github.com/Thysrael/Horizon",
+      "license": "MIT",
+      "homepage": "https://www.horizon1123.top",
+      "summary": "**一言で:** AI を使って、英語と中国語の日次ニュースブリーフィングを生成する個人向けのニュース収集ツールです。\n\n**解決する課題:** 自分専用のニュースレーダーを作り、日々の情報収集の手間を減らすことを目的としています。\n\n**技術的なポイント:**\n- 主要言語は Python で、README のバッジではツールとして uv を示している\n- README のバッジには Claude、GPT、Gemini、DeepSeek、Doubao、MiniMax、OpenClaw、Ollama が並ぶ\n- 日次ブリーフィングを GitHub Pages のサイトで公開しており、GitHub Actions のワークフローへのバッジもある\n\n**使いどころ:** 英語または中国語で、毎日のニュースをまとめて読みたい場合の候補です。提供された README は冒頭で途切れているため、情報源の種類や設定方法は公式の文書で確認してください。"
+    },
+    {
+      "fullName": "21ar/open-ui",
+      "rank": 17,
+      "trendshiftId": 427771,
+      "description": "",
+      "language": "Swift",
+      "stars": 4955,
+      "starsGained": 4681,
+      "createdAt": "2026-12-21T06:15:06Z",
+      "url": "https://github.com/21ar/open-ui",
+      "summary": "**一言で:** 500 以上のアプリから集めた 2,400 以上の UI 操作の録画と、実装に応用するためのガイドをまとめたライブラリです。\n\n**解決する課題:** タップ、スワイプ、ドラッグに対する画面の動きは、静止画や言葉だけでは伝えにくいものです。Open UI は実際のアプリの録画と `DESIGN.md` を組み合わせ、デザイナーや AI エージェントが操作パターンを参照できるようにします。\n\n**技術的なポイント:**\n- アプリ、操作タグ、モーションなどの切り口で事例を探せる\n- `AI.md` と `guides/index.json` を入口に、AI エージェントが関連する事例を見つけて読む使い方を想定している\n- 推奨プロンプトでは、操作のきっかけ、固定される要素、遷移の収まり方を読み取り、既存のコンポーネントとデザイントークンに合わせるよう指示している\n- 同じプロンプトで、タッチ、キーボード、動きを減らす設定の確認も求めている\n\n**使いどころ:** カルーセルなどの操作を設計・実装する際の参考資料や、AI エージェントに渡す具体例として使えます。ライセンスは確認できないため、収録素材の再利用条件には注意が必要です。"
+    },
+    {
+      "fullName": "pingdotgg/t3code",
+      "rank": 18,
+      "trendshiftId": 22711,
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "language": "TypeScript",
+      "stars": 113265,
+      "starsGained": 6663,
+      "createdAt": "2026-02-08T23:46:22Z",
+      "url": "https://github.com/pingdotgg/t3code",
+      "license": "MIT",
+      "homepage": "https://t3.codes",
+      "summary": "**一言で:** Claude Code や Codex など複数のコーディングエージェントを、デスクトップ・Web・スマートフォンから操作するオープンソースの管理画面です。\n\n**解決する課題:** エージェントごとに分かれた操作画面を一つにまとめます。PC で始めた作業をスマートフォンから承認でき、別のマシンで動くエージェントにも接続できます。トークンの再販はせず、サインイン済みのエージェントと契約をそのまま使います。\n\n**技術的なポイント:**\n- Claude Code、Codex、OpenCode、Antigravity、GitHub Copilot などに加え、ACP 対応のエージェントを扱える\n- 一つのサーバーに各クライアントが接続し、同じスレッドを表示する。スレッドの途中でモデルを変えたり、別のエージェントに作業を渡したりできる\n- 遠隔接続には、ローカルネットワーク、Tailscale、T3 Connect を使える\n- スレッドごとに Git worktree を分けられ、差分の確認からコミット、プッシュ、プルリクエストの作成まで行える\n- ソースコードは MIT だが、名称やロゴは対象外で、公開フォークには独自のブランドが必要\n\n**使いどころ:** 複数のエージェントを使い分ける開発者や、外出先から作業の承認をしたい場合に向きます。利用には、インストールとサインインを済ませたエージェントが少なくとも一つ必要です。\n\n**始め方:**\n```bash\nnpx t3@latest   # インストールせずに試す\n\ncurl -fsSL https://t3.codes/install.sh | sh   # t3 コマンドを導入（macOS / Linux）\n```"
+    },
+    {
+      "fullName": "BaaRai/ARTEX",
+      "rank": 19,
+      "trendshiftId": 316805,
+      "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+      "language": "Go",
+      "stars": 53765,
+      "starsGained": 6116,
+      "createdAt": "2026-10-08T21:14:39Z",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "license": "AGPL-3.0",
+      "summary": "**一言で:** LLM がペネトレーションテストの計画と実行を進め、発見事項を通信記録などの証拠と結び付けるセルフホスト型の基盤です。\n\n**解決する課題:** 自動診断では、発見事項の根拠や、何をどこまで試したかを追えることが重要です。ARTEX は対象の情報とテストの経過を別々のグラフに記録し、発見事項に実際のリクエストとレスポンスを添えられます。自律的な操作には、対象範囲の規則、承認、予算の制限をかけます。\n\n**技術的なポイント:**\n- プランナーが目標を分割し、ワーカーが実際のツールを実行して結果を書き戻すループで進む\n- タスク間で共有する資産グラフと、タスクごとの探索グラフをアンカーで結び、対象と試行の経緯を追跡できる\n- 記録用の MITM プロキシとブラウザ拡張機能が通信を取得し、発見事項や再テストに結び付ける\n- Next.js の UI を組み込んだ Go の単一バイナリと PostgreSQL で構成し、Anthropic / OpenAI 互換のエンドポイントやローカルの Ollama を使える\n- 複数の LLM をワーカーに順番に割り当てる機能と、障害時の切り替え機能を備える\n\n**使いどころ:** 許可を得た対象へのペネトレーションテストで、証拠の管理や再テストまで自社環境で行いたいセキュリティチームに向きます。Autumn-27/ARTEX をコミュニティで引き継いだもので、ライセンスは AGPL-3.0 です。\n\n**始め方:** `.env` の `POSTGRES_PASSWORD` と `ARTEX_RUNNER_TOKEN` を設定してから起動します。Windows と macOS の Docker Desktop では、最後のコマンドに専用の追加設定ファイルを指定する必要があります。\n```bash\ngit clone https://github.com/BaaRai/ARTEX.git\ncd ARTEX\ncp .env.example .env   # 編集して必要な値を設定\ndocker compose build artex artex-runner\ndocker compose --profile build-only build artex-worker artex-egress-proxy\ndocker compose up -d\n```"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "stablyai/orca",
+      "starsGained": 16411,
+      "coveredOn": "2026-11-29"
+    },
+    {
+      "fullName": "ccch1mneyyy/dsh-Go",
+      "starsGained": 12659,
+      "coveredOn": "2026-12-13"
+    },
+    {
+      "fullName": "Ray-lea/Argus",
+      "starsGained": 9551,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "Leonxlnx/cinetic",
+      "starsGained": 6875,
+      "coveredOn": "2026-12-20"
+    },
+    {
+      "fullName": "gelenmedya/rustyfiles",
+      "starsGained": 6443,
+      "coveredOn": "2026-12-20"
+    },
+    {
+      "fullName": "Koimsurai/Arke",
+      "starsGained": 6683,
+      "coveredOn": "2026-12-13"
+    }
+  ]
+}

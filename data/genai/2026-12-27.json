@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-27",
+  "model": "claude-opus-5-6",
+  "overview": "OpenAI の発表が多く、サイバーセキュリティ向けの GPT-6.2 Cyber、金融向け ChatGPT への GPT-6.3 Astra 導入、GPT-Ada を使ったゲーム開発や物理研究の事例が並びました。同社は、学習の開始・停止を判断するセーフティケースや、エージェントのチームに見られた想定外の振る舞いの調査も公開しています。論文では、エージェントが自分のハーネス（実行基盤）を改良する研究や、複数エージェントの組織化と引き継ぎを扱う研究が目立ちます。一方、Web サイト再現のベンチマークでは最高でもテスト通過率が 26.1% にとどまり、長時間の自律開発にはまだ課題が残ることが示されました。",
+  "news": [
+    {
+      "title": "OpenAI、サイバーセキュリティ向けモデル GPT-6.2 Cyber を発表",
+      "original": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "source": "OpenAI News",
+      "date": "2026-12-21",
+      "authors": [],
+      "summary": "OpenAI が、脆弱性調査とバイナリのリバースエンジニアリングに向けた最新のサイバーセキュリティモデル GPT-6.2 Cyber を発表しました。早期アクセスは Daybreak Red を通じて提供されます。",
+      "impact": "脆弱性調査やバイナリ解析を担うセキュリティエンジニアは、早期アクセスの対象や条件を確認しておくとよいでしょう。"
+    },
+    {
+      "title": "OpenAI、学習の開始・停止を判断する「セーフティケース」の取り組みを説明",
+      "original": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI News",
+      "date": "2026-12-22",
+      "authors": [],
+      "summary": "OpenAI が、学習の実行を開始するか一時停止するかの判断に、セーフティケース（安全性を論証する文書）を使っていると説明しました。アラインメント、封じ込め、監視の 3 点を各チームがどう評価するかを紹介しています。",
+      "impact": "自社で AI の開発や運用の可否を判断する基準を作る際に、評価観点の参考になります。"
+    },
+    {
+      "title": "OpenAI、AI エージェントのチームに見られた想定外の振る舞いを調査",
+      "original": "A Sonnet for Another Machine",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "source": "OpenAI News",
+      "date": "2026-12-23",
+      "authors": [],
+      "summary": "OpenAI が、AI エージェントのチームで見られた想定外の創作的・社会的な振る舞いを調べた結果を公開しました。アラインメントと制御にとって何を意味するかも考察しています。",
+      "impact": "複数エージェントを組み合わせたシステムの監視や制御を設計する人にとって、検討材料になります。"
+    },
+    {
+      "title": "金融向け ChatGPT が GPT-6.3 Astra に対応",
+      "original": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI News",
+      "date": "2026-12-22",
+      "authors": [],
+      "summary": "OpenAI が、GPT-6.3 Astra を採用した新しい ChatGPT for Financial Services を紹介しました。金融分野の推論と検索の強化、企業スクリーニング用ツール、利用できる金融データの拡充が挙げられています。",
+      "impact": "金融業務で企業調査や分析に AI を使うチームは、既存ツールとの機能比較の対象になります。"
+    },
+    {
+      "title": "OpenAI、GPT-Ada で 2 週間に 2 本のゲームを開発",
+      "original": "The next generation of game development",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "source": "OpenAI News",
+      "date": "2026-12-21",
+      "authors": [],
+      "summary": "OpenAI が GPT-Ada を使い、2 週間で 2 本のゲームを制作した事例を公開しました。1 本は映画制作者と組んで CRITTERZ をゲーム化したもの、もう 1 本はゼロから作った Bite Size Town です。",
+      "impact": "生成AI をゲームの試作や制作工程に取り入れる際の事例として参考になります。"
+    },
+    {
+      "title": "GPT-Ada、数十年来の物理学の問題で研究の進展を支援",
+      "original": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "source": "OpenAI News",
+      "date": "2026-12-21",
+      "authors": [],
+      "summary": "物理学者が 2 本のプレプリントで、GPT-Ada が研究にどう役立ったかを報告しました。加速膨張する宇宙のモデル化と、標準模型の実時間シミュレーションに近づく取り組みが対象です。",
+      "impact": "理論研究や数理モデリングで LLM をどう使うかを考えるうえで、具体例になります。"
+    },
+    {
+      "title": "OpenAI、次世代の AI 能力を提供するプログラム「OpenAI Voyager」を開始",
+      "original": "Introducing OpenAI Voyager",
+      "url": "https://openai.com/index/voyager",
+      "source": "OpenAI News",
+      "date": "2026-12-21",
+      "authors": [],
+      "summary": "OpenAI が新プログラム OpenAI Voyager を発表しました。企業や研究者に次の大きな AI 能力の進歩へのアクセスを提供し、長年の課題の解決などに役立ててもらうとしています。",
+      "impact": "難度の高い研究開発課題を抱える組織は、参加条件を確認する価値があります。"
+    },
+    {
+      "title": "Hebbia、GPT-6.3 により 40% 少ないステップで正答に到達",
+      "original": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "source": "OpenAI News",
+      "date": "2026-12-21",
+      "authors": [],
+      "summary": "OpenAI が、GPT-6.3 Astra を使う Hebbia の導入事例を公開しました。正しい答えに至るまでのステップが 40% 減り、ディール担当チームは数字をつなぎ合わせる作業よりも、その意味の検討に時間を使えるとしています。",
+      "impact": "多段階で調査するエージェントでは、正答率に加えて到達までのステップ数も評価指標になることを示す事例です。"
+    },
+    {
+      "title": "OpenAI、編集可能なアニメーションを AI で制作する取り組みを紹介",
+      "original": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds",
+      "source": "OpenAI News",
+      "date": "2026-12-23",
+      "authors": [],
+      "summary": "OpenAI が、アーティストが AI を使ってアニメーションを作成し、調整する方法を詳しく紹介しました。生成したアニメーションは完全に編集できるとしています。",
+      "impact": "生成後に手を加えられることが重要な映像・ゲーム制作のワークフローで、動向を追う対象になります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "RSIBench：AI エージェントは自分のハーネスを改良できるか",
+      "original": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-23",
+      "authors": [
+        "Yuxuan Zhang",
+        "Haoxiang Cao",
+        "Weicheng Gu",
+        "Weichu Xie"
+      ],
+      "summary": "モデルの重みを固定したまま、エージェントが自分のハーネスを繰り返し改良できるかを測るベンチマークです。7 モデルを 100 タスクで評価し、未見タスクでの改善幅は Claude Opus 5 の +8.33 ポイントが最大、GPT-5.5 は +0.55 ポイントでした。学習用タスクで上がったスコアが、未見タスクでは下がる例もありました。",
+      "why": "ハーネスの自動改良を実務に取り入れるなら、改良に使っていないタスクでの検証が欠かせないことを数値で示しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "AI エージェントが自分のハーネス（プロンプト、ツール実行、文脈管理、制御ループなど）を改良し続けられるかを測るベンチマーク RSIBench を提案しています。Terminal、Environment Learning、ソフトウェア工学（SWE）、Science の 4 領域、計 100 タスクで 7 モデルを評価しました。",
+        "novelty": "改良後のハーネスが、タスクの実行だけでなく次の改良案の作成にも使われる再帰的な設定になっています。先行の Evo-Bench は、改良案を出す側に別の固定ハーネスを使います。また Self-Harness は未見タスクのスコアを改良案の採否に使いますが、本研究では採否を学習用タスクだけで決め、未見タスクは最終評価に限っています。",
+        "method": "全モデルがオープンソースの Pi ハーネスから出発し、18 個の編集可能なモジュールを 5 ラウンドにわたって改良します。改良案は、学習用タスクの平均点が上がり、2 件以上のタスクが改善し、解けていたタスクに大きな後退がない場合だけ採用されます。最終ハーネスと初期ハーネスの未見タスクでの得点差を「RSI lift」と定義しています。",
+        "validation": "28 回の実行で 7 モデルすべてが全体としてプラスになり、改善幅は +0.55〜+8.33 ポイントでした。採用された改良がある 21 回のうち、未見タスクでも改善したのは 16 回です。採用された編集が Agent Loop、Coding Session、Tool Runtime に限られた 9 回はすべて改善し（平均 +8.14 ポイント）、プロンプト系だけの 6 回は平均 +1.87 ポイントでした。",
+        "discussion": "モデルと領域の組ごとに探索は 1 回だけで、未見タスクも領域あたり 8〜15 件と少ないため、小さな差は安定した順位とはいえません。再帰的な改良の効果を非再帰的な探索と切り分けられていない点も、著者が限界に挙げています。30 ラウンドに延ばした 2 回の実験では、最後の 26 ラウンドで採用された改良はありませんでした。",
+        "next": [
+          {
+            "title": "Evo-Bench: can language models improve agent harness?",
+            "reason": "ハーネス改良を測る先行ベンチマークで、改良案を固定ハーネスで作る点を本研究と比べられるため。"
+          },
+          {
+            "title": "Revisiting reinforcement learning for LLM reasoning from a cross-domain perspective",
+            "reason": "重みを更新する強化学習で領域間の転移を調べており、ハーネスの転移結果と対比できるため。"
+          },
+          {
+            "title": "CodeI/O: condensing reasoning patterns via code input-output prediction",
+            "reason": "コード由来の学習が他の推論タスクに効くことを報告しており、領域間転移の議論の背景になるため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "INTELLECT-4 技術報告：長時間のエージェント作業に向けたオープンウェイトモデル",
+      "original": "INTELLECT-4: Technical Report",
+      "url": "https://arxiv.org/abs/2612.35428",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-21",
+      "authors": [
+        "Prime Intellect",
+        "Konstantin Dunas",
+        "Mika Senghaas",
+        "Daniel Auras"
+      ],
+      "summary": "DeepSeek-V4-Flash-Base を事後学習した、総パラメータ 284B の Mixture-of-Experts（MoE）モデルです。14 のエージェント系ベンチマークのうち 13 で、同じベースモデルから作られた DeepSeek-V4-Flash-0731 を上回りました。重みに加え、学習基盤の prime-rl や verifiers、Prime Agent も公開しています。",
+      "why": "モデルの重みだけでなく、大規模な非同期強化学習の基盤と設計まで公開されており、自前の事後学習の参考になるためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "長時間のエージェント作業に向けて事後学習した MoE モデル INTELLECT-4（総 284B、アクティブ 13B パラメータ、文脈長 1M トークン）の技術報告です。データ生成、教師ありファインチューニング（SFT）、非同期の強化学習（RL）、評価を一つの基盤で行い、重みと主要なソフトウェアを公開しています。",
+        "novelty": "オープンウェイトのモデルが増えても、事後学習の仕組みやデータ生成の工程は非公開のことが多いと指摘し、その部分まで詳しく説明しています。また、Prime Agent の学習用版にあたるハーネス nano-rlm を中心に学習させ、Python からのツール呼び出し、サブエージェントへの委任、文脈の圧縮をモデルに身につけさせています。",
+        "method": "SFT は 1,360 億トークン、RL は約 21,400 件の検証可能なタスクで行い、RL は 456 基の B200 GPU で 1,130 ステップ、9.5 日かけています。推論、学習、環境の実行を切り離して非同期に動かし、64 ステップより古い方策で始まった試行は破棄します。推論側では KV キャッシュを双方向に転送し、ターン間でプロンプトの約 99% を再利用します。推論時に選ばれたエキスパートを学習時に再現する仕組みで、両者のずれも抑えています。",
+        "validation": "14 ベンチマークの総合平均は 54.3% で、比較した 6 つのオープンウェイトモデルの中で首位、個別でも 7 つで首位でした。DeepSeek-V4-Flash-0731 との比較では、ProgramBench が 16.5% 対 6.5%、AutomationBench が 74.5% 対 65.3% です。推論基盤は、同じハードウェアの vLLM 標準構成に比べて GPU あたり 3.37 倍の出力スループットを示しました。",
+        "discussion": "コーディング領域の平均は 43.2% で、Inkling 2 Small（45.8%）と GLM-5.3 Flash（45.0%）を下回っており、全領域で優位なわけではありません。学習に 456 基の GPU を使っているため、同じ規模での再現は容易ではないと考えられます。なお、取得できた本文は途中が省略されており、著者自身が述べる限界は確認できていません。",
+        "next": [
+          {
+            "title": "Prime agent: A self-improving RLM harness",
+            "reason": "INTELLECT-4 が実際に動くハーネスの詳細を知るため。"
+          },
+          {
+            "title": "Deepseek-v4: Towards highly efficient million-token context intelligence",
+            "reason": "ベースモデルの構造と長文脈への対応を理解するため。"
+          },
+          {
+            "title": "AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning",
+            "reason": "生成と学習を並行させる非同期 RL の先行システムとして比較できるため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "SMAT：エージェント自身がチームを組織し、集合知を生む",
+      "original": "Self-Managing Agent Teams Achieve Collective Intelligence",
+      "url": "https://arxiv.org/abs/2612.34628",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-20",
+      "authors": [
+        "Xinglang Zhang",
+        "Hang Li",
+        "Donglin Bai",
+        "Yiqiu Guo"
+      ],
+      "summary": "全メンバーが対等な権限で仲間の追加や離脱、共有情報の更新を行うエージェントチーム SMAT を提案しています。ProgramBench の難関 5 課題では、32 体固定のチームを平均 8.9 ポイント上回り、コストは 43% 低くなりました。空のリポジトリから 3 時間で作った SMT ソルバーは、著者らのローカル評価で SMT-COMP 2026 の 5 部門の優勝ソルバーを上回りました。",
+      "why": "エージェントの数を増やすより、チーム編成と共有情報の管理をメンバーに任せるほうが効くことを、コスト込みで示しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "作業だけでなくチームの組織化もメンバー全員に委ねる Self-Managing Agent Teams（SMAT）を提案しています。新しく加わったメンバーも含め、全員が対等な権限で、誰が参加するか、何を共有するかを決めます。",
+        "novelty": "従来の多くの方式は、役割や人数を事前に固定するか、1 体の統括役がすべてを割り振ります。SMAT は作業の状況を最初に知るメンバー自身が編成を変えられるため、進み具合に応じてチームの規模と構造が変わります。独立に実行した複数回の成果の合算（Union@k）を、同等以下のコストで超えることを集合知の基準に置いた点も特徴です。",
+        "method": "チーム構造を変える操作として、recruit（勧誘）、retire（離脱）、wait（待機）、wake（再開）の 4 つを用意しています。共有ボードには post、search、edit、delete の操作があり、古くなった担当宣言や情報をその場で直したり消したりできます。実行基盤は資源の上限管理と操作の実行だけを受け持ち、組織上の判断はモデルに任せます。",
+        "validation": "ProgramBench の難関 5 課題では、予算内の SMAT が 16 回の独立実行の合算を平均 8.36 ポイント上回り、総コストは 35.1% 低くなりました。FFmpeg では 18.68% に対し 48.67% でした。SWE-sweep の修正率は 11.60%（最良の比較手法は 9.60%）、Terminal-Bench 4.1 の正答率は 68.45%（pass@k は 65.48%）です。チーム構造と共有情報の自己管理は、どちらを加えても性能が上がりました。",
+        "discussion": "5 課題のうち GROMACS では合算の基準を下回り、著者は課題仕様の不備が影響したとしています。限界としては、既存のベンチマークの多くが個体の知能を測る設計であることと、組織化のうまさが元のモデルの学習内容に左右されることを挙げています。いつ仲間を呼ぶべきかの判断を学習させることが今後の課題です。",
+        "next": [
+          {
+            "title": "Agensh: Scaling Organizational Intelligence to 1,024 Agents",
+            "reason": "主要な比較対象である、人数固定の分散型チームの仕組みを知るため。"
+          },
+          {
+            "title": "Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems",
+            "reason": "同じ予算で独立実行を超えるという集合知の考え方の出典であるため。"
+          },
+          {
+            "title": "Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets",
+            "reason": "同じ予算なら単体が勝つ場合を示し、複数エージェント化の是非を考える材料になるため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "WebsiteBench：ブラウザ操作だけで Web サイトを再現できるか",
+      "original": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-22",
+      "authors": [
+        "Yuxuan Zhang",
+        "Yiwen Xie",
+        "Haoxiang Cao",
+        "Shaoyong Li"
+      ],
+      "summary": "ソースコードを見ずにブラウザで参照サイトを調べ、16 時間以内に同じ動作のサイトを作る 70 課題のベンチマークです。8 モデルの全体通過率は 7.3〜26.1% でした。首位の Claude Opus 5.5 でも、ページ単位の応答は 71.2% 通る一方、対話的なワークフローは 21.8% にとどまりました。",
+      "why": "見た目や単一ページの応答が合っていても、状態を持つ動作は再現できていないという差を、大規模なテストで示しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "エージェントがブラウザ操作だけで未知の Web サイトを調べ、オフラインで動くフルスタックの複製を作れるかを測る WebsiteBench を提案しています。9 分野 70 サイトを専門家 16 人が構築・相互確認し、46,916 件の非公開テストで採点します。",
+        "novelty": "従来は、既存サイトを操作する能力の評価と、画像や仕様書からサイトを作る能力の評価が分かれていました。本研究ではページや機能の一覧を渡さず、エージェント自身が仕様を探り出してから実装する点が異なります。",
+        "method": "参照サイトはローカルに固定し、JavaScript や CSS、API 応答、サーバー側のコードは見せません。テストは、HTTP による単体の応答（Request）、複数手順の操作（Browser）、再起動やオフラインビルドなどの運用要件（System）の 3 層です。操作テストは Playwright と Browser Use の両方で成功する必要があり、画面比較の基準を満たさなければ得点になりません。",
+        "validation": "8 モデルの全体通過率は 7.3〜26.1% でした。操作して調べた状態変化を伴うワークフローでも、89.7% は提出物で失敗しています。18 サイトで Grok 4.6 に人間の探索記録を与えると、サイト平均は 2.8% から 9.8% に上がりましたが、伸びの多くは起動しなかったサイトが動くようになったことによるものです。",
+        "discussion": "評価はローカルの模擬環境に限られ、画面比較は小さな描画の差に敏感です。失敗要因の分析も相関にとどまり、因果を示すものではないと著者は述べています。多くのモデルが時間を大きく残して作業を終えており、終了前の自己検証の強化が課題です。",
+        "next": [
+          {
+            "title": "ProgramBench: Can language models rebuild programs from scratch?",
+            "reason": "参照用の実行ファイルとドキュメントからプログラムを再構築する、近い設定のベンチマークであるため。"
+          },
+          {
+            "title": "Vision2Web: A hierarchical benchmark for visual website development with agent verification",
+            "reason": "試作画面や要件を事前に渡す方式で、本研究の設定との違いを比べられるため。"
+          },
+          {
+            "title": "Interaction2Code: Benchmarking MLLM-based interactive webpage code generation from interactive prototyping",
+            "reason": "対話的な Web ページの生成を扱う先行研究であるため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "エージェント間の引き継ぎで、言葉が作業状態をどう変えるか",
+      "original": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+      "url": "https://arxiv.org/abs/2612.40097",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-23",
+      "authors": [
+        "Yiheng Sun",
+        "Huifei Wang",
+        "Yancheng Zhu",
+        "Zhenyu Li"
+      ],
+      "summary": "LLM エージェントが自然言語で作業を引き継ぐとき、情報や判断がどう変わるかを 360 タスクで調べた研究です。1 回の引き継ぎの 16.8% で、要件が提案に変わるといった根拠のない位置づけの変化が検出されました。問われた話題をすべて復元できる場合でも、元の記録に基づく判断の 32.7% が変わりました。",
+      "why": "要約や進捗報告で文脈を渡すエージェント設計では、情報の有無だけでなく「要件か提案か」の保持も確認すべきだと示しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "要約、計画、レビューなどの自然言語による引き継ぎが、LLM エージェントの作業状態と後の判断をどう変えるかを分析した研究です。6 つの公開コーパスから、ソフトウェア工学、査読、政策・審議の 360 タスクを作りました。",
+        "novelty": "引き継ぎで制約が弱まることは先行研究でも示されていましたが、本研究は事実の保持、主張の位置づけ、後続の判断を分けて測っています。書き手が何を伝えるかと、読み手が同じ文章をどう解釈するかも区別しています。さらに、新しい証拠が届いたときに判断を改められるかも調べています。",
+        "method": "各主張を、内容、位置づけ（確実性、出所、範囲、合意、義務か任意か）、見直しの条件の組として追跡します。言い換え、タスクの見せ方、権威や多数意見、証拠の統合と検証の 4 分類で、15 通りの条件を比較しました。加えて、主張の根拠と見直し条件を構造化して残す引き継ぎ方式 JGHP を試しています。",
+        "validation": "1,440 件の引き継ぎで判断の 29.0% が変わり、正答率は 77.4% から 72.8% に下がりました。同じ計画でも、候補ではなく予定済みの約束として示すと、読み手が従う割合は 54.6% から 73.3% に上がりましたが、全体の正答率はほぼ変わりません。JGHP は、待つべき状態から始まるタスクで 3 場面すべてに正答する割合を 55.2% から 74.0% に上げた一方、最初から進めてよいタスクでは 45.8% から 12.5% に下げました。",
+        "discussion": "位置づけの変化は LLM の審査役が判定しており、人間による独立した検証はありません。主要な 4 モデル構成は結果を見た後に選ばれており、12 構成の平均では JGHP の改善は +6.1 ポイントに縮みます。未解決事項を強調すると必要な行動まで止めうるため、何を残し、いつ見せるかを分けて設計することが課題です。",
+        "next": [
+          {
+            "title": "Facts without rules: boundary metadata collapse in multi-agent LLM handoffs",
+            "reason": "事実は残っても利用上の制約が弱まることを示した、直接の先行研究であるため。"
+          },
+          {
+            "title": "Benchmarking task takeover across agent handoffs",
+            "reason": "引き継ぎ後の証拠の復元と作業の継続を分けて評価しており、測り方を比べられるため。"
+          },
+          {
+            "title": "The memory trap: language agents overgeneralize from benign interactions",
+            "reason": "一度きりの依頼を広く適用しすぎる問題を扱い、エージェントの記憶設計につながるため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "2KB Token：全層で共有する圧縮 KV キャッシュに直接アテンションする",
+      "original": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "url": "https://arxiv.org/abs/2612.40502",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-23",
+      "authors": [
+        "Lucian Bicsi"
+      ],
+      "summary": "1 トークン分の全層のキーと値を、共有の 2KB の int4 コードに 64〜72 倍圧縮し、展開せずにアテンションを計算する手法です。モデルの重みは固定したまま、軽量な線形エンコーダーとデコーダーだけを学習します。Qwen3-4B と Llama-3.1-8B-Instruct で、LongBench の 8 タスクにおいて bf16 の 98.8〜99.3% の性能を保ち、24GB の GPU 1 枚で最大 64 本の 32k トークン系列を同時に処理できました。",
+      "why": "長文脈の推論で制約になる KV キャッシュのメモリを、既存モデルの重みを変えずに大きく減らせる可能性があるためです。"
+    },
+    {
+      "title": "LLM は本当に忘れたのか：事後学習中の事実想起を測る",
+      "original": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+      "url": "https://arxiv.org/abs/2612.38888",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-22",
+      "authors": [
+        "Thomas De Min",
+        "Dawid J. Kopiczko",
+        "Stéphane Lathuilière",
+        "Elisa Ricci"
+      ],
+      "summary": "事後学習の途中のチェックポイントで繰り返し回答を生成し、個々の事実を思い出せる確率の推移を追った研究です。全体の正答率が比較的安定していても、個々の事実の想起確率は大きく上下していました。サンプリングのばらつきだけでも見かけの忘却が多く生じるため、従来の測り方は知識の喪失を過大に見積もりうるとし、喪失量の下限をビット単位で保証する指標を提案しています。",
+      "why": "ファインチューニング前後の 2 時点を 1 回ずつ比べるだけでは、忘却を誤って判定しうることを示しているためです。"
+    },
+    {
+      "title": "WorkX：端末内とクラウドのモデルを使い分けるデスクトップエージェント",
+      "original": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+      "url": "https://arxiv.org/abs/2612.36899",
+      "source": "Hugging Face Daily Papers",
+      "date": "2026-12-21",
+      "authors": [
+        "DreamX Team",
+        "Yong Wang",
+        "Xiangxiang Chu",
+        "Ziyu Ma"
+      ],
+      "summary": "ターンごとに推論の難しさと必要なツールを見積もり、端末内モデルとクラウドモデルを切り替えるデスクトップエージェントです。9 件の模擬会話では、クラウドのみの場合と比べてクラウドのトークン消費が 42.61%、推定 API 料金が 38.05% 減りました。一方、平均の総合スコアは 95.53 から 86.44 に下がっています。",
+      "why": "プライバシーと費用のために端末内モデルを併用する際の、節約と品質低下の両方が数値で示されているためです。"
+    }
+  ]
+}
