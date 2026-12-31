@@ -3,3 +3,4 @@ docs/.vitepress/cache
 node_modules
 note-shots/
 .digest/
+.horizon/

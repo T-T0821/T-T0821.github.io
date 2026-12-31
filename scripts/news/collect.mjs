@@ -25,6 +25,7 @@ import {
 import {
   summarizeOchiai, renderOchiai, normalizeOchiai, OCHIAI_SYSTEM, OCHIAI_GUIDE, OCHIAI_JSON,
 } from '../lib/ochiai.mjs'
+import { mergeCandidates } from '../lib/horizon.mjs'
 import { FIELDS } from './fields.mjs'
 
 // 毎週日曜に実行する週刊ダイジェスト。直近 1 週間（取りこぼし防止に 1 日の余裕を持たせる）を対象にする
@@ -54,6 +55,14 @@ async function collectNews(field) {
     ),
   )
   return lists.flat().sort((a, b) => b.date - a.date)
+}
+
+// npm run horizon:fetch を先に実行してあれば、その候補（Hacker News・Reddit・ブログ）も使う。無ければ何もしない
+function horizonNews(field) {
+  return (readWork('horizon.json') || [])
+    .filter(x => x.category === field.category)
+    .map(x => ({ ...x, date: new Date(x.date) }))
+    .filter(x => within(x.date, NEWS_WINDOW_HOURS * 3600 * 1000))
 }
 
 // 検索条件に提出日の範囲を付けて、収集期間の論文だけを新しい順に取る
@@ -122,7 +131,9 @@ function buildPrompt(field, news, papers) {
     `[${prefix}${i}] ${x.title}\n出典: ${x.source} / ${x.date.toISOString().slice(0, 10)}` +
     (x.authors?.length ? ` / 著者: ${x.authors.join(', ')}` : '') +
     (x.upvotes ? ` / 注目度: ${x.upvotes}` : '') +
-    `\n概要: ${x.summary || '(なし)'}`
+    (x.score ? ` / コミュニティのスコア: ${x.score}` : '') +
+    `\n概要: ${x.summary || '(なし)'}` +
+    (x.comments?.length ? `\n読者のコメント: ${x.comments.join(' ／ ')}` : '')
   return `分野「${field.label}」の今週（直近 1 週間）のダイジェストを作ります。この分野の関心事: ${field.focus}
 
 <news>
@@ -138,6 +149,12 @@ ${papers.map((x, i) => line('p', i, x)).join('\n\n') || '(候補なし)'}
 2. papers から、この分野に関係があり実務・研究で注目すべきものを最大 ${MAX_PAPERS} 件選ぶ（関係の薄いものしかなければ 0 件でよい）。
 3. 選んだものを重要度の高い順に並べ、それぞれ日本語で要約する。
 4. 今週全体の動向を 2〜4 文でまとめる。
+
+選ぶときの基準（Horizon の採点基準をもとにしたもの）:
+- 技術的な深さ、新しさ、影響の大きさ、出典の信頼性、具体的な裏付けで判断する。大きな発表や深い技術解説を優先し、小さな定例更新や宣伝中心のものは下げる。
+- コミュニティのスコアや人気は技術的な重要さとは別に扱い、誇張された見出しは評価しない。
+- 同じ出来事を扱う候補が複数あれば、最も一次情報に近い 1 件だけを選ぶ。
+- 「読者のコメント」は個人の意見。使うときは事実と区別し、「〜という指摘がある」のように書く。概要がなくタイトルとコメントだけでは内容が分からない候補は選ばない。
 
 次の JSON だけを出力してください（コードブロックは不要）:
 {
@@ -250,9 +267,11 @@ function render(field, data) {
       lines.push(...renderOchiai(p.ochiai))
     })
   }
+  // Horizon 経由の収集元は、実際に記事を載せたものだけを挙げる
+  const sources = new Set([...field.feeds.map(f => f.name), ...news.map(n => n.source), ...field.papers.map(p => p.name)])
   lines.push(
     '::: details このページについて',
-    `${[...field.feeds.map(f => f.name), ...field.papers.map(p => p.name)].join('・')} から自動収集し、Claude（\`${data.model || MODEL}\`）が要約しています。詳細は各リンク先の一次情報を確認してください。`,
+    `${[...sources].filter(Boolean).map(sanitize).join('・')} から自動収集し、Claude（\`${data.model || MODEL}\`）が要約しています。詳細は各リンク先の一次情報を確認してください。`,
     ':::',
     '',
   )
@@ -264,7 +283,9 @@ async function collectCandidates(field) {
   for (const { data } of readRecentData(path.join(ROOT, 'data', field.category), DEDUPE_DAYS)) {
     for (const x of [...(data.news || []), ...(data.papers || [])]) seen.add(x.url)
   }
-  const news = (await collectNews(field)).filter(x => !seen.has(x.url)).slice(0, MAX_NEWS_CANDIDATES)
+  const feeds = (await collectNews(field)).filter(x => !seen.has(x.url)).slice(0, MAX_NEWS_CANDIDATES)
+  const news = mergeCandidates(feeds, horizonNews(field).filter(x => !seen.has(x.url)))
+  if (news.length > feeds.length) log(`${field.label} / Horizon: ${news.length - feeds.length} 件を追加`)
   const papers = (await collectPapers(field)).filter(x => !seen.has(x.url)).slice(0, MAX_PAPER_CANDIDATES)
   log(`${field.label}: 候補 ニュース ${news.length} 件 / 論文 ${papers.length} 件`)
   return { news, papers }
