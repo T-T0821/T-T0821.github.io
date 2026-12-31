@@ -16,6 +16,8 @@
     "digest:trending:cli": "NODE_USE_ENV_PROXY=1 node scripts/trending/collect.mjs --cli",
     "digest:news:cli": "NODE_USE_ENV_PROXY=1 node scripts/news/collect.mjs --cli",
     "digest:cli": "npm run digest:trending:cli; npm run digest:news:cli",
+    "horizon:setup": "bash scripts/horizon/setup.sh",
+    "horizon:fetch": "NODE_USE_ENV_PROXY=1 node scripts/horizon/fetch.mjs",
     "digest:pending": "node scripts/digest/pending.mjs",
     "digest:collect": "NODE_USE_ENV_PROXY=1 node scripts/trending/collect.mjs --collect; NODE_USE_ENV_PROXY=1 node scripts/news/collect.mjs --collect",
     "digest:apply": "node scripts/trending/collect.mjs --apply; node scripts/news/collect.mjs --apply",
