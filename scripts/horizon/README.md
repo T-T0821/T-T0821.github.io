@@ -1,7 +1,7 @@
 # Horizon による収集元の追加
 
 [Thysrael/Horizon](https://github.com/Thysrael/Horizon)（MIT）は、ニュースの収集・採点・要約をまとめて行うツールです。
-その Skill を `.claude/skills/horizon/` に入れてあり、週刊ダイジェストでは**収集**の部分を使っています。
+その Skill を `.claude/skills/horizon/` に入れてあり、技術ダイジェストでは**収集**の部分を使っています。
 
 ## 使い分け
 

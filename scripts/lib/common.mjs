@@ -21,6 +21,21 @@ export const DATE = process.env.DIGEST_DATE || todayJst()
 export const NOW = process.env.DIGEST_DATE ? new Date(`${DATE}T00:00:00Z`).getTime() : Date.now()
 
 /**
+ * 号の単位。既定は毎日の号（daily）。DIGEST_SPAN=weekly のときだけ、以前の毎週日曜の週刊号として集める。
+ * ページの URL（docs/<分野>/<日付>.md）はどちらも同じ形で、data/*.json の span に単位を残す
+ * （span の無い過去のデータは週刊号として描画する）。
+ */
+export const SPAN = process.env.DIGEST_SPAN === 'weekly' ? 'weekly' : 'daily'
+
+/** 号の単位ごとの表記。ページのタイトルや見出しに使う */
+export const SPAN_TEXT = {
+  daily: { prefix: '日刊', period: '今日', range: '直近 24 時間', ranking: '日次' },
+  weekly: { prefix: '週刊', period: '今週', range: '直近 1 週間', ranking: '週間' },
+}
+/** data/*.json に保存された号の単位（span の無い過去のデータは週刊号） */
+export const spanOf = data => (data?.span === 'daily' ? 'daily' : 'weekly')
+
+/**
  * 要約の進め方。フラグなしは collect（会議まとめの conf:ochiai と同じ）。
  *   collect … 収集だけして .digest/<DATE>/ に要約の依頼（*.task.md）と候補データを書き出す（既定、--collect）
  *   apply   … .digest/<DATE>/ の候補データと、Claude が書いた要約（*.summary.*）からページを作る（--apply）

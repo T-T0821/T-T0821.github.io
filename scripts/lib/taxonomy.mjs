@@ -2,7 +2,7 @@
 // サイトのテーマ（Teek）はこの categories / tags をもとに、トップの記事一覧・カテゴリ・タグ・
 // アーカイブのページを作るので、自動生成するすべてのページで同じ規則を使う。
 
-// 週刊ダイジェストの分野キー → カテゴリ名（docs/.vitepress/categories.ts の label と同じ）
+// 技術ダイジェストの分野キー → カテゴリ名（docs/.vitepress/categories.ts の label と同じ）
 export const FIELD_LABEL = {
   trending: 'トレンド OSS',
   genai: '生成AI',
@@ -20,7 +20,7 @@ function topValues(values, n) {
   return [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([v]) => v)
 }
 
-// 週刊ダイジェスト: カテゴリは分野名。タグはトレンド OSS なら主な言語、ニュースなら主な情報源
+// 技術ダイジェスト: カテゴリは分野名。タグはトレンド OSS なら主な言語、ニュースなら主な情報源
 export function digestTaxonomy(category, data = {}) {
   const tags = category === 'trending'
     ? topValues((data.repos || []).map(r => r.language), 3)

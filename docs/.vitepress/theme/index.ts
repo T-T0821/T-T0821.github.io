@@ -61,7 +61,7 @@ export default {
   extends: Teek,
   // Teek の表示文言を日本語にし、Teek の差し込み口に自作の部品を置く
   Layout: () => h(Teek.Layout, { locale: teekJa }, {
-    // トップ: 記事一覧の上に「今週の注目」（各分野の最新号）と国際会議の案内
+    // トップ: 記事一覧の上に「最新の注目」（各分野の最新号）と国際会議の案内
     'teek-home-post-before': () => h(HomeDashboard),
     // 記事ページ: 末尾の「最近の更新」の前に同じカテゴリの記事
     'teek-doc-update-before': () => h(RelatedPosts),

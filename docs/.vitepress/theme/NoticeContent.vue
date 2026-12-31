@@ -1,7 +1,7 @@
 <template>
   <!-- 右上のベルから開くお知らせ。更新のタイミングと最新号への近道を出す -->
   <div class="notice-content">
-    <p>毎週日曜の朝 9:00（JST）ごろ、各分野のニュース・論文と注目 OSS の週刊ダイジェストを追加しています。</p>
+    <p>毎朝 9:00（JST）ごろ、各分野のニュース・論文と注目 OSS の日刊ダイジェストを追加しています。</p>
     <p v-if="latestDate" class="notice-latest">最新号: {{ shortDate(latestDate) }}</p>
     <ul>
       <li v-for="d in digests" :key="d.cat.key">

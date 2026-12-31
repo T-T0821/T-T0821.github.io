@@ -2,7 +2,17 @@
 // category は docs/<category>/ と data/<category>/ のディレクトリ名になる。
 // 新しいホストを追加した場合は、Claude Code のクラウド環境の「許可するドメイン」にも追加すること。
 
-// arXiv の検索条件。収集期間（直近 8 日）の絞り込みは collect.mjs が付け足す
+// 号の単位ごとの収集期間と件数。
+// 日刊（既定）: 毎朝の号で直近 24 時間のニュースを対象にする。RSS に遅れて載る記事や実行時刻のずれで
+//   取りこぼさないよう 6 時間の余裕を持たせ、重複は collect.mjs の再掲防止（28 日）で除く。
+//   論文は arXiv の公開が投稿の翌日以降（週末はさらに後）になるため、数日分を見て未紹介のものだけを使う。
+// 週刊（DIGEST_SPAN=weekly）: 毎週日曜の号で直近 1 週間（1 日の余裕つき）を対象にする。
+export const SPAN_CONFIG = {
+  daily: { newsHours: 30, paperDays: 4, hfDays: 3, maxNews: 6, maxPapers: 4, ochiai: 2 },
+  weekly: { newsHours: 8 * 24, paperDays: 8, hfDays: 7, maxNews: 12, maxPapers: 8, ochiai: 5 },
+}
+
+// arXiv の検索条件。収集期間（SPAN_CONFIG の paperDays）の絞り込みは collect.mjs が付け足す
 const arxiv = query => query
 
 export const FIELDS = [

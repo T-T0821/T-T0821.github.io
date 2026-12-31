@@ -13,33 +13,35 @@
 // 任意の環境変数:
 //   CLAUDE_MODEL   既定 claude-sonnet-5-5
 //   DIGEST_DATE    出力日付 YYYY-MM-DD（既定は JST の今日）
-//   OCHIAI_PER_FIELD  分野ごとに落合フォーマットで詳しくまとめる論文数（既定 5、0 で無効）
+//   DIGEST_SPAN    号の単位。既定は毎日の号（daily）、weekly で以前の週刊号
+//   OCHIAI_PER_FIELD  分野ごとに落合フォーマットで詳しくまとめる論文数（既定は日刊 2・週刊 5、0 で無効）
 
 import fs from 'node:fs'
 import { digestTaxonomy, taxonomyLines } from '../lib/taxonomy.mjs'
 import path from 'node:path'
 import {
-  ROOT, MODEL, DATE, NOW, MODE, AUTHOR_MODEL, log, safe, fetchText, fetchJson, parseFeed, toPlain, ask, extractJson,
+  ROOT, MODEL, DATE, NOW, MODE, AUTHOR_MODEL, SPAN, SPAN_TEXT, spanOf, log, safe, fetchText, fetchJson, parseFeed, toPlain, ask, extractJson,
   sanitize, yamlStr, readRecentData, writeOutputs, writeWork, readWork,
 } from '../lib/common.mjs'
 import {
   summarizeOchiai, renderOchiai, normalizeOchiai, OCHIAI_SYSTEM, OCHIAI_GUIDE, OCHIAI_JSON,
 } from '../lib/ochiai.mjs'
 import { mergeCandidates } from '../lib/horizon.mjs'
-import { FIELDS } from './fields.mjs'
+import { FIELDS, SPAN_CONFIG } from './fields.mjs'
 
-// 毎週日曜に実行する週刊ダイジェスト。直近 1 週間（取りこぼし防止に 1 日の余裕を持たせる）を対象にする
-const NEWS_WINDOW_HOURS = 8 * 24 // これより古いニュースは対象外
-const PAPER_WINDOW_DAYS = 8
-const HF_DAYS = 7 // Hugging Face Daily Papers を遡る日数
+const CONF = SPAN_CONFIG[SPAN]
+const NEWS_WINDOW_HOURS = CONF.newsHours // これより古いニュースは対象外
+const PAPER_WINDOW_DAYS = CONF.paperDays
+const HF_DAYS = CONF.hfDays // Hugging Face Daily Papers を遡る日数
 const DEDUPE_DAYS = 28 // この期間に紹介した URL は再掲しない
 const MAX_NEWS_CANDIDATES = 120
 const MAX_PAPER_CANDIDATES = 80
-const MAX_NEWS = 12 // 1 号あたりに載せるニュースの最大数
-const MAX_PAPERS = 8 // 1 号あたりに載せる論文の最大数
+const MAX_NEWS = CONF.maxNews // 1 号あたりに載せるニュースの最大数
+const MAX_PAPERS = CONF.maxPapers // 1 号あたりに載せる論文の最大数
 // 重要度の高い順に並んだ論文のうち、先頭から何件を落合フォーマットでまとめるか。
 // 1 件ごとに本文を読ませるため、Max プランの使用量を見ながら調整する
-const OCHIAI_PER_FIELD = Number(process.env.OCHIAI_PER_FIELD ?? 5)
+const OCHIAI_PER_FIELD = Number(process.env.OCHIAI_PER_FIELD ?? CONF.ochiai)
+const TEXT = SPAN_TEXT[SPAN]
 
 // DIGEST_DATE で過去の号を作るときは、その日の 9:00 JST を基準に遡る（それより新しいものも除く）
 const within = (date, ms) => date && !Number.isNaN(date.getTime()) && NOW - date.getTime() <= ms && date.getTime() <= NOW
@@ -84,7 +86,7 @@ async function fromArxiv(source) {
 }
 
 async function fromHuggingFace() {
-  // 直近 1 週間の Daily Papers を日付ごとに取得してまとめる
+  // 直近 HF_DAYS 日分の Daily Papers を日付ごとに取得してまとめる
   const days = Array.from({ length: HF_DAYS }, (_, i) =>
     new Date(new Date(DATE).getTime() - i * 86400 * 1000).toISOString().slice(0, 10),
   )
@@ -134,7 +136,7 @@ function buildPrompt(field, news, papers) {
     (x.score ? ` / コミュニティのスコア: ${x.score}` : '') +
     `\n概要: ${x.summary || '(なし)'}` +
     (x.comments?.length ? `\n読者のコメント: ${x.comments.join(' ／ ')}` : '')
-  return `分野「${field.label}」の今週（直近 1 週間）のダイジェストを作ります。この分野の関心事: ${field.focus}
+  return `分野「${field.label}」の${TEXT.period}（${TEXT.range}）のダイジェストを作ります。この分野の関心事: ${field.focus}
 
 <news>
 ${news.map((x, i) => line('n', i, x)).join('\n\n') || '(候補なし)'}
@@ -148,7 +150,7 @@ ${papers.map((x, i) => line('p', i, x)).join('\n\n') || '(候補なし)'}
 1. news から、この分野のエンジニアにとって重要度の高いものを最大 ${MAX_NEWS} 件選ぶ（分野に関係の薄いものは選ばない）。
 2. papers から、この分野に関係があり実務・研究で注目すべきものを最大 ${MAX_PAPERS} 件選ぶ（関係の薄いものしかなければ 0 件でよい）。
 3. 選んだものを重要度の高い順に並べ、それぞれ日本語で要約する。
-4. 今週全体の動向を 2〜4 文でまとめる。
+4. ${TEXT.period}全体の動向を 2〜4 文でまとめる。
 
 選ぶときの基準（Horizon の採点基準をもとにしたもの）:
 - 技術的な深さ、新しさ、影響の大きさ、出典の信頼性、具体的な裏付けで判断する。大きな発表や深い技術解説を優先し、小さな定例更新や宣伝中心のものは下げる。
@@ -158,7 +160,7 @@ ${papers.map((x, i) => line('p', i, x)).join('\n\n') || '(候補なし)'}
 
 次の JSON だけを出力してください（コードブロックは不要）:
 {
-  "overview": "今週の動向（2〜4文）",
+  "overview": "${TEXT.period}の動向（2〜4文）",
   "news": [
     { "id": "n0", "title_ja": "日本語タイトル", "summary": "何が発表・変更されたか（2〜3文）", "impact": "エンジニアへの影響・使いどころ（1文）" }
   ],
@@ -211,12 +213,13 @@ function toItem(x, noteKey) {
 }
 
 // ---------- Markdown 生成 ----------
-// スマホで読みやすいよう、冒頭に「今週の動向」と見出し一覧を置き、各項目は
+// スマホで読みやすいよう、冒頭に「今日の動向」（週刊号は「今週の動向」）と見出し一覧を置き、各項目は
 // 「見出し → 出典・日付・原文リンク → 要約 → 影響（注目点）」の順にそろえる。
 function render(field, data) {
   const news = data.news || []
   const papers = data.papers || []
-  const title = `週刊${field.label}（${data.date}）`
+  const text = SPAN_TEXT[spanOf(data)]
+  const title = `${text.prefix}${field.label}（${data.date}）`
   const heads = news.slice(0, 2).map(n => n.title).join('／')
   const description = `${field.label}の最新ニュース ${news.length} 件と論文 ${papers.length} 件を日本語で要約。${heads ? heads + ' など' : ''}`
   const lines = [
@@ -233,7 +236,7 @@ function render(field, data) {
     `# ${title}`,
     '',
   ]
-  if (data.overview) lines.push('::: info 今週の動向', sanitize(data.overview), ':::', '')
+  if (data.overview) lines.push(`::: info ${text.period}の動向`, sanitize(data.overview), ':::', '')
 
   // 見出し一覧（タップで各項目へ移動）
   const toc = (label, list, prefix) => {
@@ -294,6 +297,7 @@ async function collectCandidates(field) {
 function saveField(field, result, model) {
   const data = {
     date: DATE,
+    span: SPAN,
     model,
     overview: result.overview,
     news: result.news.map(x => toItem(x, 'impact')),
@@ -336,7 +340,7 @@ async function runField(field) {
 // 定期実行では claude CLI を使わず、実行中の Claude 自身がこの依頼ファイルを読んで要約を書く。
 function taskMarkdown(field, news, papers) {
   const summaryFile = `.digest/${DATE}/${field.category}.summary.json`
-  return `# 要約の依頼: 週刊${field.label}（${DATE}）
+  return `# 要約の依頼: ${TEXT.prefix}${field.label}（${DATE}）
 
 この依頼を読んだ Claude が要約を書き、\`${summaryFile}\` に保存してください。
 書き終えたら \`npm run digest:apply\` でページになります。

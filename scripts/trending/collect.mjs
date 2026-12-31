@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// 直近 1 週間でスターが急増している OSS を Trendshift から収集し（毎週日曜に実行）、
+// スターが急増している OSS を Trendshift から収集し（既定は毎朝の日刊号で日次ランキング、
+// DIGEST_SPAN=weekly で毎週日曜の週刊号として週間ランキング）、
 // 日本語の技術要約を作成して docs/trending/YYYY-MM-DD.md に出力する。
 //
 // 使い方: node scripts/trending/collect.mjs [--collect]  収集だけして .digest/<DATE>/trending.task.md を書き出す（既定）
@@ -9,23 +10,26 @@
 //           保存済みの data/trending/*.json から Markdown だけを作り直す（収集・要約はしない）
 // 任意の環境変数:
 //   CLAUDE_MODEL      既定 claude-sonnet-5-5
-//   TRENDING_LIMIT    要約するリポジトリ数（既定 15）
-//   DIGEST_DATE       出力日付 YYYY-MM-DD（既定は JST の今日）。指定するとその週のランキングを使う
+//   TRENDING_LIMIT    要約するリポジトリ数（既定は日刊 5・週刊 15）
+//   DIGEST_DATE       出力日付 YYYY-MM-DD（既定は JST の今日）。週刊では指定するとその週のランキングを使う
+//                     （日次ランキングは過去の日付を指定できないので、日刊ではいつもその時点のランキングになる）
+//   DIGEST_SPAN       号の単位。既定は毎日の号（daily）、weekly で以前の週刊号
 
 import fs from 'node:fs'
 import { digestTaxonomy, taxonomyLines } from '../lib/taxonomy.mjs'
 import path from 'node:path'
 import {
-  ROOT, MODEL, DATE, MODE, AUTHOR_MODEL, log, fetchText, decodeEntities, ask, sanitize, yamlStr,
+  ROOT, MODEL, DATE, MODE, AUTHOR_MODEL, SPAN, SPAN_TEXT, spanOf, todayJst, log, fetchText, decodeEntities, ask, sanitize, yamlStr,
   readRecentData, writeOutputs, writeWork, readWork,
 } from '../lib/common.mjs'
 
 const CATEGORY = 'trending'
-const LIMIT = Number(process.env.TRENDING_LIMIT || 15)
+const LIMIT = Number(process.env.TRENDING_LIMIT || (SPAN === 'daily' ? 5 : 15))
 const SKIP_RECENT_DAYS = 28 // 直近 4 週に紹介済みのものは再要約しない
+const TEXT = SPAN_TEXT[SPAN]
 const TASK_README_CHARS = 8000 // 要約の依頼ファイルに載せる README の長さ（Claude が読む量を抑える）
 
-// ---------- 収集: Trendshift の週間ランキング（毎週日曜に実行） ----------
+// ---------- 収集: Trendshift の日次ランキング（トップページ）か週間ランキング ----------
 // ページに埋め込まれたデータ（Next.js の RSC ペイロード）から各リポジトリの情報を取り出す。
 // ISO 週番号（Trendshift の週は月曜始まりの ISO 週）
 function isoWeek(dateStr) {
@@ -39,9 +43,16 @@ function isoWeek(dateStr) {
 }
 
 async function fromTrendshift() {
-  // 過去の号を作るときは、その日（日曜）を含む週のランキングを読む
+  // 日刊はトップページの日次ランキング。過去の日付のランキングは読めないので、その時点のものを使う
+  // 週刊で過去の号を作るときは、その日（日曜）を含む週のランキングを読む
   const { year, week } = isoWeek(DATE)
-  const url = process.env.DIGEST_DATE ? `https://trendshift.io/weekly/${year}/${week}` : 'https://trendshift.io/weekly'
+  const url =
+    SPAN === 'daily'
+      ? 'https://trendshift.io/'
+      : process.env.DIGEST_DATE
+        ? `https://trendshift.io/weekly/${year}/${week}`
+        : 'https://trendshift.io/weekly'
+  if (SPAN === 'daily' && DATE < todayJst()) log(`${DATE} は過去の日付ですが、日次ランキングは今日のものを使います`)
   log(`Trendshift: ${url}`)
   const html = await fetchText(url)
   const payload = html.replace(/\\"/g, '"').replace(/\\\\/g, '\\')
@@ -152,7 +163,7 @@ function repoInfo(r, readmeChars = Infinity) {
 URL: ${r.url}
 説明: ${r.description}
 主要言語: ${r.language || '不明'}
-スター数: ${r.stars ?? '不明'}（直近 1 週間の増加: ${r.starsGained ?? '不明'}）
+スター数: ${r.stars ?? '不明'}（${TEXT.range}の増加: ${r.starsGained ?? '不明'}）
 ライセンス: ${r.license || '不明'}
 </repository>
 
@@ -191,7 +202,7 @@ async function summarizeOverview(repos) {
     .map(r => `- ${r.fullName}: ${r.summary.match(/\*\*一言で:\*\*\s*(.+)/)?.[1] ?? r.description}`)
     .join('\n')
   return ask(
-    `今週注目を集めた OSS の一覧です。\n\n${list}\n\n${OVERVIEW_GUIDE}`,
+    `${TEXT.period}注目を集めた OSS の一覧です。\n\n${list}\n\n${OVERVIEW_GUIDE}`,
     SYSTEM,
   )
 }
@@ -202,12 +213,13 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 
 const ONE_LINER = /^\*\*一言で:\*\*\s*(.+)$/m
 
-// スマホで読みやすいよう、冒頭に「今週の傾向」と一言付きの一覧を置き、各リポジトリは
+// スマホで読みやすいよう、冒頭に「今日の傾向」（週刊号は「今週の傾向」）と一言付きの一覧を置き、各リポジトリは
 // 「見出し → ★・言語・ライセンス → リンク → 一言 → 詳細」の順にそろえる。
-function render({ date = DATE, model = MODEL, repos, carried = [], overview = '' }) {
-  const title = `週刊トレンド OSS（${date}）`
+function render({ date = DATE, span, model = MODEL, repos, carried = [], overview = '' }) {
+  const text = SPAN_TEXT[spanOf({ span })]
+  const title = `${text.prefix}トレンド OSS（${date}）`
   const top = repos.slice(0, 3).map(r => r.fullName.split('/')[1]).join('、')
-  const description = `直近 1 週間でスターが急増した OSS ${repos.length} 件を日本語で要約。注目: ${top} ほか`
+  const description = `${text.range}でスターが急増した OSS ${repos.length} 件を日本語で要約。注目: ${top} ほか`
   const gained = r => (r.starsGained ? `+${fmt(r.starsGained)}` : '')
   const lines = [
     '---',
@@ -223,10 +235,10 @@ function render({ date = DATE, model = MODEL, repos, carried = [], overview = ''
     `# ${title}`,
     '',
   ]
-  if (overview) lines.push('::: info 今週の傾向', sanitize(overview), ':::', '')
+  if (overview) lines.push(`::: info ${text.period}の傾向`, sanitize(overview), ':::', '')
 
   // 一覧（タップで各リポジトリへ移動）
-  lines.push(`**🔥 今週の ${repos.length} 件**`, '')
+  lines.push(`**🔥 ${text.period}の ${repos.length} 件**`, '')
   repos.forEach((r, i) => {
     const one = r.summary.match(ONE_LINER)?.[1]
     const star = gained(r) ? `（★${gained(r)}）` : ''
@@ -237,7 +249,7 @@ function render({ date = DATE, model = MODEL, repos, carried = [], overview = ''
   repos.forEach((r, i) => {
     lines.push(`## ${i + 1}. ${r.fullName} {#${slug(r.fullName)}}`, '')
     const meta = [
-      `★ ${fmt(r.stars)}${gained(r) ? `（今週 ${gained(r)}）` : ''}`,
+      `★ ${fmt(r.stars)}${gained(r) ? `（${text.period} ${gained(r)}）` : ''}`,
       r.language ? sanitize(r.language) : null,
       r.license || null,
       `[GitHub ↗](${r.url})`,
@@ -261,7 +273,7 @@ function render({ date = DATE, model = MODEL, repos, carried = [], overview = ''
   }
   lines.push(
     '::: details このページについて',
-    `[Trendshift](https://trendshift.io/) の週間ランキングから収集し、Claude（\`${model}\`）が README をもとに要約しています。`,
+    `[Trendshift](https://trendshift.io/) の${text.ranking}ランキングから収集し、Claude（\`${model}\`）が README をもとに要約しています。`,
     ':::',
     '',
   )
@@ -284,7 +296,7 @@ const INPUT_FILE = 'trending.input.json'
 const SUMMARY_FILE = 'trending.summary.md'
 
 function taskMarkdown(repos) {
-  return `# 要約の依頼: 週刊トレンド OSS（${DATE}）
+  return `# 要約の依頼: ${TEXT.prefix}トレンド OSS（${DATE}）
 
 この依頼を読んだ Claude が要約を書き、\`.digest/${DATE}/${SUMMARY_FILE}\` に保存してください。
 書き終えたら \`npm run digest:apply\` でページになります。
@@ -333,6 +345,7 @@ function parseSummary(text) {
 function saveOutputs({ repos, carried, overview, model }) {
   const data = {
     date: DATE,
+    span: SPAN,
     model,
     overview,
     repos: repos.map(({ readme, ...r }) => r),

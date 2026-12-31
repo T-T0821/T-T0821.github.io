@@ -5,12 +5,13 @@
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, NOW, log, writeWork } from '../lib/common.mjs'
+import { ROOT, NOW, SPAN, log, writeWork } from '../lib/common.mjs'
 import { toCandidate } from '../lib/horizon.mjs'
+import { SPAN_CONFIG } from '../news/fields.mjs'
 
 const HORIZON = path.join(ROOT, '.horizon')
 const PYTHON = path.join(HORIZON, '.venv', 'bin', 'python')
-const WINDOW_HOURS = 8 * 24 // scripts/news/collect.mjs と同じ期間
+const WINDOW_HOURS = SPAN_CONFIG[SPAN].newsHours // scripts/news/collect.mjs と同じ期間
 
 if (!fs.existsSync(PYTHON)) {
   console.error('::error::Horizon がありません。先に npm run horizon:setup を実行してください')
