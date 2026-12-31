@@ -36,7 +36,7 @@
 1. `npm ci`
 2. `npm run digest:pending` で未公開の号を確かめる。終了コード 3 なら何もせず終了。
 3. 出てきた日付ごとに、**古い順に 1 号ずつ**次を行う（前の号を出してから次の号を集めると、紹介済みの重複を避けられる）。
-   1. `npm run horizon:setup && DIGEST_DATE=<日付> npm run horizon:fetch`（Hacker News・Reddit・ブログの候補を追加する。
+   1. `npm run horizon:setup && DIGEST_DATE=<日付> npm run horizon:fetch`（Hacker News・ブログの候補を追加する。
       失敗しても号は作れるので、ログの内容を控えて次へ進む。詳しくは `scripts/horizon/README.md`）
    2. `DIGEST_DATE=<日付> npm run digest:collect`。ログの「取得失敗」を控える。
    3. `.digest/<日付>/` にある `*.task.md` ごとに要約を書く。1 ファイルずつサブエージェントに任せてよい（並列可）。

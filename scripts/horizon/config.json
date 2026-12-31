@@ -16,7 +16,7 @@
       "profile": "tech-news"
     },
     "reddit": {
-      "enabled": true,
+      "enabled": false,
       "fetch_comments": 5,
       "subreddits": [
         { "subreddit": "PLC", "sort": "top", "time_filter": "week", "fetch_limit": 15, "min_score": 30, "category": "factory", "profile": "tech-news" },

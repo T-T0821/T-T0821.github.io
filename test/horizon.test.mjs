@@ -37,6 +37,12 @@ test('mergeCandidates: 同じ URL は足さず、件数を絞る', () => {
   assert.deepEqual(mergeCandidates(news, extra, 1).map(x => x.url), ['https://example.com/a/?utm=1', 'https://example.com/c'])
 })
 
+test('mergeCandidates: 収集元ごとに順番に取り、スコアの無い収集元も残す', () => {
+  const x = (source, id, score) => ({ source, url: `https://e.com/${id}`, score, date: new Date(0) })
+  const extra = [x('HN', 1, 100), x('HN', 2, 300), x('HN', 3, 200), x('Lobsters', 4)]
+  assert.deepEqual(mergeCandidates([], extra, 3).map(v => v.url.slice(-1)), ['2', '4', '3'])
+})
+
 test('config.json: 分野名はダイジェストの分野と一致する', () => {
   const { sources } = JSON.parse(fs.readFileSync(new URL('../scripts/horizon/config.json', import.meta.url), 'utf-8'))
   const known = new Set(FIELDS.map(f => f.category))

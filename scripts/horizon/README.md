@@ -7,7 +7,7 @@
 
 | 工程 | 担当 |
 |---|---|
-| Hacker News・Reddit・追加ブログの収集 | Horizon（`horizon:fetch`） |
+| Hacker News・追加ブログの収集 | Horizon（`horizon:fetch`） |
 | 既存の RSS・arXiv・Hugging Face の収集 | `scripts/news/collect.mjs` |
 | 選定・日本語の要約 | 定期実行のセッションの Claude（基準は Horizon の採点基準をもとに依頼文へ記載） |
 
@@ -27,6 +27,9 @@ Horizon には認証情報（GitHub や AWS のトークンなど）を渡さず
 `config.json` を編集します。`category` は `aws` / `factory` / `genai` / `engineering` のどれかにします（ほかの値の項目は使われません）。
 Hacker News は `engineering` に入れ、タイトルが AI の話題のものは `genai` に回します（`scripts/lib/horizon.mjs`）。
 新しいホストは、Claude Code のクラウド環境の「許可するドメイン」にも追加してください。
+
+Reddit（r/PLC・r/aws・r/LocalLLaMA）の設定も入れてありますが、クラウド環境の許可カードから `www.reddit.com` を追加できなかったため、
+`enabled` を `false` にしています。Reddit に届く環境で使うときは `true` にします。
 
 ## 更新
 

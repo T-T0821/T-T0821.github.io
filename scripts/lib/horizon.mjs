@@ -36,9 +36,18 @@ export function toCandidate(item) {
 export function mergeCandidates(news, extra, max = 25) {
   const key = u => String(u).replace(/^http:/, 'https:').replace(/[?#].*$/, '').replace(/\/$/, '')
   const seen = new Set(news.map(x => key(x.url)))
-  const added = extra
-    .filter(x => !seen.has(key(x.url)) && seen.add(key(x.url)))
-    .sort((a, b) => (b.score || 0) - (a.score || 0) || b.date - a.date)
-    .slice(0, max)
+  const bySource = new Map()
+  for (const x of extra) {
+    if (seen.has(key(x.url))) continue
+    seen.add(key(x.url))
+    if (!bySource.has(x.source)) bySource.set(x.source, [])
+    bySource.get(x.source).push(x)
+  }
+  // スコアの有無や件数は収集元ごとに違うので、収集元の中で並べてから順番に 1 件ずつ取る
+  const queues = [...bySource.values()].map(list => list.sort((a, b) => (b.score || 0) - (a.score || 0) || b.date - a.date))
+  const added = []
+  while (added.length < max && queues.some(q => q.length)) {
+    for (const q of queues) if (q.length && added.length < max) added.push(q.shift())
+  }
   return [...news, ...added]
 }
