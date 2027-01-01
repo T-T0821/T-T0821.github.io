@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-29",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "今日の AWS はセキュリティと提供リージョン拡大に関する発表が中心でした。AWS IoT Core のカスタムドメインで ECDSA P-384 のサーバー証明書が使えるようになり、より強い暗号要件への対応が進みました。また、AWS Quick の Flows・リサーチ・強化されたチャットエージェントが AWS GovCloud (US-West) に提供され、政府系ワークロードでも自動化や AI 機能が使えるようになっています。",
+  "news": [
+    {
+      "title": "AWS IoT Core がカスタムドメインで P-384 サーバー証明書に対応",
+      "original": "AWS IoT Core now supports P-384 server certificates for custom domains",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/",
+      "source": "AWS What's New",
+      "date": "2026-12-28",
+      "authors": [],
+      "summary": "AWS IoT Core のカスタムドメインで、ECDSA P-384 鍵を使うサーバー証明書を利用できるようになりました。カスタムドメインでは、デバイスは利用者が所有するドメイン名と利用者が用意したサーバー証明書を使って AWS IoT Core に接続します。P-384 証明書により、デバイス接続の保護を強め、P-384 を求めるセキュリティ・コンプライアンス要件に対応しやすくなります。",
+      "impact": "P-384 を必須とする規制・社内基準がある IoT 環境で、カスタムドメインのサーバー証明書をその要件に合わせて構成できるようになります。"
+    },
+    {
+      "title": "AWS Quick の Flows 自動化・リサーチ・強化エージェント・新しい Web 体験が AWS GovCloud (US-West) で提供開始",
+      "original": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West)",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+      "source": "AWS What's New",
+      "date": "2026-12-28",
+      "authors": [],
+      "summary": "AWS Quick の Flows、リサーチ機能、強化されたチャットエージェントが AWS GovCloud (US-West) リージョンで使えるようになりました。Flows はチャットで手順を説明すると、オンデマンドまたはスケジュールで実行できる自動化を Quick が作成する機能で、リサーチは 1 つの質問から多数の情報源を引用した詳細なレポートを作成します。チャットエージェントは複数で連携して複雑なタスクに取り組めるようになりました。",
+      "impact": "GovCloud (US-West) を使う組織は、既存のダッシュボードやデータ Q&A に加えて、業務の自動化や調査レポート作成を同じリージョン内で試せます。"
+    }
+  ],
+  "papers": []
+}

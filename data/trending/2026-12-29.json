@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-29",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "この日のトレンドは、AI エージェントを取り巻く基盤づくりが中心でした。エージェントに Web の検索・読み取り・操作をさせる Firecrawl や、Cursor のエージェントにスキルや外部サービス連携を足す公式プラグイン集のように、エージェントの「手足」となる仕組みが大きく伸びています。一方で、Android 上で仮想マシンを使わずに Windows プログラムを動かすユーザーモード NT カーネル PocketNT のような、低レイヤーの互換レイヤーも注目を集めました。定番の .gitignore テンプレート集も引き続きスターを集めており、日々の開発を支える実用的なリソースへの関心も根強いことがうかがえます。",
+  "repos": [
+    {
+      "fullName": "firecrawl/firecrawl",
+      "rank": 8,
+      "trendshiftId": 14644,
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "language": "TypeScript",
+      "stars": 227313,
+      "starsGained": 977,
+      "createdAt": "2024-04-15T21:02:29Z",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "license": "AGPL-3.0",
+      "homepage": "https://firecrawl.dev",
+      "summary": "**一言で:** AI エージェントを Web と外部データ提供元につなぎ、ページの検索・取得・操作を 1 つの API で行えるようにするナレッジ基盤です。\n\n**解決する課題:** エージェントが Web 上の情報を使うには、JavaScript の多いページの描画や、本文の抽出、ページ操作などを自前で用意する必要があります。Firecrawl はこれらをまとめて引き受け、整った Markdown や構造化データとして返すことで、エージェントが使うトークンを減らします。\n\n**技術的なポイント:**\n- 使い方は 3 通り。単一バイナリで手元で動く Firecrawl Local（Markdown 変換、エージェント向け MCP サーバー、localhost の Firecrawl API）、運用不要の Firecrawl Cloud、`apps/api` からサーバー全体を自前の環境に立てるセルフホスト\n- 主な機能は Search（Web を検索して結果の全文を取得）、Scrape（任意のページから Markdown・構造化 JSON・スクリーンショットなどを取得）、Interact（取得したページに対してプロンプトやコードでクリック・検索などの操作）、Agent（URL を指定せず目的を書くだけで探索・取得）\n- Cloud では検索、Interact、Agent に加え、企業の開示書類・裁判記録・論文などのデータ提供元を呼び出せるライブラリ「Alexandria」が使える\n- Python・Node.js の SDK、cURL で叩ける REST API（v2）、CLI を用意。Firecrawl Keyless では API キーや登録なしで MCP・CLI・API を使える（IP アドレスごとに 1 日の上限あり）。無料アカウントは月 1,000 クレジット\n- リポジトリには Firecrawl Local とセルフホスト用サーバーのコード、3 通りすべてで使える SDK が入っている。ライセンスは AGPL-3.0\n\n**使いどころ:** RAG やリサーチ用エージェントに Web ページの内容をきれいな Markdown や構造化データとして渡したいとき、あるいはログインや検索などの操作を伴う情報収集を自動化したいときに向いています。\n\n**始め方:**\n```bash\nnpx -y firecrawl-cli@latest scrape https://firecrawl.dev\n```"
+    },
+    {
+      "fullName": "cursor/plugins",
+      "rank": 9,
+      "trendshiftId": 26062,
+      "description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "stars": 33906,
+      "starsGained": 1322,
+      "createdAt": "2026-01-23T01:57:42Z",
+      "url": "https://github.com/cursor/plugins",
+      "summary": "**一言で:** Cursor のプラグイン仕様と、Cursor 公式のプラグイン群をまとめたリポジトリです。\n\n**解決する課題:** コーディングエージェントに特定のワークフローや外部サービスとの連携を持たせるには、スキルや接続設定を個別に用意する必要があります。このリポジトリは、よく使われる開発ツール・フレームワーク・SaaS 向けのプラグインを公式に提供し、共通の形式で配布できるようにしています。\n\n**技術的なポイント:**\n- 各プラグインはリポジトリ直下の独立したディレクトリで、それぞれ `.cursor-plugin/plugin.json` マニフェストを持つ\n- 開発者向けツールとして、プラグインの雛形作成と検証（Create Plugin）、並列クラウドエージェントへの大きなタスクの振り分け（Orchestrate）、ブランチの詳細なセキュリティ・正しさのレビュー（Thermos）、PR の差分を重要度順のレビュー用キャンバスに描画（PR Review Canvas）、重要な判断の前により強いモデルに相談（Advisor）などがある\n- AGENTS.md を会話記録から少しずつ更新する Continual Learning や、エージェントが確実に実行できる CLI の設計パターン（CLI for Agents）など、エージェント運用の知見をまとめたプラグインも含む\n- `third_party/` 以下に Gmail・Google Drive・Google Calendar などの Google Workspace、GitHub、Playwright、Salesforce、HubSpot、Zoom などの外部サービス連携がそろう\n- TypeScript SDK で Cursor を使ったアプリやスクリプト、自動化を作るための Cursor SDK プラグインもある\n\n**使いどころ:** Cursor のエージェントに社内で使う SaaS との連携やレビュー・CI などの定型ワークフローを組み込みたいとき、また自作プラグインを作る際の仕様と実装例として参照するのに使えます。"
+    },
+    {
+      "fullName": "everettjf/PocketNT",
+      "rank": 11,
+      "trendshiftId": 433678,
+      "description": "A user-mode NT kernel that runs Windows on ARM64 programs natively on Android: no VM, no translation, no JIT.",
+      "language": "C++",
+      "stars": 4264,
+      "starsGained": 951,
+      "createdAt": "2026-12-26T01:02:34Z",
+      "url": "https://github.com/everettjf/PocketNT",
+      "license": "GPL-3.0",
+      "homepage": "https://pocketnt.com",
+      "summary": "**一言で:** Android 上で Windows プログラムを、仮想マシンや命令変換なしで動かすユーザーモードの NT カーネルです。\n\n**解決する課題:** スマートフォンで Windows のプログラムを使うには、通常は仮想マシンやエミュレーターが必要です。PocketNT は改変していない Windows プログラムと Microsoft 純正の DLL を普通のプロセスに読み込み、ARM64 のコードは端末の CPU でそのまま実行し、発行されるシステムコールに自ら応答することでこれを実現します。\n\n**技術的なポイント:**\n- ARM64 のプログラムはネイティブ実行。x64 と 32 ビット x86 のプログラムは、Windows 11 for Arm に含まれる変換機構 Prism を PocketNT 上で動かして実行する\n- Direct3D 9・Direct3D 11・OpenGL 3.3 を Vulkan 経由で端末の GPU で実行し、Direct2D・DirectWrite・DirectComposition にも対応（Direct3D 12 は CPU 上で動作）\n- .NET 10・.NET Framework 4.8（WinForms・WPF）、PowerShell 5 と 7、Electron、WebView2、MSI インストーラー、`cmd.exe` と多くのコンソールツール、サービス・`lsass`・ローカル RPC・COM などに対応。Edge、Firefox、VS Code、LibreOffice、Git、Node.js、Python などが動作する\n- Android（ARM64）向けに加え、Linux（ARM64・x64）と macOS（Apple チップ）向けをベータ版で提供。Mac の場合だけ、Linux 用の小さな仮想マシンが必要\n- 制約として、ストアアプリなどのパッケージ型アプリ（Windows 11 のスタートメニュー・タスクバー・設定を含む）、印刷、AAC 音声、Windows のファイアウォールとタスクスケジューラーは未対応。プログラムはホストの Android アプリの権限で動くが、ファイル権限や制限付きトークン、アプリコンテナーといった Windows 側の境界は保持するだけで検査しないため、信頼できないものを開かないよう README は注意している\n- 0.1.0 が最初の公開版という若いプロジェクトで、動作確認は Pixel 10 Pro と Pixel 6、Windows 11 Pro 26H2 のみ。ライセンスは GPL-3.0\n\n**使いどころ:** 手持ちの ARM64 Android 端末で Windows 向けの開発ツールやオフィスソフト、古いゲームを動かしてみたいときや、ユーザーモードで NT カーネルを実装するアプローチを調べたいときの参考になります。利用には Android 10 以降の arm64 端末、約 14 GB の空き容量、Windows 11 のライセンスが必要で、APK はリリースページから入手します。"
+    },
+    {
+      "fullName": "github/gitignore",
+      "rank": 12,
+      "trendshiftId": 27506,
+      "description": "A collection of useful .gitignore templates",
+      "language": "",
+      "stars": 177695,
+      "starsGained": 745,
+      "createdAt": "2010-11-08T20:17:14Z",
+      "url": "https://github.com/github/gitignore",
+      "license": "CC0-1.0",
+      "summary": "**一言で:** GitHub が管理する `.gitignore` のテンプレート集で、GitHub.com でリポジトリやファイルを作るときのテンプレート選択肢の元データです。\n\n**解決する課題:** 言語やツールごとに、コミットすべきでないファイル（ビルド成果物や自動生成ファイルなど）を毎回調べて書くのは手間がかかります。このリポジトリは、よく使われる言語・技術向けに意味のあるルール一式をそろえ、不要なファイルをコミットしないようにする出発点を提供します。\n\n**技術的なポイント:**\n- ルート直下には広く使われる言語・技術のテンプレート、`Global` にはエディター・ツール・OS 向けのテンプレート、`community` にはそれ以外の特化したテンプレートを置く 3 層構成\n- `Global` のテンプレートは、グローバルな除外設定に加えるか、プロジェクトのテンプレートに統合して使うことが推奨されている\n- バージョンで内容が大きく変わるテンプレートは、ルートに現行版をバージョン名なしで置き、旧版はファイル名にバージョンを入れて `community/` に置く運用\n- 網羅性よりも「よく使われ、役に立つ」テンプレートを厳選する方針で、小さく有用なルールにまとめられないものは収録対象外\n- ライセンスは CC0-1.0\n\n**使いどころ:** 新しいプロジェクトの `.gitignore` を作るとき、使っている言語やエディター、OS に合ったテンプレートを組み合わせて出発点にするのに使えます。"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "physicsdolphin/nv-uefi-unlocker",
+      "starsGained": 1923,
+      "coveredOn": "2026-12-28"
+    },
+    {
+      "fullName": "poteto/noodle",
+      "starsGained": 1450,
+      "coveredOn": "2026-12-28"
+    },
+    {
+      "fullName": "dkaraush/tinyasr",
+      "starsGained": 2812,
+      "coveredOn": "2026-12-28"
+    },
+    {
+      "fullName": "anomalyco/blood",
+      "starsGained": 3757,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "janestreet/agent_skills",
+      "starsGained": 1019,
+      "coveredOn": "2026-12-28"
+    },
+    {
+      "fullName": "poteto/brainmaxxing",
+      "starsGained": 841,
+      "coveredOn": "2026-12-28"
+    },
+    {
+      "fullName": "mattpocock/skills",
+      "starsGained": 1233,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "kalil0321/reverse-api-engineer",
+      "starsGained": 1188,
+      "coveredOn": "2026-12-27"
+    }
+  ]
+}
