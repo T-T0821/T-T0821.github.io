@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-31",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "今回のトレンドでは、Claude Code や Codex などのコーディングエージェントから使われることを前提にしたプロジェクトが目立ちます。UI コンポーネント集の react-bits は shadcn の MCP サーバー経由でエージェントに部品を追加させられ、rea は MCP 経由でエージェントにリバースエンジニアリングをさせ、agent-sprite-forge はエージェントのスキルとして 2D ゲームの素材を作ります。音声分野では、音声クローンや吹き替えを手元の端末だけで動かす VoiceStudio が挙がっており、生成 AI をクラウドではなくローカルで動かす流れも見えます。なお ziglang/zig もリストに入っていましたが、README には Codeberg へ移ったとしか書かれていないため、解説は省きました。",
+  "repos": [
+    {
+      "fullName": "DavidHDev/react-bits",
+      "rank": 12,
+      "trendshiftId": 12738,
+      "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+      "language": "JavaScript",
+      "stars": 55996,
+      "starsGained": 10,
+      "createdAt": "2024-08-06T06:54:54Z",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "homepage": "https://reactbits.dev",
+      "summary": "**一言で:** React / Next.js 向けのアニメーション付きコンポーネントと背景を 220 以上そろえた無料のライブラリです。\n\n**解決する課題:** テキストアニメーションやカーソルエフェクト、シェーダーを使った背景のような見た目に凝った UI を、一から書かずにプロジェクトへ取り込めます。各コンポーネントにはパラメータを動かせるライブデモがあり、調整してから使えます。\n\n**技術的なポイント:**\n- カテゴリは Text Animations（33）、Animations（39）、Components（48）、Micro（34）、Backgrounds（67）の 5 つです。\n- 各コンポーネントは JavaScript / TypeScript と CSS / Tailwind の組み合わせで 4 種類あり、名前の末尾（例: `-TS-TW`）で選びます。\n- shadcn CLI か jsrepo で追加でき、コードを手で貼り付けることもできます。\n- `components.json` にレジストリを登録すると、shadcn の MCP サーバー経由で Claude Code、Cursor、Codex、VS Code、Antigravity からコンポーネントを探して追加できます。\n- 背景をコードや画像・動画として書き出す Background Studio など、ブラウザで使えるツールも 5 つあります。README のバッジではライセンスは MIT + Commons Clause です。テンプレートなどを追加した有料版の Pro もあります。\n\n**使いどころ:** ランディングページやポートフォリオなど、動きで印象を残したい Web ページに部品単位で取り込む用途に向きます。\n\n**始め方:**\n```bash\nnpx shadcn@latest add @react-bits/SplitText-TS-TW\n```"
+    },
+    {
+      "fullName": "debpalash/VoiceStudio",
+      "rank": 13,
+      "trendshiftId": 28176,
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "language": "Python",
+      "stars": 138842,
+      "starsGained": 10,
+      "createdAt": "2026-04-09T21:40:26Z",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "license": "AGPL-3.0",
+      "homepage": "https://voicestudio.sh",
+      "summary": "**一言で:** 音声クローン、音声デザイン、動画の吹き替え、音声入力、文字起こし、オーディオブック作成を端末上で完結させる、ElevenLabs の代わりとなるオープンソースのツールです。\n\n**解決する課題:** 音声合成や吹き替えをクラウドサービスに頼らず、手元の環境で動かせます。646 言語に対応していると README に書かれています。\n\n**技術的なポイント:**\n- クリーンな参照音声から声を複製する音声クローンと、言葉で説明した声を生成する音声デザインの機能があります。\n- 動画を翻訳し、元の発話のタイミングに合わせて吹き替える機能があります。\n- 画面ではモデル管理の機能も案内されており、ACE Music を使ってインスト曲や歌をローカルで作る機能（Music → Make Music）もあります。\n- ノート PC、デスクトップ、サーバー、スマートフォン、タブレットで動くとされています。\n- ライセンスは AGPL-3.0 で、別に VoiceStudio Pro とクラウド版の VoiceStudio Cloud もあります。\n\n**使いどころ:** 音声データを外部に出したくない環境でのナレーション作成や動画の多言語吹き替え、文字起こしに使えます。"
+    },
+    {
+      "fullName": "morluto/rea",
+      "rank": 15,
+      "trendshiftId": 82054,
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "language": "TypeScript",
+      "stars": 518351,
+      "starsGained": 9,
+      "createdAt": "2026-04-14T00:51:32Z",
+      "url": "https://github.com/morluto/rea",
+      "license": "MIT",
+      "homepage": "https://rea.tools",
+      "summary": "**一言で:** コーディングエージェントがアプリやゲーム、Web サイトの中身をローカルで調べ、機能の仕組みを根拠つきで説明できるようにするリバースエンジニアリング用ツールです。\n\n**解決する課題:** 気になる機能がどう動いているかを、ビルド済みの成果物や録画から、バイナリの命令レベルまでさかのぼって確かめられます。エージェントは結論だけでなく、調べた根拠と、どこまで調べたかという範囲もあわせて返します。\n\n**技術的なポイント:**\n- MCP 経由でエージェントから使うほか、個別の解析をターミナルから実行することもできます。\n- 返す根拠には、関数、モジュール同士の関係、ネットワークリクエストなどがあります。\n- ネイティブバイナリの解析には Hopper、Ghidra、IDA、Kuna のうち手元にあるものを使います。セットアップ時に確認したうえで Hopper を入れることもできます。\n- セットアップは既存の設定をバックアップしてから進みます。NixOS 向けのパッケージもあります。\n- 事例として、Notion のデスクトップアプリのコピー処理の追跡、Android の認証アプリ Aegis のログインコード生成の再現、DX-Ball の音の左右配置の計算を C で再実装して元のプログラムと 3,205 ケースで照合した例などが紹介されています。\n\n**使いどころ:** 既存アプリの機能の仕組みを調べて自分のプロジェクトで作り直すときや、CTF のバイナリ解析に使えます。\n\n**始め方:** 解析したいプロジェクトの外にある、信頼できるフォルダで実行します（Node.js が必要です）。\n```bash\nnpx rea-agents setup\n```"
+    },
+    {
+      "fullName": "0x0funky/agent-sprite-forge",
+      "rank": 16,
+      "trendshiftId": 42911,
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "language": "Python",
+      "stars": 15923,
+      "starsGained": 10,
+      "createdAt": "2026-04-23T20:52:52Z",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "license": "MIT",
+      "summary": "**一言で:** 依頼からキャラクター、動き、マップ、ブラウザで遊べるゲームまで、2D ゲームの素材を作るエージェント用スキル集です。\n\n**解決する課題:** 2D ゲームのドット絵やアニメーションを、コーディングエージェントに頼むだけで指定のスタイルで作れます。AI のサブスクリプションが 1 つあれば使え、API キーは要らないとされています。\n\n**技術的なポイント:**\n- Claude Code、Codex、Grok、Antigravity に対応しています。\n- 8-bit、16-bit、HD-2D、白黒の 2 色、墨絵風など、スタイルを言葉や参考画像で指定できます。決まった見た目はありません。エージェントがまずゲーム内の小さな場所を 3〜4 種類のスタイルで描き、選んだスタイルに以降の素材がそろいます。\n- README の例では Claude が指示と 1 ピクセル単位の修正を、Codex が描画を担い、動画生成モデルは使っていません。\n- 背景、地面、キャラクター、エフェクトなどのレイヤーを分けて作って重ねます。平面の絵に奥行きやライティングを付けることもできます。\n- 紹介されているゲーム HUNDRED BONES は作者たちが開発中のもので、そのコードと素材はこのリポジトリやライセンスには含まれません。\n\n**使いどころ:** 個人や小規模チームでの 2D ゲームのプロトタイプづくりや、スタイルをそろえた素材の量産に使えます。"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "poteto/brainmaxxing",
+      "starsGained": 37,
+      "coveredOn": "2026-12-28"
+    },
+    {
+      "fullName": "odysseus-dev/odysseus",
+      "starsGained": 22,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "soxoj/maigret",
+      "starsGained": 22,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "kalil0321/reverse-api-engineer",
+      "starsGained": 22,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "pingdotgg/t3code",
+      "starsGained": 19,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "opendatalab/MinerU",
+      "starsGained": 15,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "bytedance/deer-flow",
+      "starsGained": 13,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "sindresorhus/awesome",
+      "starsGained": 13,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "firecrawl/firecrawl",
+      "starsGained": 12,
+      "coveredOn": "2026-12-29"
+    },
+    {
+      "fullName": "mattpocock/skills",
+      "starsGained": 12,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "starsGained": 11,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "thesysdev/openui",
+      "starsGained": 10,
+      "coveredOn": "2026-12-06"
+    }
+  ]
+}
