@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-28",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "今回のトレンドは、AI エージェントを「スキル」で拡張・運用するためのリポジトリが目立ちます。SKILL.md 形式のスキル集（Jane Street）、スキルを軸にしたエージェントのオーケストレーション（Noodle）、Claude Code に Markdown ベースの永続メモリと学習ループを足す仕組み（Brainmaxxing）と、エージェントの使い方そのものを整える道具が並びました。一方で、ローカル実行の AI を支える低レイヤーの話題も強く、INT4 量子化モデルでモバイル・デスクトップ・ブラウザー上の多言語音声認識を実現する tinyasr や、UEFI 段階で NVIDIA GPU の Tensor 演算の制限を解除する Rust 製ツールが注目を集めています。",
+  "repos": [
+    {
+      "fullName": "physicsdolphin/nv-uefi-unlocker",
+      "rank": 2,
+      "trendshiftId": 322431,
+      "description": "UEFI pre-driver NVIDIA GPU unlocker for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> V67 four-write payload, read-back verified. Verified on most RTX 20 30 40 Series.",
+      "language": "Rust",
+      "stars": 7678,
+      "starsGained": 1923,
+      "createdAt": "2026-10-26T06:22:24Z",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "license": "GPL-2.0",
+      "summary": "**一言で:** OS やドライバーが読み込まれる前の UEFI 段階で、GeForce GTX 16 / RTX 20・30・40 系 GPU の Tensor 演算の速度制限などを解除する Rust 製ツールです。\n\n**解決する課題:** README によれば、GeForce では FP32 累加の Tensor 演算経路が出荷時に半速に制限されており、AI 処理の性能が抑えられています。このツールは USB メモリから起動して解除処理を行った後に Windows や Linux などへ引き継ぐことで、VBIOS を書き換えずにこの制限を外します。解除状態は揮発性で、完全に電源を切ると元に戻ります。\n\n**技術的なポイント:**\n- 説明文によると、SEC2 のスクラブ → FWSEC/WPR2 → 署名済み Booter → 書き込みペイロードという順でチェーンし、書き込み後に読み戻して検証します。解除状態は起動のたびにローダーが再適用します。\n- RTX 20/30/40 系では FP16/BF16/TF32（40 系は FP8 も）の半速制限を解除し、最大約 2 倍になるとしています。README の実測値は Tensor スループット最大約 2.6 倍、画像・動画生成 +14〜75%、LLM 推論の prefill 最大 +19%（decode +5%）で、電力上限や精度経路によって変わると明記されています。\n- 無効化されている健全な TPC/SM の回収（`tpc_unlock`・`gpc_unlock`、40 系は OS 上で実行する `ssdiag --ovr-race`）、Quadro 向けハードウェア描画経路の有効化、ReBAR / BAR1 拡張も扱います。RTX 30 系の SM 回収は現時点では不可とされています。\n- Pascal 以前、GA100、Hopper、RTX 50 は非対応です。`tpc_unlock`/`gpc_unlock` や ReBAR などの構成変更は S3 スリープと両立しないため、S4 かコールドブートでの利用が推奨されています。\n- カードごとの実測・既知の制限は互換性マトリクスやコミュニティ報告（Issue）で管理されており、同じ型番でも結果が異なりうる前提の情報提供になっています。\n\n**使いどころ:** 対応世代の GeForce でローカルの学習・推論や画像生成を行っていて、Tensor 演算の性能を引き上げたい場合の選択肢です。ファームウェアレベルの低レイヤー操作なので、FAQ の安全上の注意や自分のカードの実績を確認したうえで試すものです。"
+    },
+    {
+      "fullName": "poteto/noodle",
+      "rank": 3,
+      "trendshiftId": 365561,
+      "description": "Orchestrate agents using skills",
+      "language": "Go",
+      "stars": 4166,
+      "starsGained": 1450,
+      "createdAt": "2026-02-22T03:30:41Z",
+      "url": "https://github.com/poteto/noodle",
+      "license": "MIT",
+      "homepage": "https://poteto.github.io/noodle/",
+      "summary": "**一言で:** スキルを使って AI エージェントをオーケストレーションする Go 製ツールです。\n\n**解決する課題:** 複数のエージェントを「スキル」を単位にして組み立て・指揮することを目的としています。README 自体はごく短く、具体的な機能の詳細は外部のドキュメントサイトに委ねられています。\n\n**技術的なポイント:**\n- 本体は Go で実装されています（ライセンスは MIT）。\n- インストールは、エージェントに INSTALL.md の手順を読ませてセットアップさせる方式が案内されており、手動で入れる場合は Getting Started ガイドに従います。\n- 開発時のビルドとチェック（lint・テスト・vet）は `pnpm build` / `pnpm check` で実行する構成です。\n\n**使いどころ:** コーディングエージェントをスキルベースで組み合わせて運用したいときに、詳細はドキュメントを確認したうえで検討する候補です。"
+    },
+    {
+      "fullName": "dkaraush/tinyasr",
+      "rank": 4,
+      "trendshiftId": 360123,
+      "description": "Lightweight speech recognition library and collection of quantized INT4 models bringing competitive, multilingual ASR accuracy at a tiny download size (~30–38 MiB per model) for 75 languages to every device — mobile, desktop, and browser (WebAssembly).",
+      "language": "HTML",
+      "stars": 14521,
+      "starsGained": 2812,
+      "createdAt": "2026-11-09T11:36:19Z",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "license": "Apache-2.0",
+      "homepage": "https://dkaraush.github.io/tinyasr/web/",
+      "summary": "**一言で:** 75 言語に対応した INT4 量子化 Zipformer モデル（1 モデル約 30〜38 MiB）と、それをモバイル・デスクトップ・ブラウザーで動かす軽量な音声認識ライブラリです。\n\n**解決する課題:** 多言語で実用的な精度の音声認識を、小さなダウンロードサイズとメモリ（RAM 約 120 MiB）で端末上で動かせるようにします。README のベンチマークでは、多くの言語で MLKit や Apple の音声認識と同等以上の WER/CER が示されています。\n\n**技術的なポイント:**\n- 依存ライブラリのないマルチスレッドの Rust 実装で、ARM（i8mm、dotprod、NEON）、x86_64（AVX-512 VNNI、AVX-VNNI、AVX2、AVX）、WebAssembly（SIMD128、Relaxed SIMD）向けの SIMD カーネルを備えます。\n- 速度の目安は、Galaxy Z Fold7 で実時間の約 48 倍、Apple Silicon（M5 Pro・4 スレッド）で約 155 倍、シングルスレッドの WebAssembly で約 65 倍（いずれも全文脈の 2 パス目・`beam=4`）。\n- リアルタイム更新のストリーミング認識と、録音完了後に精度を高める 2 パス目の処理を両立し、音声用のメモリは約 2〜3 MiB で一定です。\n- 句読点・大文字化・単語タイムスタンプ・長文の段落分割（`tinypar`）・Silero VAD・発話終了検出を内蔵し、78 言語の話者言語識別 `tinylid`（約 4 MiB）も独自の C API で提供します。\n- C API（`include/tinyasr.h`）経由で静的ライブラリとして組み込めるほか、モデルは Hugging Face で公開されています。\n\n**使いどころ:** アプリやブラウザーにオフラインの多言語音声入力・文字起こしを組み込みたい場合や、クラウド API を使わずに端末上で音声認識を完結させたい場合に向きます。\n\n**始め方:**\n```bash\ncargo build --release --features c-api\n```"
+    },
+    {
+      "fullName": "janestreet/agent_skills",
+      "rank": 6,
+      "trendshiftId": 340099,
+      "description": "Agent skills",
+      "language": "",
+      "stars": 23379,
+      "starsGained": 1019,
+      "createdAt": "2026-11-03T16:50:21Z",
+      "url": "https://github.com/janestreet/agent_skills",
+      "license": "MIT",
+      "summary": "**一言で:** Jane Street が社内で使っている AI エージェント／チャットボット向けのスキル集です。\n\n**解決する課題:** 社内で日常的に使っているスキルを公開し、その知見を共有することを目的としています。現在収録されているのは、ソクラテス式問答法で特定のトピックを教える厳格な個人チューターにする `socratic-tutor` です。\n\n**技術的なポイント:**\n- 各スキルは `SKILL.md` を含むディレクトリで、共通の SKILL.md 形式に対応したコーディングエージェントならスキル用フォルダーにコピーするだけで使えます。\n- `socratic-tutor` は、診断、0〜5 段階のスキルマップ、1 問ずつの出題、間隔反復の復習、最終評価という流れで学習を進めます。\n- 通常のチャットボットでも、`SKILL.md` の本文をチャットやシステムプロンプトに貼り付ければ使えます。\n- 社内リポジトリからのエクスポートであり、新しいスキルの追加や本文を変える Pull Request は受け付けていません（動作不良の Issue は歓迎）。\n\n**使いどころ:** エージェントを新しい技術や分野の学習相手として使いたいときや、実運用されているスキルの書き方の参考例として読むのに向きます。"
+    },
+    {
+      "fullName": "poteto/brainmaxxing",
+      "rank": 7,
+      "trendshiftId": 63075,
+      "description": "stupid simple persistent memory and skill improvement",
+      "language": "Python",
+      "stars": 1868,
+      "starsGained": 841,
+      "createdAt": "2026-02-27T06:34:07Z",
+      "url": "https://github.com/poteto/brainmaxxing",
+      "license": "MIT",
+      "summary": "**一言で:** Claude Code に、セッション開始時に読み込まれ学んだことを書き足していく Markdown ベースの永続メモリとスキル改善の仕組みを加えるものです。\n\n**解決する課題:** セッションをまたいでエージェントが学んだことや、ユーザーの修正・好みを忘れてしまう問題に対して、メモリを Markdown のボールトとして残し、スキルや原則を継続的に改善していけるようにします。ボールトは Obsidian のボールトでもあるので、人間もエージェントの記憶を閲覧できます。\n\n**技術的なポイント:**\n- スターター内容として 16 のエンジニアリング原則と 6 つのスキルが付属します。\n- 学習ループは、セッション後に会話から覚えるべきことを書き出す `/reflect`、スキルと記憶の矛盾を見つけて改善案を出し古いメモを整理する `/meditate`、過去の会話履歴から取りこぼしたパターンを掘り起こす `/ruminate` で構成されます。\n- 作業支援として、タスクを段階的な計画に分解して `brain/plans/` に書く `/plan`（実装はしない）と、原則に基づいてコードや計画をレビューする `/review` があります。\n- 2 つのフックで、起動時のブレイン索引の注入と、ファイル変更時の索引の再構築を行います。README では `/reflect` だけでも価値の大半が得られるとしています。\n\n**使いどころ:** Claude Code を同じプロジェクトで継続的に使っていて、指摘した内容やチームの原則をエージェントに蓄積させたい場合に向きます。導入時にはプロジェクトの `brain/`・`.agents/skills/`・`.claude/hooks/`・`.claude/settings.json`・`CLAUDE.md` に変更が入る点を理解しておく必要があります。"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "anomalyco/blood",
+      "starsGained": 3757,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "mattpocock/skills",
+      "starsGained": 1233,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "kalil0321/reverse-api-engineer",
+      "starsGained": 1188,
+      "coveredOn": "2026-12-27"
+    }
+  ]
+}
