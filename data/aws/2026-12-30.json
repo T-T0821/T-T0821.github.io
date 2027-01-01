@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-30",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "今日の AWS はデータベース暗号化、認証情報、AMI ガバナンスといったセキュリティと運用管理まわりの機能追加が中心でした。RDS Blue/Green Deployments で KMS キーの変更が可能になり、WorkSpaces Personal では IAM ロールで長期アクセスキーを置かずに済むようになりました。EC2 の Allowed AMIs は Organizations や OU 単位の許可に対応し、大規模環境での統制がしやすくなっています。論文では、AWS と Azure をまたいで FaaS ワークフローの配置と関数融合を最適化する XFaaS が発表されました。",
+  "news": [
+    {
+      "title": "Amazon RDS Blue/Green Deployments で、データベースの暗号化を最小限のダウンタイムで変更可能に",
+      "original": "Amazon RDS Blue/Green Deployments now support changing database encryption with minimal downtime",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/",
+      "source": "AWS What's New",
+      "date": "2026-12-29",
+      "authors": [],
+      "summary": "RDS Blue/Green Deployments で、green 環境を blue 環境とは別の AWS KMS キーで暗号化できるようになりました。暗号化されていないデータベースを AWS マネージドキーやカスタマーマネージドキーで暗号化することも、暗号化済みデータベースの KMS キーを別のキーに切り替えることもできます。これまで本番データベースの暗号化設定を変えるには、スナップショットを取って別の KMS キーで復元する必要がありました。",
+      "impact": "未暗号化のまま運用している本番 RDS の暗号化や KMS キーのローテーション・移行を、スナップショットからの復元に頼らず Blue/Green の切り替えで進められます。"
+    },
+    {
+      "title": "Amazon WorkSpaces Personal が IAM ロールに対応",
+      "original": "Amazon WorkSpaces now supports Identity and Access Management (IAM) roles for WorkSpaces Personal",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/",
+      "source": "AWS What's New",
+      "date": "2026-12-29",
+      "authors": [],
+      "summary": "Amazon WorkSpaces Personal が AWS IAM ロールに対応し、個々の WorkSpace またはディレクトリ内のすべての WorkSpace が、デスクトップに長期アクセスキーを置かずに AWS サービスへアクセスできるようになりました。これまで Amazon S3 や Amazon CloudWatch などを使うには、IAM ユーザーを作って各デスクトップにアクセスキーを配る必要がありました。IAM ロールを使うと、アプリケーションやスクリプト、AWS CLI、SDK は一時的な認証情報を使います。",
+      "impact": "WorkSpaces 上に配布していた長期アクセスキーをなくし、キーの漏えいリスクと管理の手間を減らせます。"
+    },
+    {
+      "title": "Amazon EC2 の Allowed AMIs が Organizations と OU に対応",
+      "original": "Amazon EC2 supports Organizations and OUs in Allowed AMIs",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
+      "source": "AWS What's New",
+      "date": "2026-12-29",
+      "authors": [],
+      "summary": "Amazon EC2 で、AMI に組織パス（organization path）を付与し、そのパスを Allowed AMIs で使って組織や組織単位（OU）からの AMI を許可できるようになりました。組織パスの付与を有効にすると、そのリージョンで新しく作成されるすべての AMI に、所有アカウントの組織パスが EC2 によって追加されます。個々のアカウントのリストを管理する代わりに、1 つの設定で AMI ガバナンスを大規模に適用できます。",
+      "impact": "マルチアカウント環境で、承認済み AMI の許可リストを OU 単位でまとめて管理でき、アカウント追加のたびにリストを更新する運用を減らせます。"
+    },
+    {
+      "title": "Amazon Connect Customer で、エージェントごとに後処理（ACW）を無効化可能に",
+      "original": "Amazon Connect Customer now lets you disable after contact work for individual agents",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
+      "source": "AWS What's New",
+      "date": "2026-12-29",
+      "authors": [],
+      "summary": "Amazon Connect Customer で、コンタクトセンターの管理者が個々のエージェントについて After Contact Work（ACW、通話後の後処理）を無効にできるようになり、コンタクト終了後すぐ次のコンタクトへ移れます。これまでは ACW がすべてのコンタクトに適用され、省略したり必要なときだけ入ったりすることはできませんでした。また、フォローアップが必要な場合に、エージェントがタイムアウトを設定可能な ACW を手動で要求できるようにもなりました。",
+      "impact": "Amazon Connect でコンタクトセンターを構築・運用しているチームは、定型的な対応の多いエージェントから ACW を外して処理効率を調整できます。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "XFaaS：パブリッククラウドをまたぐ FaaS ワークフローの、コストとレイテンシを考慮した配置と関数融合",
+      "original": "XFaaS: Cost- and Latency-Aware Placement and Fusion of FaaS Workflows across Public Clouds",
+      "url": "https://arxiv.org/abs/2612.45959",
+      "source": "arXiv",
+      "date": "2026-12-29",
+      "authors": [
+        "Varad Kulkarni",
+        "Aakash Khochare",
+        "Tuhin Khare",
+        "Yogesh Simmhan"
+      ],
+      "summary": "プロバイダに依存しない FaaS ワークフローを、プロバイダネイティブのサブワークフローにコンパイルし、クラウド間の実行に必要なラッパー、キュー、コネクタ関数を自動生成するシステム XFaaS を提案しています。ワークフローを順序付きの DAG セグメント列としてモデル化し、動的計画法（DP）で最小レイテンシの配置を求め、さらに予算を考慮して関数融合と配置を同時に選ぶ DP も示しています。AWS Lambda + Step Functions と Azure Functions + Durable Functions で実装・評価し、配置のみの DP と比べて、融合と配置の同時最適化でエンドツーエンドのレイテンシを最大約 82.5%、モデル化した呼び出しあたりコストを最大約 99.9% 削減しました。",
+      "why": "Step Functions と Lambda を使うワークフローについて、関数の融合や別クラウドへの配置がレイテンシとコストにどう効くか、効かない条件も含めて実測で示しており、マルチクラウドやワークフロー設計の判断材料になります。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "プロバイダ非依存の FaaS ワークフロー（DAG）を AWS Step Functions と Azure Durable Functions のネイティブなサブワークフローにコンパイルし、クラウドをまたいで実行・最適化するシステム XFaaS を提案しています。どのセグメントをどのプロバイダ・リージョンで実行するかの配置と、連続する関数をまとめる関数融合を、レイテンシとコストのモデルに基づいて決めます。",
+        "novelty": "既存研究は関数単位の移植性（GoDeploy、QuickFaaS など）、連合型サービスの選択、ワークフロースケジューリング、単一プラットフォーム内の融合（WiseFuse、Orion など）を個別に扱っていました。XFaaS は、ネイティブなサブワークフローとクラウド間コネクタの生成に加え、複数のプロバイダ・リージョンにまたがる配置と関数融合を同時に最適化する点が新しいとしています。CCGrid 2023 の予備版にあった 2 分割のヒューリスティック配置と貪欲法による融合を、最適な DP アルゴリズム 2 つに置き換えています。",
+        "method": "ワークフローを線形の背骨に沿った N 個の順序付きユニットに分け、K 個のデプロイ先に対して、各ユニットの実行レイテンシと境界レイテンシ（同一ターゲット内の遷移またはキュー経由の転送）の和を最小にする配置を O(NK²) の DP で厳密に求めます。融合と配置の同時最適化では、融合区間のレイテンシを構成関数の実行時間の和、メモリを構成関数の最大値とみなし、コストを 10⁻⁶ USD 単位・最大 1000 状態に離散化した予算制約付き DP を O(N²K²T) で解きます。ターゲットが変わる境界では宛先リージョンにキューを用意し、push コネクタと trigger コネクタで非同期に下流のサブワークフローを起動するため、デプロイ後の XFaaS は実行経路に入りません。AWS Step Functions の状態サイズ上限 256KB や Azure キューの受信上限 64KB などの制約は、計画時に実行不可能として除外します。",
+        "validation": "XFBench の 4 ワークフロー（Graph、Image、Math、Text）を使い、AWS と Azure の 5 リージョン、283 構成で、ペイロードサイズ、静的・動的リクエストレート、配置や融合の選択肢、プランナのスケーリングを変えて評価しました。融合と配置の同時最適化は、配置のみの DP と比べてレイテンシを最大約 82.5%（Graph・大ペイロード）、モデル化コストを最大約 99.9%（Math・小ペイロード）削減し、平均ではそれぞれ約 55%、約 48% の削減でした。単一リージョンでのクラウド間配置では、Image・中ペイロードで単一分割のベースラインよりレイテンシを最大約 28.4% 改善しましたが、マルチリージョンの実験では、リージョン間のオーバーヘッドが配置の利点を上回るため、プランナは 1 つのリージョンを選びました。",
+        "discussion": "最適性が保証されるのは、与えられた順序付きユニットとレイテンシ・コスト推定のもとだけで、任意の DAG 分割や並列分岐をまたぐ融合には対応していません。関数はステートレスで副作用がないと仮定しており、コールドスタート、リトライ、メモリに応じた CPU 割り当てなどで実測と推定がずれる可能性があります。コストはプロバイダの請求額ではなくモデル化した値です。",
+        "next": [
+          {
+            "title": "Characterizing FaaS workflows on public clouds: the good, the bad and the ugly",
+            "reason": "XFaaS のプラットフォーム特性とコストモデルの出典で、AWS と Azure の FaaS ワークフローの違いを詳しく理解できます。"
+          },
+          {
+            "title": "XFBench: a cross-cloud benchmark suite for evaluating FaaS workflow platforms",
+            "reason": "評価に使われた 4 ワークフローとペイロード・リクエストパターンの定義が載っているベンチマークです。"
+          },
+          {
+            "title": "Orion and the three rights: sizing, bundling, and prewarming for serverless DAGs",
+            "reason": "単一プラットフォーム内での関数サイジングとバンドリング（融合）を扱う関連研究で、XFaaS の融合最適化と比較できます。"
+          }
+        ]
+      }
+    }
+  ]
+}

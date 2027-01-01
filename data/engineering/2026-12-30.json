@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-30",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "今日は、コーディングエージェントの成果物を「どう受け入れ、どう評価するか」を扱う研究が目立ちました。エージェント自身のテストや合意に頼らず外部の証拠でマージを判断する実践の提案や、生成コードの保守性を後続の作業の難しさとして測る評価枠組みなど、機能的な正しさの先を問う論文が並んでいます。ニュースでは、AI コーディングエージェントが開発ライフサイクルや組織・キャリアに与える影響を論じた QCon AI の講演と、社内ナレッジを RAG・MCP 経由で AI から使うための具体的なパイプライン解説がありました。",
+  "news": [
+    {
+      "title": "QCon AI New York 2026: エンジニアリング組織の未来",
+      "original": "QCon AI New York 2026: The Future of the Engineering Org",
+      "url": "https://www.infoq.com/news/2026/12/future-engineering-org/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-12-29",
+      "authors": [],
+      "summary": "QCon AI New York 2026 で、Gather.dev の創業者兼 CTO である Peter Bell 氏が、AI コーディングエージェントがソフトウェア開発ライフサイクル、組織の知識、チーム構成、エンジニアのキャリアをどう変えつつあるかを講演しました。InfoQ の Daniel Dominguez 氏によるレポートです。",
+      "impact": "AI エージェントの導入にあわせてチームの形や役割、キャリアパスを見直そうとしているエンジニアリングマネージャーの検討材料になります。"
+    },
+    {
+      "title": "記事: 企業のナレッジを RAG に取り込む — Confluence から Markdown、AI 検索まで",
+      "original": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+      "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-12-29",
+      "authors": [],
+      "summary": "Confluence のコンテンツを相互にリンクした Markdown コーパスへ変換し、人による検索と RAG の両方に使うパイプラインを解説した記事です。グラフを意識したクロール、ADF の変換、リンクの書き換え、差分同期に続いて、SQLite を使ったチャンク分割とハイブリッド検索を扱います。さらに MCP 連携により、出典をたどれる検索結果を AI クライアントに提供します。",
+      "impact": "社内ドキュメントを AI アシスタントやエージェントから参照させたいチームにとって、変換から検索・MCP 公開までの実装手順の参考になります。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "AgenticOps: コーディングエージェントの成果を「合意」ではなく「証拠」で受け入れる",
+      "original": "AgenticOps: Accepting the Work of Coding Agents on Evidence, Not Agreement",
+      "url": "https://arxiv.org/abs/2612.45715",
+      "source": "arXiv",
+      "date": "2026-12-29",
+      "authors": [
+        "Yongyao Duan",
+        "Xiangzhen Gan",
+        "Peng Luo",
+        "Da Lei"
+      ],
+      "summary": "作業するエージェントが制御できない外部の証拠で受け入れを決める開発実践 AgenticOps を提案しています。受け入れ基準を作業前に定め、マージ候補の正確なバージョンを検査し、タスクの担当者の記録、公開済みコミットからの引き継ぎ、承認権限を持たない欠陥報告を仕組みとして支えます。7 プロジェクト・21 実装の比較では、作者自身のテストを全部通した 14 実装のうち、隠しテストも全部通ったのは 1 つだけでした。",
+      "why": "エージェントの「完了しました」をどこまで信じてマージしてよいかという、導入現場の切実な問いに実データで答えているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "コーディングエージェントを運用する際、受け入れ（マージ）の判断を、作業したエージェントが制御できない証拠に基づかせる実践 AgenticOps を定義し、6 つの最低要件（作業前の受け入れ基準、タスクごとに一人の担当者とリースの失効・移譲、作者以外によるチェック、特定バージョンでの統合と検査、そのバージョンへの受け入れ・却下の記録、レビュー予算と停止ルール）を示しました。これを支える社内システム Scion と CSGClaw を説明し、組織での 6 週間の利用記録と制御実験で検証しています。",
+        "novelty": "従来の AgentOps 研究がエージェントの挙動のトレースや障害の診断（可観測性）を中心にしていたのに対し、本研究は「できたソフトウェアが受け入れ基準を満たすか」を運用の単位に置いています。同じ全プロジェクト実装に対して、作者のテスト、同じモデルの他メンバーのテスト、レビューエージェントの判定を隠しテストと対にして比較した点や、チームを同じトークン量の単一エージェントと比べた点も特徴です。",
+        "method": "Scion はエージェントが issue を取得（claim）できるバージョン管理・協業サーバーで、数分ごとに更新が必要なリースと現在の保持者を示すフェンシングトークンを持ちます。リースが切れた古い作業者が戻ってきても、マージ要求時のトークン、期待する head コミット、マージ後の版に対する必須チェックの 3 点で誤ったバージョンの取り込みを防ぎます。エージェントは重大度つきの事前レビュー報告を出せますが承認はできず、自分のレビューは取得できません。制御実験では、3 人のメンバーが独立に実装し、スクリプトで 3 つのテストスイートと 3 つの実装を総当たりで実行して基盤を選ぶ Select などのプロセスを比較しました。",
+        "validation": "NL2Repo-Bench 由来の 7 プロジェクト・21 実装で、作者のテストを全部通した 14 実装のうち隠しテストをすべて通したのは 1 つで、うち 4 つは隠しテストで 0 点でした。15 組中 9 組で、他メンバーのテストは隠しテストの低い実装を上位に順位づけしました。組織の 6 週間の記録では、承認が任意のブランチでマージされた 380 件のうち 297 件が承認もエージェントのレビューもないままマージされていました。",
+        "discussion": "制御実験は少数のプロジェクトで構成ごとに 1 回ずつの実行で、比較は記述的なものにとどまると著者自身が述べています。実験では全エージェントが 1 つのアカウントを共有し役割分離はプロンプト頼みだったこと、本番ログにはマージ要求がトークンや head コミットを付けていたかが記録されていないことも限界です。外部判定の結果だけを学習データに入れるという学習ループは今後の課題とされています。",
+        "next": [
+          {
+            "title": "NL2Repo-Bench: Towards Long-Horizon Repository Generation Evaluation of Coding Agents",
+            "reason": "本研究の制御実験が使った、要件文書と空のワークスペースからリポジトリを作らせるベンチマークの設計を知るため。"
+          },
+          {
+            "title": "When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction",
+            "reason": "同じコストでの単一エージェントと並列サブエージェントの比較という、本研究が最も近いとする先行研究のため。"
+          },
+          {
+            "title": "An Experimental Evaluation of the Assumption of Independence in Multiversion Programming",
+            "reason": "独立に書かれた複数版が同時に失敗しやすいという、エージェント間の合意が証拠になりにくい根拠の古典的研究のため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "エージェント生成コードの保守性評価を見直す: 複数の役割・複数の保守者による枠組み",
+      "original": "Rethinking Maintainability Evaluation for Agent-Generated Code: A Multi-Role, Multi-Maintainer Framework",
+      "url": "https://arxiv.org/abs/2612.45894",
+      "source": "arXiv",
+      "date": "2026-12-29",
+      "authors": [
+        "Mo Chi",
+        "Aochuan Chen",
+        "Chenyi Zi",
+        "Peisong Wang"
+      ],
+      "summary": "生成されたコードを凍結し、固定した後続の作業者が次のタスクをどれだけ難しく感じるかで保守性を測る枠組みを提案し、CarryBench として実装しました。9 つの生成モデルが Python・Go・Rust・C++ で 13 件のリポジトリ規模のプログラムを書き、解析性・再利用性・テスト容易性の 3 つの要求を 3 つの保守者プロファイルで評価しています。保守要求ごとに生成モデルの順位はほとんど一致せず、クラスの凝集度のような静的指標も後続作業の容易さとは一貫して対応しませんでした。",
+      "why": "「テストが通る」の先にある、生成コードを次に触る人やエージェントにとっての扱いやすさを、生成者と作業者を切り分けて測ろうとしているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "エージェントが生成したコードの保守性を「凍結した成果物に対し、固定した後続の作業者が指定された次のタスクを行うときの難しさ」と定義し、複数の役割・複数の保守者で評価する枠組みを提案しました。これを CarryBench として具体化し、解析性（Analysability）、再利用性（Reusability）、テスト容易性（Testability）の 3 つの保守要求を別々のタスクで測ります。",
+        "novelty": "既存の保守性ベンチマークの多くは 1 種類の後続作業だけを測り、エージェントに自分の出力を扱わせるため、スコアに成果物と作業者の性質が混ざっていました。本研究は成果物を凍結して保守者を固定し、同じ成果物で異なる保守要求を個別に観察できるようにしたうえで、3 つの保守者プロファイルで繰り返して順位の移りやすさも調べています。",
+        "method": "Stage I では生成モデルが参照プログラムの実行ファイルとドキュメントだけを手がかりに ProgramBench の 13 ケースを再実装し、Stage II ではその成果物を凍結して保守者に渡します。解析性では観察者がソースだけを読み、実行せずに終了コードや標準出力・標準エラーを予測します。再利用性では利用者ビルダーが成果物を呼び出す新しい利用コードを作り、実行ファイルを何もしないものに差し替えると失敗すること（no-op 置換チェック）を条件にして再実装による近道を排除します。テスト容易性ではテスターがブラックボックスのテストスイートを書き、ソースを見ない独立した 2 回の再実行での一致を受け入れ条件にします。",
+        "validation": "9 つの生成モデルと 3 つの保守者プロファイル（DeepSeek V4 Flash、HY3、Kimi K2.7 Code）で評価しました。同じ保守者のもとで保守要求どうしの順位一致（Kendall の τa の平均）は +0.04、−0.02、−0.07 とほぼ一致せず、保守者間の一致は再利用性（ソース再利用率で平均 +0.46）が最も高く、解析性は +0.16 でした。凝集度指標 LCOM_HS と 4 つの後続結果のケース内順位相関は −0.11〜+0.21 と弱く符号も混在し、事前に定めたソース特徴ブロックでは、字句的な構成が解析性スコアの残差の 13.80〜23.28% を説明しました。",
+        "discussion": "各保守要求のタスク設計は 1 種類で、ケースは ProgramBench の 13 件に限られ、保守者はすべて LLM ベースのコーディングエージェントです。ソース特徴と結果の関連は観察的なもので因果ではないと明記されています。著者らは、想定する後続作業に合わせて生成モデルを選ぶ使い方や、リファクタリングの効果検証への応用を展望として挙げています。",
+        "next": [
+          {
+            "title": "ProgramBench: Can language models rebuild programs from scratch?",
+            "reason": "CarryBench の 13 ケースと参照プログラム・振る舞いテストの出どころであるため。"
+          },
+          {
+            "title": "Needle in the repo: A benchmark for maintainability in AI-generated repository edits",
+            "reason": "機能テストを通っても残る保守性の問題を構造的なオラクルで捉える、比較対象の先行ベンチマークであるため。"
+          },
+          {
+            "title": "SlopCodeBench: Benchmarking how coding agents degrade over long-horizon iterative tasks",
+            "reason": "繰り返しの拡張でコードの構造がどう劣化するかを追う研究で、本研究とは別の切り口から保守性を測っているため。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "要件が選択の余地を残すとき: コーディングエージェントはどう質問し、何を仮定し、どう実装するか",
+      "original": "When Requirements Leave Choices Open: How Coding Agents Ask, Assume, and Implement",
+      "url": "https://arxiv.org/abs/2612.46079",
+      "source": "arXiv",
+      "date": "2026-12-29",
+      "authors": [
+        "Kunyi Li",
+        "Long Wang",
+        "Sai Wu",
+        "Fangwen Mu"
+      ],
+      "summary": "曖昧な要件のもとで、コーディングエージェントが未解決の個々の振る舞いの選択（論文では stakeholder decisions と呼ぶ）のうち、どれを確認のために質問し、どれを黙って決め、最終的に何を実装するかを、確認から実装まで一つずつ追跡する研究です。制御されたベンチマーク DClar-Bench を使って分析しています。",
+      "why": "質問すれば成果が上がるかだけでなく、エージェントがどの判断を人に確認せず自分で決めてしまうかを見る視点は、要件の渡し方を考えるうえで実務に直結するためです。"
+    },
+    {
+      "title": "エージェントを使うソフトウェア開発環境を評価するためのフレームワーク",
+      "original": "A Framework for Assessing Agentic Software Development Environments",
+      "url": "https://arxiv.org/abs/2612.44951",
+      "source": "arXiv",
+      "date": "2026-12-28",
+      "authors": [
+        "Alfonso Fuggetta",
+        "Damian Andrew Tamburri"
+      ],
+      "summary": "コーディングエージェントを導入する組織は次々に現れる手法・プレイブック・ツールを比較し、何をどう採用するかを決める安定した方法を持っていない、という問題に対し、生成 AI を使った開発環境を評価するフレームワークを提案しています。評価の次元は、環境が明示的な形にしておくべき 4 種類の知識で、次のモデルが出ても変わらない言語モデルの性質から導かれています。各次元には、成果物の形式性などで定義された成熟度レベルがあります。",
+      "why": "個々のツールの流行に左右されずに、自分たちのエージェント開発環境の成熟度を点検する枠組みとして使える可能性があるためです。"
+    }
+  ]
+}

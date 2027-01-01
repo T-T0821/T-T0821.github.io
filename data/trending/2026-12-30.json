@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-30",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "今回のトレンドは、AI エージェントを自分の環境で動かすための基盤に関心が集まっていることがはっきり表れています。チャットやブラウザ操作、メール、カレンダーまでを一つにまとめるセルフホスト型ワークスペース（Odysseus）と、サブエージェント・メモリ・サンドボックスを備えた長時間タスク向けのエージェントハーネス（DeerFlow）が並びました。あわせて、PDF や Office 文書を LLM が扱いやすい Markdown/JSON に変換する MinerU のように、エージェントに渡すデータを整えるツールも上位にいます。AI 以外では、ユーザー名から複数サイトのアカウントを調べる OSINT ツール Maigret と、定番の厳選リンク集 awesome が引き続き注目されています。",
+  "repos": [
+    {
+      "fullName": "odysseus-dev/odysseus",
+      "rank": 2,
+      "trendshiftId": 43167,
+      "description": "Self-hosted AI workspace. ",
+      "language": "Python",
+      "stars": 96832,
+      "starsGained": 22,
+      "createdAt": "2026-05-31T14:05:51Z",
+      "url": "https://github.com/odysseus-dev/odysseus",
+      "license": "AGPL-3.0",
+      "homepage": "https://odysseus-dev.github.io/odysseus",
+      "summary": "**一言で:** チャット、エージェント、Web ブラウジング、リサーチ、文書作成、写真編集、メール、メモ、カレンダー、ローカルモデル運用をまとめたセルフホスト型の AI ワークスペースです。\n\n**解決する課題:** AI を使うためのチャット、ブラウザ操作、調査、文書・メール作業といった機能を、別々のサービスではなく自分のサーバー上の一つの環境で使えるようにします。ローカルモデルの検索・ダウンロード・配信まで同じ画面で扱えるため、外部 API に頼らない運用も選べます。\n\n**技術的なポイント:**\n- 機能は多岐にわたります。モデルを探して取得・配信する「Cookbook」、エージェントが操作を引き継げる「Browser」、レイヤーとマスクを使う写真編集「Photostop」、受信箱の整理と要約ができる「Email」を備えます。\n- チャットとエージェントはローカルモデルと API モデルの両方に対応し、ツール、MCP、ファイル、シェル、スキル、メモリを使えます。そのほか Deep Research（Web を検索してソースを読み、レポートを書く）、モデル名を伏せて並べて比べる Compare、CalDAV 同期と定期実行エージェントに対応したカレンダーもあります。\n- Odysseus でのエージェント作業向けにファインチューニングした 9B モデル「Ajax」を提供しています。NVIDIA GPU、Apple Silicon、llama.cpp 向けの版があり、各ステップで使うツールを選ぶ小型の補助モデル「Ajax Router」と組み合わせられます。\n- 強力なローカルツールを持つため、ネットワークから届く環境では `AUTH_ENABLED=true` を保つこと、ローカル開発以外では `LOCALHOST_BYPASS=false` にすること、モデルやサービスのポートを公開しないことを README が求めています。\n- 既定ブランチ `dev` に変更が先に入り、より厳選された版は `main` にあります。ライセンスは AGPL-3.0-or-later です。\n\n**使いどころ:** 個人やチームが AI チャット、エージェント、リサーチ、メール・予定の管理を自前の環境にまとめたい場合に向いています。ローカルモデルを中心に運用したい場合にも候補になります。\n\n**始め方:**\n```bash\ngit clone -b main https://github.com/odysseus-dev/odysseus.git\ncd odysseus\ncp .env.example .env\ndocker compose up -d --build"
+    },
+    {
+      "fullName": "soxoj/maigret",
+      "rank": 3,
+      "trendshiftId": 12333,
+      "description": "🕵️‍♂️ Collect a dossier on a person by username from 6K websites",
+      "language": "Python",
+      "stars": 42878,
+      "starsGained": 22,
+      "createdAt": "2020-06-27T14:16:42Z",
+      "url": "https://github.com/soxoj/maigret",
+      "license": "MIT",
+      "homepage": "https://maigret.app/gh",
+      "summary": "**一言で:** ユーザー名だけを手がかりに多数のサイトでアカウントの有無を調べ、公開ページから取れる情報を集めて人物の調査資料（ドシエ）を作る OSINT ツールです。\n\n**解決する課題:** 同じユーザー名で登録されたアカウントを大量のサイトで一つずつ確かめる作業を自動化し、プロフィールページやサイトの API から得られる情報をまとめて集めます。API キーは不要です。\n\n**技術的なポイント:**\n- README によると 30,000 以上のサイトに対応しています。既定ではアクセス数上位 500 サイトを調べ、`-a` で全サイト、`--tags` でカテゴリや国を絞り込めます。\n- プロフィールページから持ち主の情報や他アカウントへのリンクを抜き出し（socid_extractor を利用）、見つかったユーザー名や ID を使って再帰的に検索します。\n- ブロック、検閲、CAPTCHA を検出して一部を回避する機能があります。サイトデータベースは実行時に GitHub から自動更新し（24 時間に 1 回）、オフラインなら内蔵データベースを使います。Tor や I2P のサイト、ドメインのチェックにも対応しています。\n- Python ライブラリとして組み込めるほか、結果をグラフで見てレポートを各形式でダウンロードできる Web UI があります。OpenAI 互換 API で調査結果を短い要約にする AI 分析モード（`--ai`）も任意で使えます。\n- Python 3.10 以上が必要で、ライセンスは MIT です。README によると PyPI で月 75,000 回以上インストールされ、ほかの OSS や商用の OSINT ツールの部品としても使われています。\n\n**使いどころ:** セキュリティ調査や OSINT の調査で、特定のユーザー名がどのサービスで使われているかを洗い出す場面に向いています。調査ツールにアカウント探索の機能を組み込みたいときにも使えます。\n\n**始め方:**\n```bash\npip install maigret\nmaigret YOUR_USERNAME\n```"
+    },
+    {
+      "fullName": "opendatalab/MinerU",
+      "rank": 6,
+      "trendshiftId": 11174,
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "language": "Python",
+      "stars": 90519,
+      "starsGained": 15,
+      "createdAt": "2024-02-29T08:52:34Z",
+      "url": "https://github.com/opendatalab/MinerU",
+      "homepage": "https://opendatalab.github.io/MinerU/",
+      "summary": "**一言で:** PDF や Office 文書などの複雑なドキュメントを、エージェント的なワークフローで使える LLM 向けの Markdown や JSON に変換するツールです。\n\n**解決する課題:** レイアウトが複雑な文書やスキャン画像は、そのままでは LLM に渡しにくいという問題があります。MinerU は本文、表、数式、図を抜き出して構造化し、AI が扱える形にします。\n\n**技術的なポイント:**\n- PDF/OFD、Microsoft Office、WPS Office、OpenDocument、Apple iWork、LaTeX、EPUB、Web 文書の読み込みと解析に対応しています。\n- スキャン文書や文書画像に OCR をかけ、Markdown または構造化 JSON に変換します。\n- 長い文書をセクションごとに読み進めたり、元のページやブロックを引用元として示したりできます。\n- PyPI パッケージ `mineru` として配布される Python 製ツールです。mineru.net の Web アプリや Hugging Face・ModelScope 上のデモでも試せます。\n\n**使いどころ:** RAG やエージェントに PDF・Office 文書を読ませる前処理として、表や数式を含む資料を Markdown/JSON に変換したい場面に向いています。"
+    },
+    {
+      "fullName": "bytedance/deer-flow",
+      "rank": 7,
+      "trendshiftId": 14699,
+      "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+      "language": "Python",
+      "stars": 88233,
+      "starsGained": 13,
+      "createdAt": "2025-05-07T02:50:19Z",
+      "url": "https://github.com/bytedance/deer-flow",
+      "license": "MIT",
+      "homepage": "https://deerflow.tech",
+      "summary": "**一言で:** サブエージェント、メモリ、サンドボックスを組み合わせ、調査・コーディング・制作を数分から数時間かかるタスクまでこなすオープンソースの「スーパーエージェント・ハーネス」です。\n\n**解決する課題:** もとは Deep Research のフレームワークでしたが、コミュニティがデータパイプライン、スライド作成、ダッシュボード、コンテンツ作業の自動化などに広げていきました。これを受けて、エージェントが実際に仕事をこなすための実行基盤（ハーネス）として作り直したのが 2.0 です。ファイルシステムや実行環境を自前で組み合わせなくても、最初から長い多段タスクを任せられます。\n\n**技術的なポイント:**\n- DeerFlow 2.0 は一から書き直されていて、v1 とはコードを共有しません。元の Deep Research フレームワークは `1.x` ブランチで保守されています。\n- LangGraph と LangChain の上に作られ、ファイルシステム、メモリ、スキル、サンドボックスを意識した実行、計画とサブエージェントの生成を標準で備えています。\n- サンドボックスは、分離されたシェルを提供するプロバイダーを切り替えられる作りです（boxd、BytePlus veFaaS など）。MCP サーバー、長期メモリ、拡張機能として提供されるエージェントチームにも対応しています。\n- Python 3.12 以上と Node.js 22 以上が必要で、Docker での起動が推奨されています。`make setup` の対話ウィザードが `config.yaml` と `.env` を作り、`make doctor` で設定を確認できます。\n- localhost の外に公開する場合は、先に Security Notice を読むよう README が求めています。ライセンスは MIT です。\n\n**使いどころ:** 調査レポートの作成、データ処理、スライドやダッシュボードの生成など、長く多段にわたるタスクをエージェントに任せる基盤を自前で持ちたい場合に向いています。\n\n**始め方:**\n```bash\ngit clone https://github.com/bytedance/deer-flow.git\ncd deer-flow\nmake setup          # config.yaml と .env を作る対話ウィザード\nmake docker-init    # サンドボックスイメージの取得\nmake docker-start   # サービス起動（http://localhost:2026）\n```"
+    },
+    {
+      "fullName": "sindresorhus/awesome",
+      "rank": 8,
+      "trendshiftId": 4018,
+      "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
+      "language": "",
+      "stars": 561977,
+      "starsGained": 13,
+      "createdAt": "2014-07-11T13:42:37Z",
+      "url": "https://github.com/sindresorhus/awesome",
+      "license": "CC0-1.0",
+      "summary": "**一言で:** さまざまなトピックの「awesome リスト」を分野別にまとめた、リスト集のリストです。\n\n**解決する課題:** 技術や分野ごとに作られている厳選リンク集（awesome リスト）は数が多く、探すだけでも手間がかかります。このリポジトリは分野別の索引として、目的のリストに素早くたどり着けるようにします。\n\n**技術的なポイント:**\n- プラットフォーム、プログラミング言語、フロントエンド/バックエンド開発、コンピュータサイエンス、ビッグデータ、データベース、セキュリティ、テスト、ハードウェア、ネットワークなど、幅広いカテゴリで分類されています。\n- 例えばプラットフォームの項には Node.js、iOS、Android、Electron、React Native、Linux（コンテナ、eBPF など）、macOS、.NET、Flutter、Deno、Cloudflare などの個別リストが並び、それぞれに短い説明が付いています。\n- 「awesome リストとは何か」、コントリビューションガイド、リストの作り方のドキュメントがそろっていて、`awesome.re` からもアクセスできます。\n- 説明欄によると、現在はプルリクエストの受け付けを一時停止しています。ライセンスは CC0-1.0 です。\n\n**使いどころ:** 新しい技術分野を調べ始めるときに、まず信頼できる厳選リンク集を探す入口として使えます。"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "poteto/brainmaxxing",
+      "starsGained": 37,
+      "coveredOn": "2026-12-28"
+    },
+    {
+      "fullName": "kalil0321/reverse-api-engineer",
+      "starsGained": 22,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "pingdotgg/t3code",
+      "starsGained": 19,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "firecrawl/firecrawl",
+      "starsGained": 12,
+      "coveredOn": "2026-12-29"
+    },
+    {
+      "fullName": "mattpocock/skills",
+      "starsGained": 12,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "starsGained": 11,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "thesysdev/openui",
+      "starsGained": 10,
+      "coveredOn": "2026-12-06"
+    }
+  ]
+}
