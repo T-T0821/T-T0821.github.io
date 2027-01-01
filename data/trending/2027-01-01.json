@@ -1,0 +1,145 @@
+{
+  "date": "2027-01-01",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "今回の候補は、インフラ運用やシステム管理の実務を支えるツールと、AI エージェント関連の基盤が目立ちます。Hatchet はバックグラウンドタスクや AI エージェント、耐久性のあるワークフローをまとめて扱うオーケストレーション基盤で、Go で書かれ Postgres を永続化層に使う点を特徴に挙げています。ECC は Claude Code や Codex、Cursor などのコーディングエージェント向けに、スキルやメモリ、セキュリティの仕組みを提供するプロジェクトです。ntfy は HTTP の PUT/POST だけでスマートフォンやデスクトップに通知を送れるセルフホスト可能なサービスで、the-book-of-secret-knowledge はシステム管理者やセキュリティ研究者向けのツール・資料集です。全体として、セルフホストしやすい OSS と、エージェント開発を実運用に載せるための周辺ツールへの関心がうかがえます。",
+  "repos": [
+    {
+      "fullName": "trimstray/the-book-of-secret-knowledge",
+      "rank": 18,
+      "trendshiftId": 4215,
+      "description": "A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.",
+      "language": "",
+      "stars": 270633,
+      "starsGained": 7,
+      "createdAt": "2018-06-23T10:43:14Z",
+      "url": "https://github.com/trimstray/the-book-of-secret-knowledge",
+      "license": "MIT",
+      "summary": "**一言で:** CLI/GUI/Web ツール、マニュアル、チートシート、ワンライナーなどを 1 か所にまとめたリンク集・資料集です。\n\n**解決する課題:** 日々の業務で使うツールや知識が散らばりがちな問題に対し、作者が実務で使っている資料を 1 つのリポジトリに集約しています。主な対象はシステム管理者、ネットワーク管理者、DevOps、ペネトレーションテスター、セキュリティ研究者です。\n\n**技術的なポイント:**\n- 章立ては CLI Tools、GUI Tools、Web Tools、Systems/Services、Networks、Containers/Orchestration、Hacking/Penetration Testing、Shell One-liners / Tricks / Functions など\n- 各項目はツール名・リンク・1 行の説明という形式で、シェル（Bash、Zsh など）、シェルプラグイン（fzf、z など）、ファイルマネージャーや端末多重化（tmux、screen など）、エディターといった分類で整理されています\n- Markdown と HTML で書かれており、PR による追加を歓迎しつつ「何でも載せるのではなく良質なものだけ」という方針をとっています\n- 一時的に使えない URL には印を付け、恒久的に失効したと確認できるまで削除しない運用です\n\n**使いどころ:** インフラ運用やセキュリティ業務で使えるツールを探すときや、シェルのワンライナーを参照したいときの索引として使えます。"
+    },
+    {
+      "fullName": "affaan-m/ECC",
+      "rank": 19,
+      "trendshiftId": 21488,
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "language": "JavaScript",
+      "stars": 332692,
+      "starsGained": 7,
+      "createdAt": "2026-01-18T00:51:51Z",
+      "url": "https://github.com/affaan-m/ECC",
+      "license": "MIT",
+      "homepage": "https://ecc.tools",
+      "summary": "**一言で:** Claude Code、Codex、Opencode、Cursor などのエージェントハーネス向けに、スキル・インスティンクト・メモリ・セキュリティを提供するパフォーマンス最適化システムです。\n\n**解決する課題:** 複数のコーディングエージェント環境で使える、スキルやメモリ、セキュリティ、リサーチファースト開発の仕組みを 1 つにまとめて提供することを目指しています。README によれば、1 人のメンテナーが 7 つのハーネスに対して毎週リリースしています。\n\n**技術的なポイント:**\n- Claude Code 向けには `ecc@ecc` プラグインとして提供され、ガイド付きセットアップとネイティブのプラグインコマンドのどちらでも同じプラグインが入ります（両方を重ねて入れないよう注意書きがあります）\n- npm パッケージ `ecc-universal` と `ecc-agentshield`、GitHub App「ECC Tools」も公式の配布経路として挙げられています\n- 第三者による再アップロードや非公式ミラーはマルウェアを含む可能性があるとして、公式経路からのみ導入するよう警告しています\n- OSS 部分は MIT ライセンスで、プライベートリポジトリ向けのホスト型 GitHub App「ECC Pro」は有償（1 席あたり月額 19 ドルから）です\n\n**使いどころ:** Claude Code などのコーディングエージェントに、スキルやメモリ、セキュリティの仕組みを追加して使い込みたいチームに向いています。"
+    },
+    {
+      "fullName": "hatchet-dev/hatchet",
+      "rank": 20,
+      "trendshiftId": 8450,
+      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "language": "Go",
+      "stars": 8747,
+      "starsGained": 6,
+      "createdAt": "2023-12-15T17:50:29Z",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "license": "MIT",
+      "homepage": "https://hatchet.run",
+      "summary": "**一言で:** バックグラウンドタスク、AI エージェント、耐久性のあるワークフローを大規模に実行するためのオーケストレーションエンジンです。\n\n**解決する課題:** 正確性・信頼性・水平スケーラビリティ・可観測性が求められるシステムで、キューイング、自動リトライ、耐久性、リアルタイム監視、アラート、ロギングをまとめて提供します。Python、TypeScript、Go、Ruby のアプリケーションから利用でき、Hatchet Cloud かセルフホストのどちらでも使えます。\n\n**技術的なポイント:**\n- タスクランタイムと可観測性システムの両方で Postgres を永続化層に使っており、セルフホストしやすい点を他のソリューションとの違いとして挙げています\n- 単発のバックグラウンドタスク、指数バックオフ付きのリトライ、cron・予約実行、ワーカーラベルやアフィニティによるルーティング、イベント・Webhook によるトリガーに対応しています\n- 障害から回復できる durable tasks と DAG の両方でワークフローを組め、durable sleep やイベント待機で一時停止・再開の条件を表現できます\n- 優先度、動的キーによるレート制限、並行数ポリシーによる公平なスケジューリング、ワーカースロットといったスケール向けの機能があります\n- OpenTelemetry と Prometheus メトリクスに対応し、標準でマルチテナントです。durable tasks は Temporal や DBOS のワークフローの置き換えとして使えると README は説明しています\n\n**使いどころ:** Celery や BullMQ のようなタスクキュー、あるいは Temporal のような耐久実行基盤の代わりに、非同期処理や AI エージェントの長時間実行を 1 つの基盤にまとめたい場合に向いています。\n\n**始め方:** ローカルでは Hatchet CLI を使います（macOS、Linux、WSL に対応し、Docker が必要です）。\n\n```sh\ncurl -fsSL https://install.hatchet.run/install.sh | bash\nhatchet --version\nhatchet server start\n```"
+    },
+    {
+      "fullName": "binwiederhier/ntfy",
+      "rank": 21,
+      "trendshiftId": 1851,
+      "description": "Send push notifications to your phone or desktop using PUT/POST",
+      "language": "Go",
+      "stars": 36558,
+      "starsGained": 6,
+      "createdAt": "2021-10-23T19:25:32Z",
+      "url": "https://github.com/binwiederhier/ntfy",
+      "license": "Apache-2.0",
+      "homepage": "https://ntfy.sh",
+      "summary": "**一言で:** スクリプトから HTTP の PUT/POST でスマートフォンやデスクトップにプッシュ通知を送れる、シンプルな Pub/Sub 型の通知サービスです。\n\n**解決する課題:** 任意のコンピューター上のスクリプトから、ユーザー登録や料金なしで手元の端末へ通知を送れるようにします。OSS なので、自分でインスタンスを立てて運用することもできます。\n\n**技術的なポイント:**\n- HTTP ベースの Pub/Sub 方式で、PUT/POST を送るだけで通知を配信できます\n- 無料版を ntfy.sh で公開しているほか、セルフホストにも対応しています（主要言語は Go）\n- Android（Google Play、F-Droid）と iOS（App Store）向けにオープンソースのアプリがあり、Web 画面からも利用できます\n- セルフホストしない場合や開発を支援したい場合向けに、ntfy.sh には月額 5 ドルからの有料プランがあります\n\n**使いどころ:** バッチ処理の完了やサーバー監視のアラートなどを、スクリプトから手軽にスマートフォンへ通知したい場面に向いています。"
+    }
+  ],
+  "carried": [
+    {
+      "fullName": "poteto/brainmaxxing",
+      "starsGained": 37,
+      "coveredOn": "2026-12-28"
+    },
+    {
+      "fullName": "odysseus-dev/odysseus",
+      "starsGained": 22,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "soxoj/maigret",
+      "starsGained": 22,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "kalil0321/reverse-api-engineer",
+      "starsGained": 22,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "pingdotgg/t3code",
+      "starsGained": 19,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "opendatalab/MinerU",
+      "starsGained": 15,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "bytedance/deer-flow",
+      "starsGained": 13,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "sindresorhus/awesome",
+      "starsGained": 13,
+      "coveredOn": "2026-12-30"
+    },
+    {
+      "fullName": "firecrawl/firecrawl",
+      "starsGained": 12,
+      "coveredOn": "2026-12-29"
+    },
+    {
+      "fullName": "mattpocock/skills",
+      "starsGained": 12,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "starsGained": 11,
+      "coveredOn": "2026-12-27"
+    },
+    {
+      "fullName": "DavidHDev/react-bits",
+      "starsGained": 10,
+      "coveredOn": "2026-12-31"
+    },
+    {
+      "fullName": "debpalash/VoiceStudio",
+      "starsGained": 10,
+      "coveredOn": "2026-12-31"
+    },
+    {
+      "fullName": "thesysdev/openui",
+      "starsGained": 10,
+      "coveredOn": "2026-12-06"
+    },
+    {
+      "fullName": "morluto/rea",
+      "starsGained": 9,
+      "coveredOn": "2026-12-31"
+    },
+    {
+      "fullName": "0x0funky/agent-sprite-forge",
+      "starsGained": 10,
+      "coveredOn": "2026-12-31"
+    }
+  ]
+}

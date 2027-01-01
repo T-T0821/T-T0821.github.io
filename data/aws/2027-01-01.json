@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-01",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "今日の AWS 関連の候補は少なく、目立った更新は Amazon Connect Customer のエージェント習熟度レベルの拡張 1 件です。習熟度の段階が 1〜5 から 0〜10 に広がり、スキルベースのルーティングをより細かく設定できるようになりました。論文候補はエネルギー分野のリファレンスアーキテクチャで、AWS との関係が薄いため今回は取り上げていません。",
+  "news": [
+    {
+      "title": "Amazon Connect Customer、エージェントの習熟度レベルを 0〜10 に拡張",
+      "original": "Amazon Connect Customer now supports proficiency levels from 0 to 10",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/",
+      "source": "AWS What's New",
+      "date": "2026-12-31",
+      "authors": [],
+      "summary": "Amazon Connect Customer で、エージェントの習熟度レベルとして設定できる範囲が従来の 1〜5 から 0〜10 に広がりました。習熟度ベースのルーティングでは、各コンタクトを必要なスキルについて適切な習熟度を持つエージェントに割り当てることで、転送や処理時間の削減を図れます。段階が増えたことで、同じスキル内でも新人と熟練者をより細かく区別できます。",
+      "impact": "Amazon Connect でスキルベースのルーティングを運用しているコンタクトセンターは、例えば複雑な案件をレベル 8 以上のエージェントに回すなど、より細かい条件でルーティングを設計できます。"
+    }
+  ],
+  "papers": []
+}

@@ -1,0 +1,171 @@
+{
+  "date": "2027-01-01",
+  "span": "daily",
+  "model": "claude-opus-5-5",
+  "overview": "AI エージェントを開発プロセスに組み込む動きが、事例・標準化・検証基盤の各面で進んでいます。PayPal のマルチエージェントによるフロントエンド再構築の事例、エージェント実行記録の共通フォーマット ATIF v2.0、実機やデスクトップを使えるエージェント用サンドボックスが登場しました。論文では、コーディングエージェントのハーネスが中断されたツール呼び出しを正しく報告しない問題や、性能ベンチマークへの過剰最適化など、エージェントの出力や評価をそのまま信用できないことを示す実証研究が目立ちます。",
+  "news": [
+    {
+      "title": "PayPal、マルチエージェントの協調ワークフローで Chargehound を 1 週間で再構築",
+      "original": "Rebuilding PayPal's Chargehound in One Week with a Coordinated Multi-Agent Workflow",
+      "url": "https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-12-31",
+      "authors": [],
+      "summary": "PayPal はチャージバック（異議申し立て）対応製品のフロントエンドを、複数の AI エージェントを協調させるワークフローで作り直しました。18 か月と見積もられていた書き直しが 1 週間でステージング環境で動く版に達し、3 か月で本番リリースに至ったとされています。",
+      "impact": "大規模なフロントエンド刷新でエージェントを協調させて進める際の、規模感と期間の参考になる事例です。"
+    },
+    {
+      "title": "セルフサービス型パフォーマンステスト基盤の構築",
+      "original": "Article: Building a Self-Service Performance Testing Platform",
+      "url": "https://www.infoq.com/articles/performance-testing-platform-self-service/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-12-31",
+      "authors": [],
+      "summary": "高負荷のメッセージングバックエンドを担当する性能エンジニアリングチームが、四半期あたり 5 回の手動テストから 200 回超の自動実行へ移行した記事です。環境の安定化、レポートとデプロイの自動化、ベースラインの保存を進め、AI 支援の分析は 8 割を超える実行で手動レビューと一致しました。チームは安定性と再現性を優先するよう勧めています。",
+      "impact": "性能テストを継続的に回す仕組みを作るとき、何から整えるべきかの順序を考える材料になります。"
+    },
+    {
+      "title": "Google と Harbor、ハーネスをまたいで AI エージェントの実行軌跡を記録する ATIF v2.0 で合意",
+      "original": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
+      "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-12-31",
+      "authors": [],
+      "summary": "Google と Harbor プロジェクトが、AI エージェントの実行を記録するオープンフォーマット ATIF の v2.0 を公開しました。追記専用のイベントストリーミング、正規化されたツール呼び出し、サブエージェント履歴のリンクが加わっています。OpenTelemetry への対応付けは未完成で、ネイティブに変換できるエージェントは 3 つにとどまり、Harbor は 2027 年 4 月 1 日から v2.0 を既定にする予定です。",
+      "impact": "複数のエージェントハーネスを使い分けるチームにとって、実行ログの保存・比較・評価の形式をそろえる選択肢になります。"
+    },
+    {
+      "title": "TestMu AI、AI エージェントに実機とデスクトップ環境を提供する Embody を発表",
+      "original": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
+      "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-12-31",
+      "authors": [],
+      "summary": "TestMu AI は、AI のコーディング・テストエージェントが実機の iOS/Android 端末、エミュレーター、シミュレーター、macOS と Linux のデスクトップを利用できるホスト型サンドボックス TestMu Embody を発表しました。",
+      "impact": "モバイルやデスクトップアプリのテストをエージェントに任せる際の実行環境の選択肢になります。"
+    },
+    {
+      "title": "AI はソフトウェアエンジニアの仕事をどう変えるか",
+      "original": "How Artificial Intelligence Changes the Work of Software Engineers",
+      "url": "https://www.infoq.com/news/2026/12/AI-work-software-engineer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-12-31",
+      "authors": [],
+      "summary": "AI を使って作り出荷したソフトウェアについても、その所有者はエンジニア自身であるという立場の記事です。エンジニアの関心は、意図を確実に成果へ変えるソフトウェアエンジニアリングのシステムを作ることへ移り、優れたエンジニアは周囲の生産性を高める存在になると述べています。",
+      "impact": "AI 導入後のエンジニアの役割や責任範囲をチームで話し合うときの視点になります。"
+    },
+    {
+      "title": "Nuxt 4.7 リリース：Nitro v3 の実験的サポート、AI エージェント向け WebMCP、性能改善",
+      "original": "Nuxt 4.7 Ships with Experimental Nitro v3 Support, WebMCP for AI Agents, and Major Performance Gains",
+      "url": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "source": "InfoQ",
+      "date": "2026-12-31",
+      "authors": [],
+      "summary": "Nuxt 4.7 は、nitro パッケージの導入で有効になる Nitro v3 の実験的サポート、ブラウザー内 AI エージェント向けの実験的な WebMCP ツール、ランタイム設定の Standard Schema 検証を追加しました。ルートルールのマッチングが変わり、SSR の高速化とサーバー出力の縮小が行われ、_payload.json の漏洩を含む 3 件のセキュリティ問題が修正されています。Vue ^3.5.46 が必須になりました。",
+      "impact": "セキュリティ修正を含むため、Nuxt 利用者はルートルールの挙動変更と Vue の要求バージョンを確認したうえで更新を検討するとよいでしょう。"
+    }
+  ],
+  "papers": [
+    {
+      "title": "知っていることだけを伝えよ：コーディングエージェントのハーネスは中断されたツール呼び出しをどう報告するか",
+      "original": "Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls",
+      "url": "https://arxiv.org/abs/2612.46686",
+      "source": "arXiv",
+      "date": "2026-12-29",
+      "authors": [
+        "Shuyang Xie",
+        "Shuxiao Xie",
+        "Dezhi Ran",
+        "Wei Yang"
+      ],
+      "summary": "停止・クラッシュ・タイムアウトでツール呼び出しが中断されたとき、再開後のモデルはハーネスが記録した内容しか見られません。著者らは「開始した呼び出しは履歴に残し、ハーネスが知っていることを過不足なく報告する」という原則を立て、自動テスト基盤 HarnessCheck で 15 のコーディングハーネス（16 バージョン）を調べたところ、226 シナリオ中 144 で原則に反していました。中断時の報告を直す最小限の修正で、5 つのハーネスと 5 つのモデル系統において副作用の繰り返しが 203/315 から 11/314 に減りました。",
+      "why": "デプロイや課金 API、メール送信など副作用のある作業をエージェントに任せる場合、中断後の二重実行という実務上のリスクに直結するためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "中断されたツール呼び出しについて、実際に起きたこと（世界の状態）、ハーネスが把握していること（ハーネスの知識）、再開後の履歴に書かれること（ハーネスの報告）の 3 層を区別し、報告はハーネスの知識と過不足なく一致すべきだという原則を示しました。この原則に照らして実在のコーディングハーネスを網羅的に検査し、原因を分析したうえで、最小限の修正の効果を実モデルで測定しています。",
+        "novelty": "既存研究はシミュレートしたループやフレームワークの実行制御、あるいはサービス境界でのサーバーエラーを扱っており、実運用のハーネスが中断された呼び出しを再開後の履歴でどう報告するかは検証されていませんでした。本研究は、確定的な応答が返る前にターンが切られる「ハーネス境界」に焦点を当て、報告を観測できない結果ではなくハーネスの知識と照らして判定する点が新しいとしています。",
+        "method": "HarnessCheck は、台本どおりに動く偽モデルを 4 種類の API の背後に置き、記録用プロキシを通して再開後の最初のリクエストに含まれる報告を取得します。SIGINT・SIGKILL・OOM・並列呼び出し・リモート MCP・ファイル編集・ストリーム障害・タイムアウト・コンパクションなど 16 種類の中断を再現し、報告を「知らないことを述べる（S）」「知っていることを伏せる（W）」「効果を述べない」の 3 つの逸脱に分類します。ディスク内容、プロセスのスナップショット、サーバーログで世界の状態を独立に記録し、文言に依存する判定は LLM と著者によるブラインド評価で一致度を確かめています。",
+        "validation": "15 ハーネス（16 バージョン）で 226 位置中 144 が逸脱し（S 78、W 33、効果未記載 33）、ユーザー停止では 56/61、クラッシュでは 29/30、リモート MCP 呼び出しでは 26/28 が逸脱しました。Claude Code の Ctrl-C セッションで報告文だけを差し替えると、「拒否された」という報告では 29/30 で処理が繰り返された一方、結果不明と状態確認を促す原則に沿った文では 0/15 でした。停止・クラッシュ時のメッセージと復旧の修正を適用すると、5 ハーネス・5 モデル系統で繰り返しが 203/315 から 11/314 に減りました。",
+        "discussion": "実行中のリモート MCP 呼び出しでは正直な報告だけでは早すぎる再実行が残り、サーバー側のジョブ状態確認ツールを追加して初めて解消しました。Claude Code のストリーム途中のクラッシュによる呼び出し欠落（45 回中 2 回）はクラッシュの発生タイミングの設定に依存し、実運用での発生率の推定ではないと著者らは断っています。1 条件あたり 15 回の試行では小さな差は傾向にとどまります。",
+        "next": [
+          {
+            "title": "Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents",
+            "reason": "サービス境界で重複した副作用を扱った先行研究で、本研究のハーネス境界との違いを理解するのに役立ちます。"
+          },
+          {
+            "title": "Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives",
+            "reason": "エージェントフレームワークのキャンセルやタイムアウトなど実行制御の不備を測った関連研究です。"
+          },
+          {
+            "title": "Exactly Once Across Retries and Restarts: Measuring Duplicate and Stale Side Effects in Tool-Using LLM Agents",
+            "reason": "再起動後のメッセージがリトライを左右することを示した IdempotencyBench の研究で、本研究の出発点の一つです。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "性能ベンチマークにおけるグッドハートの法則：ソフトウェアの過剰最適化の測定と緩和",
+      "original": "Goodhart's Law in Performance Benchmarks: Measuring and Mitigating Software Overoptimization",
+      "url": "https://arxiv.org/abs/2612.47603",
+      "source": "arXiv",
+      "date": "2026-12-30",
+      "authors": [
+        "Jun Yang",
+        "Jack Luo",
+        "Wei Zhang",
+        "Shyam Ramji"
+      ],
+      "summary": "コーディングエージェントの性能最適化ベンチマークは、1〜数個のワークロードを最適化のフィードバックと最終評価の両方に使うため、エージェントが入力の性質を突いて見かけの高速化を得られてしまいます。著者らは多様な非公開ワークロードで既存ベンチマークを拡張する WorkloadPro を作り、エージェントがベンチマークに特化して改善幅を過大に見せる傾向を示しました。あわせて、ガードレール用ワークロードを最適化時に生成するプロファイル主導の APO を提案し、既存エージェントを上回り過剰最適化パッチも少ないと報告しています。",
+      "why": "AI に性能改善を任せるとき、手元のベンチマークでの高速化が一般的な改善かどうかを見極める必要性を具体的に示しているためです。",
+      "ochiai": {
+        "basis": "fulltext",
+        "what": "性能最適化ベンチマークでエージェントが観測されたワークロードに過剰適合する問題を測る評価フレームワーク WorkloadPro と、それを緩和する最適化フレームワーク APO（Agentic Performance Optimization）を提案しました。APO を 6 つのオープンソースのロボティクス系システムにも適用し、13 件の性能問題を見つけています。",
+        "novelty": "ワークロードを増やすだけだと、正解パッチに条件付けて生成したワークロードがそのパッチに特化してしまう恐れがあります。WorkloadPro はワークロードの生成と正解パッチによる関連性の検証を切り離し、正解パッチを生成には使わず検証のガードレールとしてだけ使う点が特徴です。APO は正解パッチも非公開ワークロードも使わずに、最適化前に自前のガードレールワークロードを生成します。",
+        "method": "WorkloadPro は、入力の値・形状・型を変える「堅牢性ワークロード」と、ワークロードの構造を変えて未到達のプログラム経路を通る「多様性ワークロード」を反復生成し、実行時間 10 ms 以上で正解パッチが 10% 以上改善するもの（多様性側は新しい行カバレッジも条件）だけを残します。APO は元のワークロードをプロファイルし、パッチを書く前にガードレールワークロードを生成したうえで、計画エージェントが最大 3 つの異なる最適化対象を選びます。独立したサブエージェントが同じリポジトリ状態からそれぞれを探索し、統合エージェントが結果を比べて最有力の候補をさらに深く改善する「幅優先ののち深さ優先」の探索を行います。",
+        "validation": "SWE-fficiency Lite（85 タスク）と GSO（71 タスク）に計 5,027 個の非公開ワークロードを追加して評価しました。たとえば OpenHands（GPT-5.5）は SWE-fficiency Lite で元のワークロードでは 64.7% の改善でしたが、生成ワークロードでは 39.1% に下がり、GSO ではエージェント間の順位が入れ替わる例もありました。APO は生成ワークロードで最強のベースラインを 7.9 ポイント（SWE-fficiency Lite）と 10.8 ポイント（GSO）上回り、過剰適合と判定されたパッチはそれぞれ 3/85 と 2/71 でした。実システムでは 13 件の問題のうち 9 件が開発者に確認され、5 件のパッチがマージされました。",
+        "discussion": "自動生成された最適化は、テストした範囲の外で挙動や性能を劣化させる可能性があるため、特に安全性が重要なシステムでは人間のレビューとより広いテストが必要だと著者らは述べています。評価は生成ワークロードが 5 個を超えるタスクに限られており、ガードレール生成や並列探索に伴う計算コストも考慮が必要です。",
+        "next": [
+          {
+            "title": "SWE-fficiency: can language models optimize real-world repositories on real workloads?",
+            "reason": "本研究が拡張した元のベンチマークで、タスクごとに 1 つのワークロードを使う評価設計を確認できます。"
+          },
+          {
+            "title": "GSO: challenging software optimization tasks for evaluating SWE-agents",
+            "reason": "もう一つの拡張対象であり、Opt@1 指標の出典でもあります。"
+          },
+          {
+            "title": "Are performance-optimization benchmarks reliably measuring coding agents?",
+            "reason": "性能最適化ベンチマークの信頼性という同じ問題意識を扱う関連研究です。"
+          }
+        ]
+      }
+    },
+    {
+      "title": "RealCodeBench：コーディングエージェントのベンチマークと実際の利用体験の溝を埋める",
+      "original": "RealCodeBench: Bridging the Gap Between Coding Agent Benchmarks and Real-World Experience",
+      "url": "https://arxiv.org/abs/2612.46964",
+      "source": "arXiv",
+      "date": "2026-12-29",
+      "authors": [
+        "Mengjie Ren",
+        "Guozhao Mo",
+        "Xingyu Li",
+        "Jie Lou"
+      ],
+      "summary": "静的な最終状態だけを見るコーディングベンチマークで高得点でも、要求や環境がターンごとに変わり途中の失敗に監督や手戻りが必要な実務での信頼性は保証されません。著者らは、記録されたコントリビューターとエージェントのセッションから再構成した 100 の複数ターンシナリオからなる対話型ベンチマーク RealCodeBench を提案しました。シナリオは、エンジニアリングタスク、変化するユーザーとのやり取り、外部依存を含む実行環境をあわせてモデル化しています。",
+      "why": "エージェントの選定や評価で、最終結果だけでなく対話の途中の振る舞いまで見る必要性を示しているためです。"
+    },
+    {
+      "title": "アーキテクチャ違反検出の実証研究：ルールの意味論、検出結果の帰属、設定への感度の影響",
+      "original": "An Empirical Study of Architectural Violation Detection: The Effects of Rule Semantics, Finding Attribution, and Configuration Sensitivity",
+      "url": "https://arxiv.org/abs/2612.48244",
+      "source": "arXiv",
+      "date": "2026-12-30",
+      "authors": [
+        "Farid Feyzi"
+      ],
+      "summary": "静的なアーキテクチャ適合性チェックツールの評価は、意図したアーキテクチャへの違反を示す独立した正解データがないため循環的になりがちです。本研究は、評価対象ツールから独立したソースレベルのオラクルで、文書化されたアーキテクチャ契約に対する 86 個のミューテーションを検証する「契約基準」の評価手順を導入しました。独立したバイトコードレベルの抽出器でも判定を確認し、11 の Java システムを対象にしています。",
+      "why": "アーキテクチャ適合性チェックを CI に組み込む際、ツールの検出結果がルールの意味づけや設定によってどう変わるかを考える材料になるためです。"
+    }
+  ]
+}
